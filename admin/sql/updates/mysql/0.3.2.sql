@@ -1,0 +1,2 @@
+-- Version 0.3.2: UI-Hinweis fuer Gruenes Baendchen.
+-- Keine Struktur- oder Personendaten-Aenderung.

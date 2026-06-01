@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<access component="com_schiebenscheeten">
+	<section name="component">
+		<action name="core.admin" title="JACTION_ADMIN" />
+		<action name="core.manage" title="JACTION_MANAGE" />
+		<action name="core.create" title="JACTION_CREATE" />
+		<action name="core.edit" title="JACTION_EDIT" />
+		<action name="core.delete" title="JACTION_DELETE" />
+		<action name="schiebenscheeten.register" title="COM_SCHIEBENSCHEETEN_ACTION_REGISTER" description="COM_SCHIEBENSCHEETEN_ACTION_REGISTER_DESC" />
+		<action name="schiebenscheeten.view_rott" title="COM_SCHIEBENSCHEETEN_ACTION_VIEW_ROTT" description="COM_SCHIEBENSCHEETEN_ACTION_VIEW_ROTT_DESC" />
+		<action name="schiebenscheeten.view_all" title="COM_SCHIEBENSCHEETEN_ACTION_VIEW_ALL" description="COM_SCHIEBENSCHEETEN_ACTION_VIEW_ALL_DESC" />
+		<action name="schiebenscheeten.view_money" title="COM_SCHIEBENSCHEETEN_ACTION_VIEW_MONEY" description="COM_SCHIEBENSCHEETEN_ACTION_VIEW_MONEY_DESC" />
+		<action name="schiebenscheeten.print_all" title="COM_SCHIEBENSCHEETEN_ACTION_PRINT_ALL" description="COM_SCHIEBENSCHEETEN_ACTION_PRINT_ALL_DESC" />
+		<action name="schiebenscheeten.edit_honors" title="COM_SCHIEBENSCHEETEN_ACTION_EDIT_HONORS" description="COM_SCHIEBENSCHEETEN_ACTION_EDIT_HONORS_DESC" />
+		<action name="schiebenscheeten.shooting" title="COM_SCHIEBENSCHEETEN_ACTION_SHOOTING" description="COM_SCHIEBENSCHEETEN_ACTION_SHOOTING_DESC" />
+		<action name="schiebenscheeten.rottpokal" title="COM_SCHIEBENSCHEETEN_ACTION_ROTTPPOKAL" description="COM_SCHIEBENSCHEETEN_ACTION_ROTTPPOKAL_DESC" />
+		<action name="schiebenscheeten.publish_live" title="COM_SCHIEBENSCHEETEN_ACTION_PUBLISH_LIVE" description="COM_SCHIEBENSCHEETEN_ACTION_PUBLISH_LIVE_DESC" />
+		<action name="schiebenscheeten.import" title="COM_SCHIEBENSCHEETEN_ACTION_IMPORT" description="COM_SCHIEBENSCHEETEN_ACTION_IMPORT_DESC" />
+	</section>
+</access>

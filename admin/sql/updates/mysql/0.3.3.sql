@@ -1,0 +1,2 @@
+-- Version 0.3.3: Backend-Funktion fuer endgueltiges Personenloeschen.
+-- Keine automatische Struktur- oder Personendaten-Aenderung.

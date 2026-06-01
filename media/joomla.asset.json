@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_schiebenscheeten",
+  "version": "0.1.50",
+  "description": "Schiebenscheeten component assets",
+  "license": "GPL-3.0-or-later",
+  "assets": [
+    {
+      "name": "com_schiebenscheeten.admin",
+      "type": "style",
+      "uri": "com_schiebenscheeten/css/admin.css"
+    }
+  ]
+}

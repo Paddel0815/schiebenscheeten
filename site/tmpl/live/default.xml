@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="COM_SCHIEBENSCHEETEN_LIVE_PUBLIC_TITLE">
+		<message>COM_SCHIEBENSCHEETEN_LIVE_PUBLIC_TITLE</message>
+	</layout>
+	<fields name="request">
+		<fieldset name="request">
+			<field name="competition_code" type="text" label="COM_SCHIEBENSCHEETEN_COMPETITION" default="2" />
+		</fieldset>
+	</fields>
+</metadata>

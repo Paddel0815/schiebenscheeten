@@ -1,0 +1,2 @@
+-- Version 0.3.1: Baseline-Schnitt ohne Datenmigration.
+-- Ab dieser Version werden Personen-/Bestandsdaten nicht mehr per Update-SQL veraendert.

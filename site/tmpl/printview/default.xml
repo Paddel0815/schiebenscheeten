@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="COM_SCHIEBENSCHEETEN_PRINT_TITLE">
+		<message>COM_SCHIEBENSCHEETEN_PRINT_TITLE</message>
+	</layout>
+	<fields name="request">
+		<fieldset name="request">
+			<field name="type" type="list" label="COM_SCHIEBENSCHEETEN_PRINT_TITLE" default="registrations">
+				<option value="registrations">Ausmarschliste</option>
+				<option value="afterparty">Nachfeier</option>
+				<option value="shooting">Schießliste</option>
+			</field>
+			<field name="rott_id" type="number" label="COM_SCHIEBENSCHEETEN_ROTT" default="0" />
+			<field name="competition_code" type="text" label="COM_SCHIEBENSCHEETEN_COMPETITION" />
+		</fieldset>
+	</fields>
+</metadata>
