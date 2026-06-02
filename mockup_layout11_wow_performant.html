@@ -4,46 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ehrentafel – Harpstedter Bürgerschützen</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #031326; --gold: #d4af37; --gold-light: #fbe69b; --silver: #c0c0c0; --white: #fff; }
+        :root {
+            /* Harpstedter Farbpalette */
+            --h-blue: #0A2342;
+            --h-blue-light: #173f70;
+            --h-gold: #C5A059;
+            --h-gold-light: #DFBE7B;
+            --h-silver: #E0E6ED;
+            --h-white: #FFFFFF;
+            --h-bg: #F8F9FA;
+            --h-text: #2C3E50;
+            --h-text-light: #6C7A89;
+
+            /* Typografie */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Source Sans 3', sans-serif;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; min-height: 100vh; }
+        body { background: var(--h-bg); color: var(--h-text); font-family: var(--font-body); min-height: 100vh; -webkit-font-smoothing: antialiased; }
 
         /* ═══ HERO ═══ */
-        .hero { text-align: center; padding: 60px 20px 50px; border-bottom: 2px solid rgba(212,175,55,0.3); margin-bottom: 40px; }
-        .hero-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; color: var(--gold); margin-bottom: 20px; }
+        .hero { text-align: center; padding: 60px 20px 50px; border-bottom: 2px solid rgba(10,35,66,0.1); margin-bottom: 40px; }
+        .hero-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; color: var(--h-gold); margin-bottom: 20px; font-weight: 700; }
 
         .hero-plaque {
             width: 220px; height: 285px;
             margin: 0 auto 25px;
             border-radius: 8px; overflow: hidden;
-            border: 3px solid var(--gold); background: #111;
+            border: 3px solid var(--h-gold); background: var(--h-white);
             cursor: pointer;
-            transition: transform 0.3s ease, border-color 0.3s;
+            transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 15px 35px rgba(10,35,66,0.1);
         }
-        .hero-plaque:hover { transform: scale(1.05); }
+        .hero-plaque:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(10,35,66,0.2); }
         .hero-plaque img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .hero-year { font-family: 'Cinzel Decorative', cursive; font-size: 3.5rem; color: var(--gold); line-height: 1; }
-        .hero-name { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); margin-top: 8px; }
-        .hero-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); font-style: italic; margin-top: 5px; opacity: 0.7; }
+        .hero-year { font-family: 'Cinzel Decorative', cursive; font-size: 3.5rem; color: var(--h-gold); line-height: 1; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+        .hero-name { font-family: var(--font-heading); font-size: 2rem; color: var(--h-blue); margin-top: 8px; font-weight: 700; }
+        .hero-title { font-family: var(--font-heading); font-size: 1.1rem; color: var(--h-text-light); font-style: italic; margin-top: 5px; }
 
         /* ═══ SECTION ═══ */
         .section-header { text-align: center; padding: 0 20px 30px; }
-        .section-header h1 { font-family: 'Cinzel Decorative', cursive; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--gold); letter-spacing: 2px; }
-        .section-header p { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold-light); font-style: italic; opacity: 0.6; margin-top: 6px; }
+        .section-header h1 { font-family: 'Cinzel Decorative', cursive; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--h-gold); letter-spacing: 2px; }
+        .section-header p { font-family: var(--font-heading); font-size: 1.1rem; color: var(--h-text-light); font-style: italic; margin-top: 6px; }
 
         /* ═══ CONTAINER ═══ */
         .container { position: relative; max-width: 860px; margin: 0 auto 100px; padding: 0 20px; }
-        .chain-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--silver); transform: translateX(-50%); z-index: 1; opacity: 0.3; }
+        .chain-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: var(--h-silver); transform: translateX(-50%); z-index: 1; opacity: 0.8; }
 
         /* ═══ AKKORDEON ═══ */
         .era { position: relative; margin-bottom: 12px; z-index: 10; }
-        .era-btn { display: block; width: 280px; margin: 0 auto; padding: 16px 20px; background: #081d33; border: 2px solid var(--gold); border-radius: 4px; text-align: center; cursor: pointer; position: relative; z-index: 20; transition: background 0.2s; }
-        .era-btn:hover, .era.open .era-btn { background: #0c2a4a; }
-        .era-btn h2 { font-family: 'Cinzel Decorative', cursive; font-size: 1.25rem; color: var(--gold-light); }
-        .era-btn .arrow { display: inline-block; margin-top: 3px; font-size: 0.8rem; color: var(--gold); transition: transform 0.3s; }
+        .era-btn { display: block; width: 280px; margin: 0 auto; padding: 16px 20px; background: var(--h-white); border: 2px solid var(--h-gold); border-radius: 4px; text-align: center; cursor: pointer; position: relative; z-index: 20; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 10px rgba(10,35,66,0.05); }
+        .era-btn:hover, .era.open .era-btn { background: var(--h-bg); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(10,35,66,0.1); }
+        .era-btn h2 { font-family: 'Cinzel Decorative', cursive; font-size: 1.25rem; color: var(--h-blue); }
+        .era-btn .arrow { display: inline-block; margin-top: 3px; font-size: 0.8rem; color: var(--h-gold); transition: transform 0.3s; }
         .era.open .era-btn .arrow { transform: rotate(180deg); }
         .era-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease; }
         .era.open .era-panel { grid-template-rows: 1fr; }
@@ -73,18 +91,19 @@
         .plaque-thumb {
             width: 110px; height: 145px;
             border-radius: 6px; overflow: hidden;
-            border: 2px solid var(--silver); background: #111;
+            border: 2px solid var(--h-silver); background: var(--h-white);
             cursor: pointer;
-            transition: transform 0.3s ease, border-color 0.3s;
+            transition: transform 0.3s ease, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(10,35,66,0.08);
         }
-        .plaque-thumb:hover { transform: scale(1.08); border-color: var(--gold); }
+        .plaque-thumb:hover { transform: scale(1.08); border-color: var(--h-gold); box-shadow: 0 10px 25px rgba(10,35,66,0.15); }
         .plaque-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         /* ═══ TEXT ═══ */
-        .yr { font-family: 'Cinzel Decorative', cursive; font-size: 2rem; color: var(--gold); line-height: 1; margin-bottom: 4px; }
-        .nm { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: rgba(255,255,255,0.9); transition: color 0.3s; }
-        .king-row:hover .nm { color: var(--gold-light); }
-        .note { text-align: center; font-style: italic; color: rgba(255,255,255,0.3); font-size: 0.9rem; margin-bottom: 20px; }
+        .yr { font-family: 'Cinzel Decorative', cursive; font-size: 2rem; color: var(--h-gold); line-height: 1; margin-bottom: 4px; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+        .nm { font-family: var(--font-heading); font-size: 1.2rem; color: var(--h-blue); font-weight: 600; transition: color 0.3s; }
+        .king-row:hover .nm { color: var(--h-gold); }
+        .note { text-align: center; font-style: italic; color: var(--h-text-light); font-size: 0.9rem; margin-bottom: 20px; }
 
         /* ═══════════════════════════════════════
            LIGHTBOX – Fly-In Animation
@@ -103,10 +122,11 @@
 
         .lightbox-close {
             position: fixed; top: 20px; right: 25px;
-            font-size: 2.5rem; color: var(--gold); cursor: pointer;
+            font-size: 2.5rem; color: var(--h-white); cursor: pointer;
             background: none; border: none; line-height: 1;
             z-index: 1002; opacity: 0; pointer-events: none;
             transition: opacity 0.3s 0.2s, transform 0.2s;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
         .lightbox-bg.active ~ .lightbox-close { opacity: 1; pointer-events: all; }
         .lightbox-close:hover { transform: scale(1.2); }
@@ -141,7 +161,8 @@
             position: absolute; width: 100%; height: 100%;
             backface-visibility: hidden; -webkit-backface-visibility: hidden;
             border-radius: 8px; overflow: hidden;
-            border: 3px solid var(--gold); background: #111;
+            border: 3px solid var(--h-gold); background: var(--h-white);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
         }
         .fly-card-back { transform: rotateY(180deg); }
         .fly-card-front img, .fly-card-back img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -149,15 +170,20 @@
         /* Info unter der Karte */
         .lightbox-info {
             position: fixed;
-            bottom: 12%; left: 50%; transform: translateX(-50%);
-            text-align: center; z-index: 1001;
+            bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px);
+            text-align: center;
+            z-index: 1001;
             opacity: 0; pointer-events: none;
-            transition: opacity 0.4s 0.3s;
+            transition: opacity 0.4s 0.3s, transform 0.4s 0.3s;
+            background: var(--h-white);
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
-        .lightbox-bg.active ~ .lightbox-info { opacity: 1; }
-        .lightbox-year { font-family: 'Cinzel Decorative', cursive; font-size: 2.8rem; color: var(--gold); }
-        .lightbox-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); margin-top: 5px; }
-        .lightbox-hint { font-size: 0.8rem; color: var(--gold-light); margin-top: 12px; opacity: 0.6; }
+        .lightbox-bg.active ~ .lightbox-info { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: all; }
+        .lb-yr { font-family: 'Cinzel Decorative', cursive; font-size: 2.5rem; color: var(--h-gold); line-height: 1; margin-bottom: 5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+        .lb-nm { font-family: var(--font-heading); font-size: 1.8rem; color: var(--h-blue); font-weight: 700; margin-top: 5px; }
+        .lightbox-hint { font-size: 0.8rem; color: var(--h-gold-light); margin-top: 12px; opacity: 0.6; }
 
         /* ═══ Mobile ═══ */
         @media (max-width: 640px) {
@@ -311,8 +337,8 @@
 </div>
 
 <div class="lightbox-info" id="lbInfo">
-    <div class="lightbox-year" id="lbYear"></div>
-    <div class="lightbox-name" id="lbName"></div>
+    <div class="lb-yr" id="lbYear"></div>
+    <div class="lb-nm" id="lbName"></div>
     <div class="lightbox-hint">▶ Klick auf die Plakette zum Drehen</div>
 </div>
 
