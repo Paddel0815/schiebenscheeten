@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harpstedter Bürgerschützen - Entwurf 2026</title>
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Color Palette & Variables */
+        :root {
+            --primary-blue: #002B5B;      /* Deep Harpstedt Blue */
+            --secondary-blue: #001B3A;    /* Darker Blue for depth */
+            --accent-gold: #C5A880;       /* Elegant Gold for medals/accents */
+            --bg-light: #F8F9FA;          /* Off-White for clean sections */
+            --text-dark: #1A1A1A;
+            --text-light: #FFFFFF;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 43, 91, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar-brand {
+            color: var(--text-light);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: var(--accent-gold);
+        }
+
+        .navbar-nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .navbar-nav a {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .btn-login {
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 27, 58, 0.7), rgba(0, 27, 58, 0.8)), 
+                        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            background: var(--primary-blue);
+            padding: 4rem 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            min-width: 120px;
+        }
+
+        .countdown-item h3 {
+            font-size: 3rem;
+            font-family: var(--font-sans);
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-item p {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        /* Die Rotts Section */
+        .rotts-section {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .rotts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .rott-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+
+        .rott-card:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-10px);
+        }
+
+        .rott-card i {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .rott-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-family: var(--font-serif);
+        }
+
+        .rott-card:hover h3, .rott-card:hover p {
+            color: white;
+        }
+
+        /* Info Split Section */
+        .info-split {
+            display: flex;
+            align-items: center;
+            background: var(--bg-light);
+        }
+
+        .info-image {
+            flex: 1;
+            height: 600px;
+            background: url('https://images.unsplash.com/photo-1578589318433-39b5de440c3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+        }
+
+        .info-content {
+            flex: 1;
+            padding: 5rem 8%;
+        }
+
+        .info-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-content p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .read-more {
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .read-more:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-blue);
+            color: white;
+            text-align: center;
+            padding: 4rem 20px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .info-split { flex-direction: column; }
+            .info-image { width: 100%; height: 400px; }
+            .countdown-grid { flex-wrap: wrap; }
+            .countdown-item { flex: 1 1 40%; }
+            .navbar-nav { display: none; } /* Would be replaced by a mobile menu icon */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i class="fa-solid fa-shield-halved"></i>
+            Harpstedter Bürgerschützen
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="#">Festablauf</a></li>
+            <li><a href="#">Die Rotts</a></li>
+            <li><a href="#">Historie</a></li>
+            <li><a href="#">Galerie</a></li>
+            <li><a href="#" class="btn-login"><i class="fa-solid fa-user"></i> Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-subtitle">Tradition seit 1509</div>
+        <h1>Dat ole schall bliewen</h1>
+        <p>Erlebe das traditionsreichste Fest in Harpstedt. Ein Fest der Bürger, für die Bürger. Zusammenhalt, Stolz und eine Geschichte, die ihresgleichen sucht.</p>
+        <a href="#" class="btn-primary">Festprogramm ansehen</a>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section">
+        <h2 style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 10px;">Der Pfingstdienstag naht</h2>
+        <p style="opacity: 0.8;">Noch bis zum großen Ausmarsch</p>
+        <div class="countdown-grid">
+            <div class="countdown-item">
+                <h3>42</h3>
+                <p>Tage</p>
+            </div>
+            <div class="countdown-item">
+                <h3>14</h3>
+                <p>Stunden</p>
+            </div>
+            <div class="countdown-item">
+                <h3>30</h3>
+                <p>Minuten</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Die Rotts -->
+    <section class="rotts-section">
+        <div class="section-header">
+            <h2>Unsere vier Rotts</h2>
+            <p>Die Einteilung in vier Rotts hat sich seit Jahrhunderten erhalten und bildet das Fundament der Bürgerschützen.</p>
+        </div>
+        
+        <div class="rotts-grid">
+            <!-- Rott I -->
+            <div class="rott-card">
+                <i class="fa-solid fa-chess-rook"></i>
+                <h3>I. Rott</h3>
+                <p>Das stolze Garderott mit dem Quartier in der Amtsfreiheit.</p>
+            </div>
+            <!-- Rott II -->
+            <div class="rott-card">
+                <i class="fa-solid fa-chess-knight"></i>
+                <h3>II. Rott</h3>
+                <p>Die starke Truppe aus dem Herzen von Harpstedt.</p>
+            </div>
+            <!-- Rott III -->
+            <div class="rott-card">
+                <i class="fa-solid fa-chess-bishop"></i>
+                <h3>III. Rott</h3>
+                <p>Geprägt durch langen Zusammenhalt und Tradition.</p>
+            </div>
+            <!-- Rott IV -->
+            <div class="rott-card">
+                <i class="fa-solid fa-chess-queen"></i>
+                <h3>IV. Rott</h3>
+                <p>Die standhafte Gemeinschaft am Rande des Fleckens.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Split -->
+    <section class="info-split">
+        <div class="info-image"></div>
+        <div class="info-content">
+            <h2>Die Königskette</h2>
+            <p>Ein echtes Geschichtsbuch zum Umhängen. Von der ältesten Braunschweiger Silbermünze aus dem Jahre 1583 über den silbernen Papagoyen bis zu den neuesten Plaketten der amtierenden Könige.</p>
+            <p>Die schwere Kette ist das Zeichen der höchsten Würde, die ein Harpstedter Bürger erringen kann.</p>
+            <a href="#" class="read-more">Die ganze Historie entdecken <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Harpstedter Bürgerschützen</div>
+        <p style="opacity: 0.6; font-size: 0.9rem; margin-top: 10px;">Ein Weichbildrecht von 1396. Gelebt im Jahr 2026.</p>
+    </footer>
+
+</body>
+</html>

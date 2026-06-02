@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harpstedter Bürgerschützen von 1509</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --blue-deep: #0B1D3A;
+            --blue-mid: #1B3A6B;
+            --blue-bright: #2E5EA6;
+            --white: #FFFFFF;
+            --off-white: #F6F7F9;
+            --silver: #C4CDD8;
+            --silver-light: #E8ECF1;
+            --gold: #B8941F;
+            --gold-light: #D4B44A;
+            --text: #0B1D3A;
+            --text-muted: #6B7A8D;
+
+            --rott1: #C43E3E;
+            --rott2: #D47A3E;
+            --rott3: #3E7FC4;
+            --rott4: #3EA66B;
+
+            --sans: 'Outfit', sans-serif;
+            --serif: 'Instrument Serif', serif;
+            --r: 20px;
+            --gap: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--sans); background: var(--off-white); color: var(--text); }
+        a { text-decoration: none; color: inherit; }
+
+        /* =============================================
+           TICKER
+           ============================================= */
+        .ticker {
+            background: var(--blue-deep);
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            display: flex;
+            align-items: center;
+            height: 38px;
+            overflow: hidden;
+        }
+        .ticker-badge {
+            background: #C43E3E;
+            padding: 0 14px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+        .ticker-badge .dot {
+            width: 7px; height: 7px;
+            background: #fff;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 50% { opacity: .2; } }
+        .ticker-scroll {
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+            mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent);
+        }
+        .ticker-scroll span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 28s linear infinite;
+        }
+        @keyframes marquee { to { transform: translateX(-100%); } }
+
+        /* =============================================
+           NAV
+           ============================================= */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(246,247,249,0.85);
+            backdrop-filter: blur(24px) saturate(1.5);
+            border-bottom: 1px solid var(--silver-light);
+        }
+        .nav-row {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 4vw, 3rem);
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--blue-deep);
+        }
+        .logo i { font-style: italic; color: var(--gold); }
+        .nav-menu {
+            display: flex; gap: 2rem; list-style: none;
+        }
+        .nav-menu a {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.2s;
+        }
+        .nav-menu a:hover { color: var(--blue-deep); }
+
+        /* =============================================
+           BENTO HERO – The big idea.
+           No hero image. Typography IS the hero.
+           ============================================= */
+        .bento-hero {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            padding-top: clamp(2rem, 5vw, 4rem);
+        }
+
+        /* Giant Title */
+        .headline {
+            font-family: var(--serif);
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 0.95;
+            color: var(--blue-deep);
+            margin-bottom: 2rem;
+            max-width: 900px;
+        }
+        .headline i {
+            font-style: italic;
+            color: var(--blue-mid);
+        }
+        .headline .year {
+            font-family: var(--sans);
+            font-weight: 300;
+            font-size: 0.35em;
+            color: var(--gold);
+            vertical-align: super;
+            margin-left: 8px;
+            letter-spacing: 0.05em;
+        }
+
+        /* =============================================
+           BENTO GRID – alles auf einer Ebene
+           ============================================= */
+        .bento {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(80px, auto);
+            gap: var(--gap);
+        }
+
+        .cell {
+            background: var(--white);
+            border-radius: var(--r);
+            border: 1px solid var(--silver-light);
+            overflow: hidden;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .cell:hover {
+            box-shadow: 0 12px 40px rgba(11,29,58,0.08);
+            transform: translateY(-2px);
+        }
+
+        /* CELL: Countdown */
+        .cell-countdown {
+            grid-column: span 4;
+            grid-row: span 2;
+            background: var(--blue-deep);
+            color: var(--white);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cell-countdown .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            opacity: 0.6;
+        }
+        .cd-numbers {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .cd-num {
+            text-align: center;
+        }
+        .cd-num strong {
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            line-height: 1;
+            display: block;
+            color: var(--gold-light);
+        }
+        .cd-num span {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.5;
+        }
+        .cd-date {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* CELL: Weather */
+        .cell-weather {
+            grid-column: span 3;
+            grid-row: span 1;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: linear-gradient(135deg, #E8F0FE, #F6F7F9);
+        }
+        .cell-weather i {
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+        .weather-info strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--blue-deep);
+        }
+        .weather-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* CELL: Rott-Finder */
+        .cell-finder {
+            grid-column: span 5;
+            grid-row: span 1;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border: 2px dashed var(--silver);
+            background: var(--white);
+        }
+        .cell-finder .finder-icon {
+            width: 48px; height: 48px;
+            background: var(--blue-deep);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .cell-finder .finder-text {
+            flex: 1;
+        }
+        .cell-finder .finder-text strong {
+            display: block; font-size: 0.95rem; margin-bottom: 2px;
+        }
+        .cell-finder .finder-text span {
+            font-size: 0.8rem; color: var(--text-muted);
+        }
+        .finder-form {
+            display: flex;
+            border: 1px solid var(--silver-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .finder-form input {
+            border: none;
+            padding: 10px 14px;
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            width: 180px;
+            outline: none;
+            background: var(--off-white);
+        }
+        .finder-form button {
+            background: var(--blue-deep);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* CELL: König (groß) */
+        .cell-koenig {
+            grid-column: span 8;
+            grid-row: span 4;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--white);
+        }
+        .cell-koenig .photo {
+            background-size: cover;
+            background-position: center;
+            min-height: 100%;
+        }
+        .cell-koenig .info {
+            padding: clamp(2rem, 4vw, 3.5rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .cell-koenig .info .tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .cell-koenig .info h2 {
+            font-family: var(--serif);
+            font-size: 2.5rem;
+            line-height: 1.1;
+            color: var(--blue-deep);
+            margin-bottom: 1rem;
+        }
+        .cell-koenig .info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .rott-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 1.5rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1.5px solid;
+        }
+        .rott-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* CELL: Kinderkönig (kleiner) */
+        .cell-kinderkoenig {
+            grid-column: span 4;
+            grid-row: span 4;
+            display: flex;
+            flex-direction: column;
+        }
+        .cell-kinderkoenig .photo {
+            flex: 1;
+            background-size: cover;
+            background-position: top center;
+            min-height: 260px;
+        }
+        .cell-kinderkoenig .info {
+            padding: 1.5rem 2rem;
+        }
+        .cell-kinderkoenig .info .tag {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .cell-kinderkoenig .info h3 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            color: var(--blue-deep);
+            margin-bottom: 0.4rem;
+        }
+        .cell-kinderkoenig .info p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* CELL: Rotts */
+        .cell-rott {
+            grid-column: span 3;
+            grid-row: span 2;
+            padding: 2rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .cell-rott::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .cell-rott.r1::before { background: var(--rott1); }
+        .cell-rott.r2::before { background: var(--rott2); }
+        .cell-rott.r3::before { background: var(--rott3); }
+        .cell-rott.r4::before { background: var(--rott4); }
+
+        .cell-rott .rott-roman {
+            font-family: var(--serif);
+            font-size: 3rem;
+            line-height: 1;
+            margin-bottom: 0.8rem;
+        }
+        .cell-rott.r1 .rott-roman { color: var(--rott1); }
+        .cell-rott.r2 .rott-roman { color: var(--rott2); }
+        .cell-rott.r3 .rott-roman { color: var(--rott3); }
+        .cell-rott.r4 .rott-roman { color: var(--rott4); }
+
+        .cell-rott h3 {
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+        .cell-rott .rott-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .cell-rott .arrow {
+            position: absolute;
+            bottom: 1.5rem; right: 1.5rem;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--off-white);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+        .cell-rott:hover .arrow {
+            background: var(--blue-deep);
+            color: var(--white);
+        }
+
+        /* CELL: News */
+        .cell-news {
+            grid-column: span 4;
+            grid-row: span 3;
+            display: flex;
+            flex-direction: column;
+        }
+        .cell-news .news-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .news-cat {
+            position: absolute;
+            bottom: 12px; left: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: white;
+        }
+        .news-cat.allg { background: var(--blue-mid); }
+        .news-cat.r4 { background: var(--rott4); }
+        .cell-news .news-text {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .cell-news .news-date {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.5rem;
+        }
+        .cell-news h3 {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            line-height: 1.3;
+            color: var(--blue-deep);
+            margin-bottom: 0.5rem;
+        }
+        .cell-news p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex: 1;
+        }
+
+        /* CELL: Kalender */
+        .cell-kalender {
+            grid-column: span 4;
+            grid-row: span 3;
+            padding: 0;
+        }
+        .kal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--silver-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .kal-header i { color: var(--gold); font-size: 1.1rem; }
+        .kal-header h3 {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+        }
+        .kal-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid var(--silver-light);
+        }
+        .kal-item:last-child { border-bottom: none; }
+        .kal-day {
+            min-width: 44px;
+            text-align: center;
+        }
+        .kal-day strong {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            line-height: 1;
+            color: var(--blue-deep);
+            display: block;
+        }
+        .kal-day span {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .kal-info h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .kal-info p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .kal-dot {
+            display: inline-block;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        /* CELL: Galerie */
+        .cell-galerie {
+            grid-column: span 8;
+            grid-row: span 3;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 1fr 1fr;
+            gap: 2px;
+        }
+        .cell-galerie .gi {
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: 0.4s;
+            position: relative;
+        }
+        .cell-galerie .gi:hover { filter: brightness(1.15); }
+        .cell-galerie .gi:first-child {
+            grid-row: span 2;
+            border-radius: var(--r) 0 0 var(--r);
+        }
+        .cell-galerie .gi:last-child {
+            border-radius: 0 0 var(--r) 0;
+        }
+        .cell-galerie .gi:nth-child(2) {
+            border-radius: 0 var(--r) 0 0;
+        }
+        .galerie-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(11,29,58,0.8), transparent);
+            color: white;
+        }
+        .galerie-overlay .label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            opacity: 0.7;
+        }
+        .galerie-overlay h3 {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        /* CELL: U18 */
+        .cell-u18 {
+            grid-column: span 12;
+            grid-row: span 1;
+            background: var(--blue-deep);
+            color: white;
+            padding: 2rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .cell-u18 h3 {
+            font-family: var(--sans);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.2rem;
+        }
+        .cell-u18 p {
+            font-size: 0.88rem;
+            opacity: 0.7;
+        }
+        .cell-u18 a {
+            flex-shrink: 0;
+            background: var(--gold);
+            color: var(--blue-deep);
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: 0.3s;
+        }
+        .cell-u18 a:hover { background: var(--gold-light); }
+
+        /* FOOTER */
+        footer {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--silver-light);
+        }
+    </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-badge"><div class="dot"></div> Live</div>
+    <div class="ticker-scroll">
+        <span>Uwe Fastenau (III. Rott) trifft eine 12 und ist im Umschießen! +++ 3. Runde Umschießen: Nur die 11er kommen weiter – noch 3 Schützen dabei +++ Wer holt die Kette? +++</span>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-row">
+        <a href="#" class="logo">Harpstedt <i>1509</i></a>
+        <ul class="nav-menu">
+            <li><a href="#">Das Fest</a></li>
+            <li><a href="#">Rotts</a></li>
+            <li><a href="#">Galerie</a></li>
+            <li><a href="#">Geschichte</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- GIANT HEADLINE -->
+<div class="bento-hero">
+    <h1 class="headline">
+        Dat ole<br>schall <i>bliewen</i><span class="year">seit 1509</span>
+    </h1>
+</div>
+
+<!-- BENTO GRID -->
+<div class="bento">
+
+    <!-- Row 1: Countdown + Wetter + Rott-Finder -->
+    <div class="cell cell-countdown">
+        <div>
+            <div class="label">Countdown zum Fest</div>
+            <div class="cd-numbers">
+                <div class="cd-num"><strong>42</strong><span>Tage</span></div>
+                <div class="cd-num"><strong>14</strong><span>Std</span></div>
+                <div class="cd-num"><strong>30</strong><span>Min</span></div>
+            </div>
+        </div>
+        <div class="cd-date">Pfingstdienstag · 2. Juni 2026</div>
+    </div>
+
+    <div class="cell cell-weather">
+        <i class="fa-solid fa-sun"></i>
+        <div class="weather-info">
+            <strong>22°C · Sonnig</strong>
+            <span>7-Tage-Prognose Harpstedt</span>
+        </div>
+    </div>
+
+    <div class="cell cell-finder">
+        <div class="finder-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="finder-text">
+            <strong>Rott-Finder</strong>
+            <span>Welches Rott gehört zu deiner Straße?</span>
+        </div>
+        <div class="finder-form">
+            <input type="text" placeholder="Straße eingeben…">
+            <button>Finden</button>
+        </div>
+    </div>
+
+    <!-- Row 2-3: König + Kinderkönig -->
+    <div class="cell cell-koenig">
+        <div class="photo" style="background-image: url('https://schiebenscheeten.de/images/2026/K%C3%B6nig_Uwe.jpeg');"></div>
+        <div class="info">
+            <div class="tag">Bürgerschützenkönig 2026</div>
+            <h2>Vera & Uwe Fastenau</h2>
+            <p>Das neue Königspaar repräsentiert den Flecken Harpstedt mit Stolz und Tradition.</p>
+            <div class="rott-pill" style="border-color: var(--rott3); color: var(--rott3);">
+                <span class="dot" style="background: var(--rott3);"></span> III. Rott
+            </div>
+        </div>
+    </div>
+
+    <div class="cell cell-kinderkoenig">
+        <div class="photo" style="background-image: url('https://schiebenscheeten.de/images/2026/Kinderk%C3%B6nig2.jpeg');"></div>
+        <div class="info">
+            <div class="tag">Kinderkönig 2026</div>
+            <h3>Paul Windhusen</h3>
+            <p>Königin Bente Kasch, Ehrendamen Luise Hormann und Frida Konnemann.</p>
+            <div class="rott-pill" style="border-color: var(--rott4); color: var(--rott4); margin-top: 0.8rem; font-size: 0.72rem;">
+                <span class="dot" style="background: var(--rott4);"></span> IV. Rott
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 4: Die 4 Rotts -->
+    <div class="cell cell-rott r1">
+        <div class="rott-roman">I.</div>
+        <h3>I. Rott</h3>
+        <div class="rott-sub">Amtsfreiheit</div>
+        <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cell cell-rott r2">
+        <div class="rott-roman">II.</div>
+        <h3>II. Rott</h3>
+        <div class="rott-sub">Herzen von Harpstedt</div>
+        <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cell cell-rott r3">
+        <div class="rott-roman">III.</div>
+        <h3>III. Rott</h3>
+        <div class="rott-sub">Langer Zusammenhalt</div>
+        <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+    <div class="cell cell-rott r4">
+        <div class="rott-roman">IV.</div>
+        <h3>IV. Rott</h3>
+        <div class="rott-sub">Rande des Fleckens</div>
+        <div class="arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    </div>
+
+    <!-- Row 5-6: News + Kalender -->
+    <div class="cell cell-news">
+        <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1541703607218-a681cbfba78b?w=600');">
+            <span class="news-cat allg">Allgemein</span>
+        </div>
+        <div class="news-text">
+            <div class="news-date">15. Mai 2026</div>
+            <h3>Neue Banner & Sponsorendank</h3>
+            <p>Die Leutnante haben frische Banner an den Ortseingängen aufgestellt.</p>
+        </div>
+    </div>
+
+    <div class="cell cell-news">
+        <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1509822929063-6b6cfc9b42f2?w=600');">
+            <span class="news-cat r4">IV. Rott</span>
+        </div>
+        <div class="news-text">
+            <div class="news-date">02. Mai 2026</div>
+            <h3>Kinderkönig feiert im eigenen Rott</h3>
+            <p>Paul Windhusen lädt zum gemütlichen Nachmittag ein.</p>
+        </div>
+    </div>
+
+    <div class="cell cell-kalender">
+        <div class="kal-header">
+            <i class="fa-regular fa-calendar"></i>
+            <h3>Termine</h3>
+        </div>
+        <div class="kal-item">
+            <div class="kal-day"><strong>14</strong><span>Mai</span></div>
+            <div class="kal-info">
+                <h4><span class="kal-dot" style="background: var(--gold);"></span>Himmelfahrtsversammlung</h4>
+                <p>Koems-Saal · 10:00 Uhr</p>
+            </div>
+        </div>
+        <div class="kal-item">
+            <div class="kal-day"><strong>23</strong><span>Mai</span></div>
+            <div class="kal-info">
+                <h4><span class="kal-dot" style="background: var(--rott3);"></span>Rottversammlung III. Rott</h4>
+                <p>Gaststätte Pagels · 19:30 Uhr</p>
+            </div>
+        </div>
+        <div class="kal-item">
+            <div class="kal-day"><strong>02</strong><span>Jun</span></div>
+            <div class="kal-info">
+                <h4><span class="kal-dot" style="background: var(--gold);"></span>Bürgerschützenfest</h4>
+                <p>Antreten · Marktplatz</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 7: Galerie + Kalender extends -->
+    <div class="cell cell-galerie">
+        <div class="gi" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800');">
+            <div class="galerie-overlay">
+                <div class="label">Bilder-Archiv</div>
+                <h3>Galerie öffnen →</h3>
+            </div>
+        </div>
+        <div class="gi" style="background-image: url('https://images.unsplash.com/photo-1533174000222-65e70c804f58?w=600');"></div>
+        <div class="gi" style="background-image: url('https://images.unsplash.com/photo-1507676184212-d03305a527e4?w=600');"></div>
+        <div class="gi" style="background-image: url('https://images.unsplash.com/photo-1542038383-7c98f805a812?w=600');"></div>
+        <div class="gi" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600');"></div>
+    </div>
+
+    <!-- U18 Banner -->
+    <div class="cell cell-u18">
+        <div>
+            <h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--gold); margin-right: 6px;"></i> Wichtig für 17-Jährige & Eltern</h3>
+            <p>Ab jetzt auch mit 17 am Schiebenscheeten teilnehmen. Infos zum grünen Band und „Muttizettel".</p>
+        </div>
+        <a href="#">U18-Infos</a>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Harpstedter Bürgerschützen von 1509 · Dat ole schall bliewen</p>
+</footer>
+
+</body>
+</html>

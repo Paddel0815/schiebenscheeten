@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harpstedter Bürgerschützen - Finaler Entwurf 2026</title>
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Harpstedt 2026 Color Palette */
+        :root {
+            --blue: #002B5B;          /* Harpstedter Königsblau */
+            --blue-light: #004080;
+            --white: #FFFFFF;
+            --silver: #E0E0E0;        /* Silber für Akzente */
+            --gold: #D4AF37;          /* Gold für besondere Akzente (z.B. Krone) */
+            --bg-light: #F8F9FA;
+            --text-dark: #1A1A1A;
+            --text-gray: #666666;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans); color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 700; color: var(--blue); }
+        a { text-decoration: none; color: inherit; }
+
+        /* Container */
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 6rem 0; }
+
+        /* 1. Header & Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 43, 91, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            color: var(--white);
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar-brand i { color: var(--silver); }
+
+        .navbar-nav { display: flex; gap: 2.5rem; list-style: none; align-items: center;}
+        .navbar-nav a { color: var(--white); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .navbar-nav a:hover { color: var(--silver); }
+        
+        .btn-login {
+            border: 2px solid var(--white);
+            padding: 0.6rem 1.8rem;
+            border-radius: 30px;
+        }
+        .btn-login:hover { background: var(--white); color: var(--blue) !important; }
+
+        /* 2. Hero Section mit integriertem Countdown */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 43, 91, 0.7), rgba(0, 43, 91, 0.3)), 
+                        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            padding-top: 80px; /* Offset for navbar */
+        }
+
+        .hero h1 { color: var(--white); font-size: 5rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.4rem; max-width: 700px; margin: 0 auto; font-weight: 300; opacity: 0.9; }
+
+        .countdown-widget {
+            position: absolute;
+            bottom: -50px;
+            background: var(--white);
+            padding: 2rem 4rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .cd-title { color: var(--blue); text-align: left; }
+        .cd-title h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .cd-title p { color: var(--text-gray); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;}
+        
+        .cd-timer { display: flex; gap: 2rem; color: var(--blue); text-align: center; }
+        .cd-timer div h4 { font-family: var(--font-sans); font-size: 3rem; line-height: 1; margin-bottom: 5px; }
+        .cd-timer div span { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; color: var(--text-gray); }
+
+        /* 3. Majestäten Section */
+        .majesties { background: var(--bg-light); padding-top: 10rem; /* Platz für Countdown */ padding-bottom: 6rem;}
+        
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-gray); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+        .majesty-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+
+        .majesty-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--blue);
+        }
+
+        .majesty-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .majesty-child .majesty-image { height: 300px; }
+
+        .majesty-info { padding: 2.5rem; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;}
+        .majesty-info h4 { font-family: var(--font-sans); color: var(--text-gray); font-weight: 600; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 10px;}
+        .majesty-info h3 { font-size: 2.2rem; margin-bottom: 1rem; }
+        .majesty-info p { color: var(--text-gray); font-size: 1.1rem; }
+
+        /* 4. Die 4 Rotts */
+        .rotts-section { background: var(--white); }
+        .rotts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+        
+        .rott-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid #EAEAEA;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .rott-card:hover {
+            background: var(--blue);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,43,91,0.15);
+        }
+
+        .rott-card i { font-size: 2.5rem; color: var(--silver); margin-bottom: 1.5rem; transition: color 0.3s; }
+        .rott-card h3 { font-size: 1.8rem; margin-bottom: 1rem; transition: color 0.3s; }
+        .rott-card p { color: var(--text-gray); transition: color 0.3s; }
+
+        .rott-card:hover h3, .rott-card:hover p, .rott-card:hover i { color: var(--white); }
+
+        /* 5. News Section */
+        .news-section { background: var(--bg-light); }
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+        
+        .news-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+        }
+        .news-card:hover { transform: translateY(-5px); }
+
+        .news-image { height: 220px; background-size: cover; background-position: center; }
+        .news-content { padding: 2rem; }
+        .news-date { color: var(--blue); font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; display: block;}
+        .news-title { font-size: 1.4rem; margin-bottom: 15px; color: var(--text-dark);}
+        .news-card p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* 6. Footer */
+        footer { background: var(--blue); color: var(--white); padding: 5rem 5% 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; max-width: 1300px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4rem; margin-bottom: 2rem;}
+        
+        .footer-brand h2 { color: var(--white); font-size: 2rem; margin-bottom: 1rem; }
+        .footer-brand p { opacity: 0.7; max-width: 400px; }
+        
+        .footer-links h4 { color: var(--silver); font-size: 1.2rem; margin-bottom: 1.5rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { opacity: 0.7; transition: opacity 0.3s; }
+        .footer-links a:hover { opacity: 1; color: var(--silver); }
+
+        .copyright { text-align: center; opacity: 0.5; font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .majesty-grid { grid-template-columns: 1fr; }
+            .countdown-widget { flex-direction: column; gap: 2rem; text-align: center; padding: 2rem; }
+            .cd-title { text-align: center; }
+            .rotts-grid { grid-template-columns: repeat(2, 1fr); }
+            .news-grid { grid-template-columns: 1fr; }
+            .navbar-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <i class="fa-solid fa-shield-halved"></i>
+            Harpstedt
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="#">Bürgerschützenfest</a></li>
+            <li><a href="#">Kinderschützenfest</a></li>
+            <li><a href="#">Die Rotts</a></li>
+            <li><a href="#">Akteure</a></li>
+            <li><a href="#">Galerie</a></li>
+            <li><a href="#" class="btn-login"><i class="fa-solid fa-user"></i> Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- 2. Hero & Countdown -->
+    <section class="hero">
+        <div>
+            <h1>Dat ole schall bliewen</h1>
+            <p>Die Harpstedter Bürgerschützen. Tradition, Gemeinschaft und Zusammenhalt im Flecken seit über 500 Jahren.</p>
+        </div>
+
+        <div class="countdown-widget">
+            <div class="cd-title">
+                <h3>Das Fest rückt näher</h3>
+                <p>Nächster Pfingstdienstag</p>
+            </div>
+            <div class="cd-timer">
+                <div><h4>42</h4><span>Tage</span></div>
+                <div><h4>14</h4><span>Std</span></div>
+                <div><h4>30</h4><span>Min</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Majestäten -->
+    <section class="majesties section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Unsere Majestäten</h2>
+                <p>Sie repräsentieren den Flecken und führen die Tradition fort. Unsere amtierenden Könige des aktuellen Festjahres.</p>
+            </div>
+
+            <div class="majesty-grid">
+                <!-- Bürgerschützenkönig -->
+                <div class="majesty-card">
+                    <div class="majesty-image" style="background-image: url('https://schiebenscheeten.de/images/2026/K%C3%B6nig_Uwe.jpeg');"></div>
+                    <div class="majesty-info">
+                        <h4>Bürgerschützenkönig 2026</h4>
+                        <h3>Uwe und Vera Fastenau</h3>
+                        <p>III. Rott</p>
+                    </div>
+                </div>
+
+                <!-- Kinderkönig -->
+                <div class="majesty-card majesty-child">
+                    <div class="majesty-image" style="background-image: url('https://schiebenscheeten.de/images/2026/Kinderk%C3%B6nig2.jpeg'); background-position: top;"></div>
+                    <div class="majesty-info">
+                        <h4>Kinderkönig 2026</h4>
+                        <h3>Paul Windhusen & Bente Kasch</h3>
+                        <p>IV. Rott. Ehrendamen: Luise Hormann und Frida Konnemann.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Die Rotts -->
+    <section class="rotts-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Die vier Rotts</h2>
+                <p>Die historische Einteilung des Fleckens bildet bis heute das Fundament unserer Gemeinschaft.</p>
+            </div>
+            
+            <div class="rotts-grid">
+                <div class="rott-card">
+                    <i class="fa-solid fa-flag"></i>
+                    <h3>I. Rott</h3>
+                    <p>Das Garderott der Amtsfreiheit</p>
+                </div>
+                <div class="rott-card">
+                    <i class="fa-solid fa-flag"></i>
+                    <h3>II. Rott</h3>
+                    <p>Im Herzen von Harpstedt</p>
+                </div>
+                <div class="rott-card">
+                    <i class="fa-solid fa-flag"></i>
+                    <h3>III. Rott</h3>
+                    <p>Starker Zusammenhalt</p>
+                </div>
+                <div class="rott-card">
+                    <i class="fa-solid fa-flag"></i>
+                    <h3>IV. Rott</h3>
+                    <p>Standhaft am Rande des Fleckens</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. News -->
+    <section class="news-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Aktuelles</h2>
+                <p>Wichtige Neuigkeiten rund um das Bürgerschützenfest und den Flecken Harpstedt.</p>
+            </div>
+
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600');"></div>
+                    <div class="news-content">
+                        <span class="news-date">15. Mai 2026</span>
+                        <h3 class="news-title">Arbeitseinsatz am Koems-Saal</h3>
+                        <p>Zur Vorbereitung auf das Fest treffen sich alle Helfer am Samstagmorgen auf dem Festplatz.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1509822929063-6b6cfc9b42f2?w=600');"></div>
+                    <div class="news-content">
+                        <span class="news-date">02. Mai 2026</span>
+                        <h3 class="news-title">Neue Historien-Bilder online</h3>
+                        <p>Das Archiv wurde erweitert. Ab sofort sind die Bilder der Jahre 1980 bis 1989 in der Galerie verfügbar.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1533174000222-65e70c804f58?w=600');"></div>
+                    <div class="news-content">
+                        <span class="news-date">20. April 2026</span>
+                        <h3 class="news-title">Die Prager proben bereits</h3>
+                        <p>Die Musikkapelle hat das diesjährige Repertoire für den großen Ausmarsch festgelegt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h2>Harpstedter<br>Bürgerschützen</h2>
+                <p>Ein Weichbildrecht von 1396. Tradition und Zusammenhalt, gelebt im Jahr 2026.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Menü</h4>
+                <ul>
+                    <li><a href="#">Bürgerschützenfest</a></li>
+                    <li><a href="#">Kinderschützenfest</a></li>
+                    <li><a href="#">Die Rotts</a></li>
+                    <li><a href="#">Akteure</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Informationen</h4>
+                <ul>
+                    <li><a href="#">Galerie</a></li>
+                    <li><a href="#">Historie</a></li>
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Harpstedter Bürgerschützen. Alle Rechte vorbehalten.
+        </div>
+    </footer>
+
+</body>
+</html>

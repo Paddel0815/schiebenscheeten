@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konzept 3: App / Dashboard (User-Centric)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --blue: #002B5B; --gold: #D4AF37; --bg: #f3f4f6; --success: #16a34a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: #1f2937; }
+        
+        /* App Header */
+        .app-header { background: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;}
+        .user-profile { display: flex; align-items: center; gap: 1rem; }
+        .avatar { width: 40px; height: 40px; background: var(--blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .user-info h3 { font-size: 1rem; color: var(--blue); }
+        .user-info p { font-size: 0.8rem; color: #6b7280; font-weight: 600; }
+        
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        
+        /* Status Card */
+        .status-card { background: linear-gradient(135deg, var(--blue), #004080); border-radius: 16px; padding: 2rem; color: white; margin-bottom: 2rem; box-shadow: 0 10px 25px rgba(0,43,91,0.2); position: relative; overflow: hidden;}
+        .status-card::after { content: '\f132'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: -20px; bottom: -20px; font-size: 8rem; opacity: 0.1; }
+        .countdown-large { font-size: 3rem; font-weight: 800; line-height: 1; margin: 1rem 0; color: var(--gold);}
+        
+        .payment-status { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-top: 1rem;}
+        .payment-status.paid i { color: #4ade80; }
+        
+        /* Quick Actions Grid */
+        .action-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .action-btn { background: white; border-radius: 12px; padding: 1.5rem 1rem; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s;}
+        .action-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .action-btn i { font-size: 1.5rem; color: var(--blue); margin-bottom: 0.5rem; }
+        .action-btn span { display: block; font-size: 0.8rem; font-weight: 600; color: #4b5563; }
+        
+        /* Timeline / Next Events */
+        .timeline { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .timeline h3 { margin-bottom: 1.5rem; color: var(--blue); }
+        .event-item { display: flex; gap: 1.5rem; margin-bottom: 1.5rem; position: relative; }
+        .event-item::before { content: ''; position: absolute; left: 24px; top: 40px; bottom: -20px; width: 2px; background: #e5e7eb; }
+        .event-item:last-child::before { display: none; }
+        
+        .event-date { width: 50px; height: 50px; background: #f3f4f6; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; border: 2px solid white;}
+        .event-date strong { font-size: 1.1rem; color: var(--blue); line-height: 1; }
+        .event-date span { font-size: 0.7rem; text-transform: uppercase; color: #6b7280; font-weight: 600;}
+        
+        .event-details { padding-top: 5px; }
+        .event-details h4 { font-size: 1rem; color: #1f2937; margin-bottom: 2px;}
+        .event-details p { font-size: 0.85rem; color: #6b7280; }
+        .event-tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; margin-top: 5px; }
+        .tag-rott { background: #fee2e2; color: #991b1b; }
+        .tag-global { background: #e0e7ff; color: #3730a3; }
+    </style>
+</head>
+<body>
+    <div class="app-header">
+        <div class="user-profile">
+            <div class="avatar">UF</div>
+            <div class="user-info">
+                <h3>Uwe Fastenau</h3>
+                <p>III. Rott • König</p>
+            </div>
+        </div>
+        <div>
+            <i class="fa-solid fa-bell" style="font-size: 1.2rem; color: #9ca3af; cursor: pointer;"></i>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Dashboard Status -->
+        <div class="status-card">
+            <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8;">Countdown zum Fest</div>
+            <div class="countdown-large">42 Tage</div>
+            <p>Pfingstdienstag, 2. Juni 2026</p>
+            
+            <div class="payment-status paid">
+                <i class="fa-solid fa-circle-check"></i> Schützenbeitrag 2026 bezahlt
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-grid">
+            <div class="action-btn">
+                <i class="fa-solid fa-qrcode"></i>
+                <span>Mein Ticket</span>
+            </div>
+            <div class="action-btn">
+                <i class="fa-solid fa-images"></i>
+                <span>Galerie</span>
+            </div>
+            <div class="action-btn">
+                <i class="fa-solid fa-beer-mug-empty"></i>
+                <span>Getränke</span>
+            </div>
+            <div class="action-btn">
+                <i class="fa-solid fa-users"></i>
+                <span>Mein Rott</span>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <h3>Anstehende Termine</h3>
+            
+            <div class="event-item">
+                <div class="event-date">
+                    <strong>12</strong>
+                    <span>Mai</span>
+                </div>
+                <div class="event-details">
+                    <h4>Rott-Versammlung</h4>
+                    <p>Gaststätte Pagels, 19:30 Uhr</p>
+                    <span class="event-tag tag-rott">III. Rott</span>
+                </div>
+            </div>
+            
+            <div class="event-item">
+                <div class="event-date">
+                    <strong>20</strong>
+                    <span>Mai</span>
+                </div>
+                <div class="event-details">
+                    <h4>Himmelfahrtsversammlung</h4>
+                    <p>Koems-Saal, 10:00 Uhr</p>
+                    <span class="event-tag tag-global">Bürgerschützen</span>
+                </div>
+            </div>
+            
+            <div class="event-item">
+                <div class="event-date">
+                    <strong>02</strong>
+                    <span>Jun</span>
+                </div>
+                <div class="event-details">
+                    <h4>Pfingstdienstag (Schiebenscheeten)</h4>
+                    <p>Antreten auf dem Marktplatz</p>
+                    <span class="event-tag tag-global">Alle Rotts</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

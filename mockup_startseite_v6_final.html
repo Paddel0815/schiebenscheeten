@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harpstedter Bürgerschützen - V6 (Alle Features)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --blue: #002B5B; --white: #FFFFFF; --silver: #E0E0E0; --gold: #D4AF37;
+            --bg-light: #F8F9FA; --text-dark: #1A1A1A; --text-gray: #666666;
+            --font-sans: 'Inter', sans-serif; --font-serif: 'Playfair Display', serif;
+            --rott1: #b91c1c; --rott2: #c2410c; --rott3: #0369a1; --rott4: #15803d;
+            --danger: #dc2626; /* For Live Ticker */
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-sans); color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 700; color: var(--blue); }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 5%; }
+        .section-padding { padding: 5rem 0; }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-gray); font-size: 1.1rem; max-width: 700px; margin: 0 auto;}
+
+        /* 1. Navbar */
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(0, 43, 91, 0.95); backdrop-filter: blur(10px); padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .navbar-brand { color: var(--white); font-family: var(--font-serif); font-size: 1.6rem; display: flex; align-items: center; gap: 12px; }
+        .navbar-brand i { color: var(--gold); }
+        .navbar-nav { display: flex; gap: 2.5rem; list-style: none; align-items: center;}
+        .navbar-nav a { color: var(--white); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .navbar-nav a:hover { color: var(--silver); }
+        .btn-login { border: 2px solid var(--white); padding: 0.6rem 1.8rem; border-radius: 30px; }
+        .btn-login:hover { background: var(--white); color: var(--blue) !important; }
+
+        /* NEU: Live-Ticker (Wird nur am Festtag eingeblendet) */
+        .live-ticker-banner { background: var(--danger); color: white; padding: 10px 5%; display: flex; align-items: center; gap: 15px; font-size: 0.9rem; font-weight: 600; margin-top: 73px; /* Unter Navbar */ position: relative; z-index: 900;}
+        .live-ticker-banner .pulse { width: 10px; height: 10px; background: white; border-radius: 50%; animation: pulse 1.5s infinite; }
+        .ticker-content { overflow: hidden; white-space: nowrap; flex-grow: 1; }
+        .ticker-content span { display: inline-block; padding-left: 100%; animation: ticker 25s linear infinite; }
+        @keyframes ticker { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255,255,255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255, 0); } }
+
+        /* 2. Hero & Widgets */
+        .hero { height: 75vh; background: linear-gradient(rgba(0, 43, 91, 0.7), rgba(0, 43, 91, 0.3)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); position: relative; }
+        .hero h1 { color: var(--white); font-size: 5rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.4rem; font-weight: 300; opacity: 0.9; }
+
+        .weather-widget { position: absolute; top: 30px; right: 5%; background: rgba(0, 43, 91, 0.6); backdrop-filter: blur(10px); padding: 1rem 1.5rem; border-radius: 50px; display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(255,255,255,0.2); }
+        .weather-widget i { font-size: 2rem; color: #FFD700; }
+        .weather-widget-text { text-align: left; }
+        .weather-widget-text div:first-child { font-weight: bold; font-family: var(--font-sans); }
+        .weather-widget-text div:last-child { font-size: 0.8rem; opacity: 0.9; }
+
+        .countdown-widget { position: absolute; bottom: -50px; left: 5%; background: var(--white); padding: 1.5rem 3rem; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 3rem; z-index: 10;}
+        .cd-title { color: var(--blue); text-align: left; }
+        .cd-title h3 { font-size: 1.3rem; }
+        .cd-timer { display: flex; gap: 1.5rem; color: var(--blue); text-align: center; }
+        .cd-timer div h4 { font-family: var(--font-sans); font-size: 2.5rem; line-height: 1; }
+        .cd-timer div span { font-size: 0.7rem; text-transform: uppercase; font-weight: 600; color: var(--text-gray); }
+
+        /* NEU: Rott-Finder (Direkt unterm Hero) */
+        .rott-finder { position: absolute; bottom: -40px; right: 5%; background: var(--gold); padding: 1.5rem 2rem; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 1.5rem; z-index: 10;}
+        .rott-finder h3 { font-family: var(--font-sans); font-size: 1.1rem; color: var(--blue); margin: 0;}
+        .rott-finder-input { display: flex; background: white; border-radius: 30px; overflow: hidden; padding: 5px; }
+        .rott-finder-input input { border: none; outline: none; padding: 10px 15px; font-family: var(--font-sans); width: 200px;}
+        .rott-finder-input button { background: var(--blue); color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: bold; transition: 0.3s;}
+        .rott-finder-input button:hover { background: var(--blue-light); }
+
+        /* 3. Majestäten */
+        .majesties { background: var(--bg-light); padding-top: 8rem; }
+        .majesty-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: stretch; }
+        .majesty-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; border-top: 4px solid var(--blue); }
+        .majesty-image { height: 400px; background-size: cover; background-position: center; }
+        .majesty-child .majesty-image { height: 300px; background-position: top;}
+        .majesty-info { padding: 2.5rem; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: center;}
+        .majesty-info h4 { font-family: var(--font-sans); color: var(--text-gray); font-weight: 600; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 10px;}
+        .majesty-info h3 { font-size: 2.2rem; margin-bottom: 1rem; }
+
+        /* 4. Die 4 Rotts */
+        .rotts-section { background: var(--white); }
+        .portal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .portal-card { background: var(--bg-light); text-align: center; padding: 2.5rem 1.5rem; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); transition: 0.3s; border-top: 4px solid var(--blue); cursor: pointer; border: 1px solid #eee;}
+        .portal-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); background: var(--white);}
+        .portal-card i { font-size: 2.2rem; margin-bottom: 1rem; }
+        .portal-card.r1 { border-top-color: var(--rott1); } .portal-card.r1 i { color: var(--rott1); }
+        .portal-card.r2 { border-top-color: var(--rott2); } .portal-card.r2 i { color: var(--rott2); }
+        .portal-card.r3 { border-top-color: var(--rott3); } .portal-card.r3 i { color: var(--rott3); }
+        .portal-card.r4 { border-top-color: var(--rott4); } .portal-card.r4 i { color: var(--rott4); }
+
+        /* 5. News Feed & Kalender */
+        .feed-section { background: var(--bg-light); }
+        .split-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; }
+        .feed-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .feed-card { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.03); transition: 0.3s; }
+        .feed-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,43,91,0.1); }
+        .feed-img { height: 200px; background-size: cover; background-position: center; position: relative; }
+        .badge { position: absolute; top: 15px; left: 15px; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; color: white; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
+        .badge.allg { background: var(--blue); } .badge.r4 { background: var(--rott4); }
+        .feed-content { padding: 1.5rem; }
+        .feed-title { font-size: 1.2rem; margin-bottom: 0.8rem; color: var(--blue); line-height: 1.3;}
+
+        /* Kalender Widget */
+        .calendar-widget { background: var(--white); border-radius: 12px; padding: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.03); border-top: 4px solid var(--gold); }
+        .calendar-widget h3 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;}
+        .event-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee; }
+        .event-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .event-date { width: 50px; height: 50px; background: var(--bg-light); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #ddd; }
+        .event-date strong { color: var(--blue); font-size: 1.1rem; line-height: 1; }
+        .event-date span { font-size: 0.65rem; text-transform: uppercase; color: var(--text-gray); font-weight: bold;}
+        .event-details h4 { font-size: 1rem; color: var(--text-dark); margin-bottom: 2px;}
+        /* Color tags for calendar */
+        .cal-tag { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: bold; margin-top: 5px; color: white;}
+        .cal-tag.r3 { background: var(--rott3); } .cal-tag.allg { background: var(--blue); }
+
+        /* 6. Live-Galerie Teaser */
+        .gallery-section { background: var(--white); }
+        .gallery-filter { display: flex; gap: 10px; justify-content: center; margin-bottom: 3rem; }
+        .filter-btn { padding: 10px 25px; border: 2px solid var(--blue); background: transparent; color: var(--blue); border-radius: 30px; cursor: pointer; transition: 0.3s; font-weight: 600; font-family: var(--font-sans);}
+        .filter-btn.active, .filter-btn:hover { background: var(--blue); color: var(--white); }
+        .masonry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .masonry-item { height: 250px; background: #ccc; border-radius: 8px; background-size: cover; background-position: center; transition: 0.3s; cursor: pointer; position: relative;}
+        .masonry-item::after { content: '\f00e'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; inset: 0; background: rgba(0,43,91,0.6); color: white; display: flex; align-items: center; justify-content: center; font-size: 2rem; opacity: 0; transition: 0.3s; }
+        .masonry-item:hover::after { opacity: 1; }
+        .masonry-item:nth-child(2) { grid-row: span 2; height: 515px; }
+        .masonry-item:nth-child(5) { grid-column: span 2; }
+
+        /* 7. U18 Banner */
+        .u18-banner { background: var(--blue); margin: 0 5% 4rem; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; padding: 2.5rem 4rem; color: var(--white); box-shadow: 0 15px 30px rgba(0,43,91,0.2); border-left: 8px solid var(--gold);}
+        .u18-text h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 0.5rem; font-family: var(--font-sans);}
+        .u18-text p { opacity: 0.8; max-width: 600px; font-family: var(--font-sans);}
+        .btn-u18 { background: var(--gold); color: var(--blue); padding: 1rem 2rem; border-radius: 30px; font-weight: 600; text-transform: uppercase; transition: 0.3s; font-family: var(--font-sans);}
+        
+        footer { background: var(--text-dark); color: var(--white); padding: 3rem 5%; text-align: center; font-family: var(--font-sans);}
+    </style>
+</head>
+<body>
+
+    <!-- 1. Navigation -->
+    <nav class="navbar">
+        <div class="navbar-brand"><i class="fa-solid fa-shield-halved"></i> Harpstedt</div>
+        <ul class="navbar-nav">
+            <li><a href="#">Das Fest</a></li>
+            <li><a href="#">Die Rotts</a></li>
+            <li><a href="#">Galerie</a></li>
+            <li><a href="#" class="btn-login"><i class="fa-solid fa-user"></i> Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- NEU: Live-Ticker (Simuliert Pfingstdienstag) -->
+    <div class="live-ticker-banner">
+        <div class="pulse"></div>
+        <strong>LIVE: 100m Stand</strong>
+        <div class="ticker-content">
+            <span>Uwe Fastenau (III. Rott) trifft eine 12 und ist im Umschießen! +++ 3. Runde Umschießen: Nur die 11er kommen weiter – noch 3 Schützen dabei +++ Wer holt die Kette? +++</span>
+        </div>
+    </div>
+
+    <!-- 2. Hero mit Wetter, Countdown & NEU: Rott-Finder -->
+    <section class="hero">
+        <div class="weather-widget">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <div class="weather-widget-text">
+                <div>Prognose Pfingsten</div>
+                <div>22°C, Sonnig</div>
+            </div>
+        </div>
+
+        <div>
+            <h1>Dat ole schall bliewen</h1>
+            <p>Die Harpstedter Bürgerschützen von 1509.</p>
+        </div>
+
+        <div class="countdown-widget">
+            <div class="cd-title">
+                <h3>Das Fest rückt näher</h3>
+            </div>
+            <div class="cd-timer">
+                <div><h4>42</h4><span>Tage</span></div>
+                <div><h4>14</h4><span>Std</span></div>
+            </div>
+        </div>
+
+        <!-- NEU: Rott-Finder -->
+        <div class="rott-finder">
+            <h3><i class="fa-solid fa-map-location-dot"></i> Rott-Finder</h3>
+            <div class="rott-finder-input">
+                <input type="text" placeholder="Deine Straße (z.B. Amtsfreiheit)">
+                <button>Suchen</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Majestäten -->
+    <section class="majesties section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Unsere Majestäten</h2>
+            </div>
+            <div class="majesty-grid">
+                <div class="majesty-card">
+                    <div class="majesty-image" style="background-image: url('https://schiebenscheeten.de/images/2026/K%C3%B6nig_Uwe.jpeg');"></div>
+                    <div class="majesty-info">
+                        <h4>Bürgerschützenkönig</h4>
+                        <h3>Vera und Uwe Fastenau</h3>
+                        <p style="color: var(--text-gray);">Das Königspaar 2026 aus dem III. Rott.</p>
+                    </div>
+                </div>
+                <div class="majesty-card majesty-child">
+                    <div class="majesty-image" style="background-image: url('https://schiebenscheeten.de/images/2026/Kinderk%C3%B6nig2.jpeg'); background-position: top;"></div>
+                    <div class="majesty-info">
+                        <h4>Kinderkönig</h4>
+                        <h3>Paul Windhusen</h3>
+                        <p style="color: var(--text-gray); font-size: 0.9rem;">Königin Bente Kasch, Ehrendamen Luise Hormann und Frida Konnemann.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Die Rotts (Portale) -->
+    <section class="rotts-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Die vier Rotts</h2>
+            </div>
+            <div class="portal-grid">
+                <div class="portal-card r1">
+                    <i class="fa-solid fa-flag"></i> <h3>I. Rott</h3> <p style="font-size: 0.8rem; color: #666; font-family: var(--font-sans);">Amtsfreiheit</p>
+                </div>
+                <div class="portal-card r2">
+                    <i class="fa-solid fa-flag"></i> <h3>II. Rott</h3> <p style="font-size: 0.8rem; color: #666; font-family: var(--font-sans);">Herzen von Harpstedt</p>
+                </div>
+                <div class="portal-card r3">
+                    <i class="fa-solid fa-flag"></i> <h3>III. Rott</h3> <p style="font-size: 0.8rem; color: #666; font-family: var(--font-sans);">Langer Zusammenhalt</p>
+                </div>
+                <div class="portal-card r4">
+                    <i class="fa-solid fa-flag"></i> <h3>IV. Rott</h3> <p style="font-size: 0.8rem; color: #666; font-family: var(--font-sans);">Rande des Fleckens</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. News Feed & Kalender -->
+    <section class="feed-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Aktuelles & Termine</h2>
+            </div>
+            <div class="split-layout">
+                <!-- News Feed -->
+                <div class="feed-grid">
+                    <div class="feed-card">
+                        <div class="feed-img" style="background-image: url('https://images.unsplash.com/photo-1541703607218-a681cbfba78b?w=600');">
+                            <span class="badge allg">Allgemein</span>
+                        </div>
+                        <div class="feed-content">
+                            <h3 class="feed-title">Neue Banner & Sponsorendank</h3>
+                            <p>Die Leutnante haben frische Banner aufgestellt...</p>
+                        </div>
+                    </div>
+                    <div class="feed-card">
+                        <div class="feed-img" style="background-image: url('https://images.unsplash.com/photo-1509822929063-6b6cfc9b42f2?w=600');">
+                            <span class="badge r4">IV. Rott</span>
+                        </div>
+                        <div class="feed-content">
+                            <h3 class="feed-title">Kinderkönig feiert im IV. Rott</h3>
+                            <p>Großer Empfang für unsere Majestät am Wochenende...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kalender -->
+                <div class="calendar-widget">
+                    <h3><i class="fa-regular fa-calendar-days" style="color: var(--gold);"></i> Terminkalender</h3>
+                    
+                    <div class="event-item">
+                        <div class="event-date"><strong>14</strong><span>Mai</span></div>
+                        <div class="event-details">
+                            <h4>Himmelfahrtsversammlung</h4>
+                            <p>Koems-Saal, 10:00 Uhr</p>
+                            <span class="cal-tag allg">Alle Schützen</span>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-date"><strong>23</strong><span>Mai</span></div>
+                        <div class="event-details">
+                            <h4>Rottversammlung III. Rott</h4>
+                            <p>Gaststätte Pagels, 19:30 Uhr</p>
+                            <span class="cal-tag r3">III. Rott</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Live-Galerie Teaser -->
+    <section class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bilder-Archiv Teaser</h2>
+            </div>
+            <div class="gallery-filter">
+                <button class="filter-btn active">Alle Bilder</button>
+                <button class="filter-btn">Nur 2025</button>
+                <button class="filter-btn">Kinderschützenfest</button>
+            </div>
+            <div class="masonry">
+                <div class="masonry-item" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600');"></div>
+                <div class="masonry-item" style="background-image: url('https://images.unsplash.com/photo-1533174000222-65e70c804f58?w=600');"></div>
+                <div class="masonry-item" style="background-image: url('https://images.unsplash.com/photo-1507676184212-d03305a527e4?w=600');"></div>
+                <div class="masonry-item" style="background-image: url('https://images.unsplash.com/photo-1542038383-7c98f805a812?w=600');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. U18 Banner -->
+    <div class="u18-banner">
+        <div class="u18-text">
+            <h3><i class="fa-solid fa-circle-exclamation"></i> Wichtig für 17-Jährige & Eltern</h3>
+            <p>Ab jetzt auch mit 17 Jahren am Schiebenscheeten teilnehmen! "Muttizettel" laden.</p>
+        </div>
+        <a href="#" class="btn-u18">Zu den U18-Infos</a>
+    </div>
+
+    <footer><p>&copy; 2026 Harpstedter Bürgerschützen von 1509</p></footer>
+</body>
+</html>
