@@ -15,7 +15,7 @@ Das Template (`/tpl_schiebenscheeten`) steuert das öffentliche Gesicht im Corpo
 2. **Dashboard:** App-ähnliches Tab-Menü & Sidebar für tiefe Vereinsstrukturen (Die Rotts & Die Prager).
 3. **Grid Layout:** Raster/Kachel-Ansicht.
 4. **Article/Classic Layout:** Sehr sauberes, klassisches 1- oder 2-Spalten Layout (Perfekt für *Magistrat*, *Trommler*, *Geschichte*, *Impressum*).
-5. **Timeline Scroll Layout (Ehrentafel & Königskette):** Ein interaktives Scroll-Layout, das die 500-jährige Historie visualisiert. Beim Scrollen tauchen die Fotos der Könige *zusammen* mit hochauflösenden Bildern ihrer jeweiligen Silber-Plaketten von der Königskette auf.
+5. **Timeline Accordion Layout (Ehrentafel & Königskette):** Interaktives Layout für 500 Jahre Historie. Gruppiert in Epochen (Akkordeons). Thumbnails der Könige öffnen per Klick/Tap eine Fly-In Lightbox, in der die hochauflösenden Silber-Plaketten in 3D (Vorder-/Rückseite) gedreht werden können.
 6. **Org-Chart/Hierarchy Tree Layout:** Ein interaktiver Strukturbaum für die *Offiziere*. Oben der General, darunter Oberst, Major, etc. mit Fotos und animierten Verbindungslinien.
 7. **Gallery Layout:** Masonry-Raster für Fotoalben.
 8. **Hero/Live-Banner (Der Schieß-Ticker):** Ein Sticky-Element für das Livebanner zum Schießen während des Festes.
@@ -37,7 +37,7 @@ Diese Gruppen ändern sich selten und haben keine direkte logische Verknüpfung 
 ### B) Die Basis: `com_schiebenscheeten_core` (Öffentliche Stammdaten)
 Diese sehr leichte Komponente kümmert sich ausschließlich um stark strukturierte Stammdaten.
 *   **Offiziere:** Zieht aus der bestehenden Tabelle `event_officers` und gibt sie im *Org-Chart Layout* aus.
-*   **Ehrentafel & Kette (Kombiniert):** Historische Liste der Könige. Der neue König wird jährlich aus dem ERP übernommen. Die Ausgabe erfolgt über das mächtige *Timeline Scroll Layout*.
+*   **Ehrentafel & Kette (Kombiniert):** Eigene, entkoppelte Datenbanktabelle (`#__schiebenscheeten_koenigskette`) für 500 Jahre Historie samt Plaketten-Bildern. Das entkoppelt historische Könige von aktuellen ERP-Teilnehmern.
 *   **Rotts & Straßen:** (Rott-Finder im *Dashboard Layout*).
 
 ### C) Das Fest-ERP: `com_schiebenscheeten_fest` (Die interne Schießkladde)
