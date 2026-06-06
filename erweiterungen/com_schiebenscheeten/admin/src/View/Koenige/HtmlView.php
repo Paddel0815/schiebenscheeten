@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\Koenige;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
