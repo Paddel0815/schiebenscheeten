@@ -303,3 +303,11 @@ INSERT IGNORE INTO `#__schiebenscheeten_child_kings` (`king_year`, `name`) VALUE
 (2023, 'Hanna Bokelmann'),
 (2024, 'Tiana Hofmann'),
 (2025, 'Mayra Lux');
+
+
+INSERT IGNORE INTO #__schiebenscheeten_participants (lastname, irstname, is_former_king, king_year, king_year_override, status_code) VALUES 
+('F. P. K.', '', 1, 1747, '?', 'B'),
+('D. E.', '', 1, 1748, '?', 'B'),
+('W. F. M.', '', 1, 1749, '?', 'B'),
+('C. H. R.', '', 1, 1750, '?', 'B'),
+('D. K.', '', 1, 1751, '?', 'B');
