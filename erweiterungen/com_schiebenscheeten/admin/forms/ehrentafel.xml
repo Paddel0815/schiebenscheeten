@@ -2,6 +2,7 @@
 <form>
     <fieldset name="details">
         <field name="id" type="hidden" />
+        <field name="is_former_king" type="hidden" default="1" />
         <field name="king_year" type="number" label="Schützenfest-Jahr" description="Das offizielle Jahr für die Sortierung." required="true" />
         <field name="firstname" type="text" label="Vorname" />
         <field name="lastname" type="text" label="Nachname" required="true" />

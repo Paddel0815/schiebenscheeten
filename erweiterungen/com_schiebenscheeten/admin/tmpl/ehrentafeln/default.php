@@ -29,6 +29,10 @@ HTMLHelper::_('bootstrap.tab');
                 <!-- TAB 1: ERWACHSENE -->
                 <div class="tab-pane fade show active" id="adult" role="tabpanel" aria-labelledby="adult-tab">
 
+                    <div class="mb-3 mt-3">
+                        <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=ehrentafel.add'); ?>" class="btn btn-success"><span class="fa fa-plus"></span> Neuen Schützenkönig anlegen</a>
+                    </div>
+
                     <table class="table table-striped table-hover">
                         <thead>
                             <tr>
@@ -63,11 +67,8 @@ HTMLHelper::_('bootstrap.tab');
 
                 <!-- TAB 2: KINDER -->
                 <div class="tab-pane fade" id="child" role="tabpanel" aria-labelledby="child-tab">
-                    <div class="alert alert-info">
-                        Kinderkönige werden unabhängig vom Melderegister verwaltet.
-                    </div>
                     
-                    <div class="mb-3">
+                    <div class="mb-3 mt-3">
                         <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=childking.add'); ?>" class="btn btn-success"><span class="fa fa-plus"></span> Neuen Kinderkönig anlegen</a>
                     </div>
 
