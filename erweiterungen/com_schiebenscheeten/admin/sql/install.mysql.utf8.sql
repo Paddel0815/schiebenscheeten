@@ -10375,3 +10375,16 @@ INSERT IGNORE INTO #__schiebenscheeten_einstellungen (einstellung_schluessel, ei
 
 
 
+
+CREATE TABLE IF NOT EXISTS #__schiebenscheeten_strassen (
+  id int unsigned NOT NULL AUTO_INCREMENT,
+  
+ame varchar(255) NOT NULL,
+  ott_id tinyint unsigned NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY idx_name (
+ame),
+  KEY idx_rott (ott_id),
+  CONSTRAINT k_schiebenscheeten_strassen_rott FOREIGN KEY (ott_id) REFERENCES #__schiebenscheeten_rotts (id) ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
