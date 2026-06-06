@@ -83,6 +83,12 @@ Der Benutzer wünscht explizit eine vollständig deutsche Benennung für Ordner,
 - Beispiel Ordner: `Straßen`, `Könige`, `entwürfe` (Achtung: Im Web-Kontext unüblich, wird aber durch das Framework Joomla/PHP/Windows UTF-8 nativ abgedeckt und ist hier explizit gefordert!).
 - Das Motto lautet: "Deutsch mit Umlauten und ß! Immer und überall..."
 
+### D) Frontend-Editing (Rott-Webmaster)
+Wir nutzen für die Webmaster der Rotts das **existierende Joomla-Benutzersystem** in Kombination mit unserer Komponente!
+- In der Tabelle `#__schiebenscheeten_user_rotts` sind die Joomla-Benutzer (`user_id`) bereits einem Rott (`rott_id`) zugeordnet.
+- Wir "bohren diese Tabelle auf" und fügen z.B. eine Berechtigung `can_edit_frontend` (oder Rolle `webmaster`) hinzu.
+- **Ablauf:** Der Webmaster loggt sich ganz normal vorne auf der Webseite (Frontend) ein. Unsere Komponente erkennt anhand der `user_id`, für welches Rott er zuständig ist, und blendet **nur für ihn** auf seiner Rott-Seite die "Bearbeiten"-Buttons für News und Termine ein. Er muss und darf das Backend niemals betreten!
+
 ---
 
 ## 4. Wie geht es weiter? (Roadmap)
