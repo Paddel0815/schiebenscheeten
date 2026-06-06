@@ -1,8 +1,7 @@
 <?php
 /**
- * Layout for Kings
+ * Layout for Könige
  */
 ?>
-<h1>Kings Einstellungen</h1>
-<p>Hier kommen später die Einstellungen für Kings rein.</p>
-
+<h1>Könige Einstellungen</h1>
+<p>Hier kommen später die Einstellungen für Könige rein.</p>

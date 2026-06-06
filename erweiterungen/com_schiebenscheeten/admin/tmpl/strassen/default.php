@@ -1,8 +1,7 @@
 <?php
 /**
- * Layout for Streets
+ * Layout for Straßen
  */
 ?>
-<h1>Streets Einstellungen</h1>
-<p>Hier kommen später die Einstellungen für Streets rein.</p>
-
+<h1>Straßen Einstellungen</h1>
+<p>Hier kommen später die Einstellungen für Straßen rein.</p>
