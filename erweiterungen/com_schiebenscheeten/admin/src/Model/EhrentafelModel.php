@@ -5,7 +5,7 @@ use Joomla\CMS\MVC\Model\AdminModel;
 
 class EhrentafelModel extends AdminModel
 {
-    public function getTable($type = 'Participant', $prefix = 'Administrator', $config = [])
+    public function getTable($type = 'King', $prefix = 'Administrator', $config = [])
     {
         return parent::getTable($type, $prefix, $config);
     }

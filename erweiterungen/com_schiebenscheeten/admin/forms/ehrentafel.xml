@@ -2,11 +2,10 @@
 <form>
     <fieldset name="details">
         <field name="id" type="hidden" />
-        <field name="is_former_king" type="hidden" default="1" />
         <field name="king_year" type="number" label="Schützenfest-Jahr" description="Das offizielle Jahr für die Sortierung." required="true" />
         <field name="firstname" type="text" label="Vorname" />
         <field name="lastname" type="text" label="Nachname" required="true" />
-        <field name="current_rott_id" type="sql" label="Rott" description="Das Rott des Teilnehmers" query="SELECT id AS value, title AS text FROM #__schiebenscheeten_rotts" />
+        <field name="rott_id" type="sql" label="Rott" description="Das Rott des Königs" query="SELECT id AS value, title AS text FROM #__schiebenscheeten_rotts" />
         <field name="king_year_override" type="text" label="Angezeigtes Jahr (Override)" description="Z.B. '?' für historische Könige ohne exaktes Jahr. Leer lassen für normales Jahr." />
         <field name="portrait_url" type="media" directory="schiebenscheeten/portraits" label="Portrait-Foto" description="Bild des Königs auswählen oder hochladen." />
         <field name="plaque_front_url" type="media" directory="schiebenscheeten/plaketten" label="Plakette (Vorderseite)" />

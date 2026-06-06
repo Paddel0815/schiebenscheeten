@@ -63,6 +63,26 @@ class com_schiebenscheetenInstallerScript
                 $db->execute();
             }
         } catch (\Exception $e) {}
+        // --- 0.7. Autonome Kings-Tabelle anlegen ---
+        $query = "CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_kings` (
+          `id` int unsigned NOT NULL AUTO_INCREMENT,
+          `king_year` smallint unsigned NOT NULL,
+          `firstname` varchar(255) NOT NULL,
+          `lastname` varchar(255) NOT NULL,
+          `rott_id` tinyint unsigned DEFAULT NULL,
+          `king_year_override` varchar(20) DEFAULT NULL,
+          `portrait_url` varchar(255) DEFAULT NULL,
+          `plaque_front_url` varchar(255) DEFAULT NULL,
+          `plaque_back_url` varchar(255) DEFAULT NULL,
+          `created` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (`id`),
+          UNIQUE KEY `idx_year` (`king_year`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;";
+        try {
+            $db->setQuery($query);
+            $db->execute();
+        } catch (\Exception $e) {}
+        
         $query = "CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_child_kings` (
           `id` int unsigned NOT NULL AUTO_INCREMENT,
           `king_year` smallint unsigned NOT NULL,

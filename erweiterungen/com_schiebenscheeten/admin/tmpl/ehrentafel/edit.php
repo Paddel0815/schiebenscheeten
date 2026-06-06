@@ -19,7 +19,7 @@ HTMLHelper::_('bootstrap.renderModal');
                     <?php echo $this->form->renderField('king_year'); ?>
                     <?php echo $this->form->renderField('firstname'); ?>
                     <?php echo $this->form->renderField('lastname'); ?>
-                    <?php echo $this->form->renderField('current_rott_id'); ?>
+                    <?php echo $this->form->renderField('rott_id'); ?>
                     <?php echo $this->form->renderField('king_year_override'); ?>
                     <?php echo $this->form->renderField('portrait_url'); ?>
                     <?php echo $this->form->renderField('plaque_front_url'); ?>
