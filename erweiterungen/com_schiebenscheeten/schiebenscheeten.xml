@@ -59,6 +59,7 @@
 		</submenu>
 		<files folder="admin">
 			<filename>access.xml</filename>
+			<folder>forms</folder>
 			<folder>language</folder>
 			<folder>services</folder>
 			<folder>sql</folder>
