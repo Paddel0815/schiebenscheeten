@@ -1,15 +1,25 @@
 <?php
+$xml = simplexml_load_file('schiebenscheeten.xml');
+$version = (string)$xml->version;
+
+$distDir = '../dist';
+if (!is_dir($distDir)) {
+    mkdir($distDir, 0777, true);
+}
+
+$zipPath = $distDir . '/com_schiebenscheeten_' . $version . '.zip';
+
 $zip = new ZipArchive();
-if ($zip->open('..\com_schiebenscheeten_0.5.0.zip', ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
     die("Cannot open zip\n");
 }
 $dir = new RecursiveIteratorIterator(new RecursiveDirectoryIterator('.'));
 foreach ($dir as $file) {
     if (!$file->isDir()) {
         $local = str_replace('\\', '/', substr($file->getPathname(), 2));
-        if ($local === 'zip.php') continue;
+        if ($local === 'zip.php' || $local === 'zip.py') continue;
         $zip->addFile($file->getPathname(), $local);
     }
 }
 $zip->close();
-echo "ZIP created successfully.\n";
+echo "ZIP created successfully at $zipPath\n";

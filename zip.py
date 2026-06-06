@@ -16,7 +16,10 @@ if __name__ == '__main__':
     tree = ET.parse('schiebenscheeten.xml')
     root = tree.getroot()
     version = root.find('version').text
-    zip_path = f'../com_schiebenscheeten_{version}.zip'
+    dist_dir = os.path.join('..', 'dist')
+    if not os.path.exists(dist_dir):
+        os.makedirs(dist_dir)
+    zip_path = os.path.join(dist_dir, f'com_schiebenscheeten_{version}.zip')
     if os.path.exists(zip_path):
         os.remove(zip_path)
     zipf = zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED)
