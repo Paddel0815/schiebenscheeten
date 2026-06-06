@@ -17,3 +17,8 @@ DROP TABLE IF EXISTS `#__schiebenscheeten_event_rott_fees`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_competitions`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_events`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_rotts`;
+
+
+DROP TABLE IF EXISTS `#__schiebenscheeten_addresses`;
+DROP TABLE IF EXISTS `#__schiebenscheeten_rott_polygons`;
+
