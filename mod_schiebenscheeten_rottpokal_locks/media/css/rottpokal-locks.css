@@ -1,0 +1,137 @@
+.mod-schiebenscheeten-locks {
+	color: #123c69;
+	display: grid;
+	gap: .9rem;
+	margin: 1.25rem 0;
+}
+
+.mod-schiebenscheeten-locks.is-box {
+	background: #fff;
+	border: 1px solid #dfe7ef;
+	border-radius: 8px;
+	padding: 1rem;
+}
+
+.mod-schiebenscheeten-locks__header {
+	align-items: center;
+	border-bottom: 2px solid #dfe7ef;
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	padding-bottom: .75rem;
+}
+
+.mod-schiebenscheeten-locks__header span {
+	color: #486176;
+	font-size: .78rem;
+	font-weight: 800;
+	text-transform: uppercase;
+}
+
+.mod-schiebenscheeten-locks__header h2 {
+	color: #0b1f33;
+	font-size: 1.45rem;
+	line-height: 1.1;
+	margin: .1rem 0 0;
+}
+
+.mod-schiebenscheeten-locks__header strong {
+	align-items: center;
+	background: #e9f2fb;
+	border: 1px solid #c7daef;
+	border-radius: 999px;
+	color: #0b1f33;
+	display: inline-flex;
+	font-size: 1.15rem;
+	font-weight: 900;
+	justify-content: center;
+	line-height: 1;
+	min-width: 2.35rem;
+	padding: .48rem .65rem;
+}
+
+.mod-schiebenscheeten-locks__groups {
+	display: grid;
+	gap: .75rem;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.mod-schiebenscheeten-locks__group {
+	border-top: 1px solid #dfe7ef;
+	display: grid;
+	gap: .55rem;
+	min-width: 0;
+	padding: .75rem 0 0;
+}
+
+.mod-schiebenscheeten-locks.is-box .mod-schiebenscheeten-locks__group {
+	background: #f8fafc;
+	border: 1px solid #dfe7ef;
+	border-radius: 8px;
+	padding: .75rem;
+}
+
+.mod-schiebenscheeten-locks__group h3 {
+	align-items: center;
+	display: flex;
+	font-size: 1rem;
+	gap: .6rem;
+	justify-content: space-between;
+	line-height: 1.15;
+	margin: 0;
+}
+
+.mod-schiebenscheeten-locks__group h3 em {
+	background: #fff;
+	border: 1px solid #d7e1eb;
+	border-radius: 999px;
+	color: #0b1f33;
+	font-style: normal;
+	font-weight: 900;
+	line-height: 1;
+	padding: .28rem .5rem;
+}
+
+.mod-schiebenscheeten-locks__group ul {
+	display: grid;
+	gap: .35rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.mod-schiebenscheeten-locks__group li {
+	background: #fff;
+	border: 1px solid #e3ebf3;
+	border-left: 4px solid #8ca3b7;
+	border-radius: 6px;
+	display: grid;
+	gap: .15rem;
+	padding: .48rem .55rem;
+}
+
+.mod-schiebenscheeten-locks.is-article .mod-schiebenscheeten-locks__group li {
+	background: #f8fafc;
+}
+
+.mod-schiebenscheeten-locks__group li strong {
+	color: #0b1f33;
+	font-size: .95rem;
+	line-height: 1.2;
+}
+
+.mod-schiebenscheeten-locks__group li span,
+.mod-schiebenscheeten-locks__group p,
+.mod-schiebenscheeten-locks__empty {
+	color: #486176;
+	font-size: .9rem;
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0;
+}
+
+@media (max-width: 700px) {
+	.mod-schiebenscheeten-locks__groups {
+		grid-template-columns: 1fr;
+	}
+}

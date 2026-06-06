@@ -1,3 +1,7 @@
-*.zip
-.DS_Store
-*.log
+/data/
+/dist/
+.env
+"*.log"
+*.json
+Fahne1.jpg
+Screenshots/
