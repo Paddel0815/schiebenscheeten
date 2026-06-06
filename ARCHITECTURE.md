@@ -34,9 +34,15 @@ Diese Gruppen ändern sich selten und haben keine direkte logische Verknüpfung 
 *   **Trommler** (Standard Beitrag im *Article Layout*)
 *   **Geschichte / Impressum**
 
-### B) Die Basis: `com_schiebenscheeten_core` (Öffentliche Stammdaten & Zentrale Konfiguration)
+### B) Die Basis: `com_schiebenscheeten` (Das zentrale Backend & Stammdaten)
 Diese Komponente ist das Herzstück für die öffentliche Seite und fungiert als **zentrale Leitstelle**.
-*   **Globale Konfiguration:** Alle globalen Variablen für die Webseite (wie z.B. das Datum des nächsten Schützenfestes für den Countdown, allgemeine Infotexte) werden zentral in den Optionen ("Options") dieser Komponente gepflegt. Keine dezentrale Suche mehr in einzelnen Modulen! Module wie der Countdown ziehen sich ihre Daten automatisch aus dieser Core-Komponente.
+
+> [!IMPORTANT]
+> **Architektur-Regel: "Sichtbare Backend-Menüs statt versteckte Optionen"**
+> Für **alle** zukünftigen Module und Komponenten gilt die feste Regel: Es werden keine Einstellungen in Modul-Optionen (`Extensions -> Modules`) oder versteckten Komponent-Optionen (der kleine "Options"-Button oben rechts) versteckt. 
+> Jeder konfigurierbare Bereich (z.B. Countdown, Straßen, Könige, Events) bekommt zwingend einen eigenen, expliziten Menüpunkt in der linken Backend-Sidebar der Hauptkomponente (`Komponenten -> Schiebenscheeten -> [Bereich]`). 
+> Die Frontend-Module ziehen sich ihre Konfigurationen dynamisch aus diesen zentralen Datenbanktabellen (z.B. `#__schiebenscheeten_settings`).
+
 *   **Offiziere:** Zieht aus der bestehenden Tabelle `event_officers` und gibt sie im *Org-Chart Layout* aus.
 *   **Ehrentafel & Kette (Kombiniert):** Eigene, entkoppelte Datenbanktabelle (`#__schiebenscheeten_koenigskette`) für 500 Jahre Historie samt Plaketten-Bildern.
 *   **Rotts & Straßen:** (Rott-Finder im *Dashboard Layout*).
