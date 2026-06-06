@@ -6,7 +6,7 @@
 	<author>Schiebenscheeten Harpstedt</author>
 	<copyright>(C) 2026 Schiebenscheeten Harpstedt</copyright>
 	<license>GNU General Public License version 3 or later</license>
-	<version>0.7.4</version>
+	<version>0.7.5</version>
 	<description>COM_SCHIEBENSCHEETEN_XML_DESCRIPTION</description>
 	<namespace path="src">Harpstedt\Component\Schiebenscheeten</namespace>
 	<scriptfile>script.php</scriptfile>
@@ -56,7 +56,7 @@
 			<menu view="import">COM_SCHIEBENSCHEETEN_SUBMENU_IMPORT</menu>
 			<menu view="countdown">COM_SCHIEBENSCHEETEN_SUBMENU_COUNTDOWN</menu>
 			<menu view="strassen">COM_SCHIEBENSCHEETEN_SUBMENU_STRASSEN</menu>
-			<menu view="koenige">COM_SCHIEBENSCHEETEN_SUBMENU_KOENIGE</menu>
+			<menu view="ehrentafeln">COM_SCHIEBENSCHEETEN_SUBMENU_KOENIGE</menu>
 		</submenu>
 		<files folder="admin">
 			<filename>access.xml</filename>

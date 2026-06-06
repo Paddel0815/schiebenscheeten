@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="details">
+        <field name="id" type="hidden" />
+        <field name="king_year" type="number" required="true" label="Jahr" description="Das Schützenfestjahr" />
+        <field name="name" type="text" required="true" label="Name des Kinderkönigs" />
+        <field name="portrait_url" type="media" directory="schiebenscheeten/kinderkoenige/portraits" label="Portrait-Foto" />
+        <field name="plaque_front_url" type="media" directory="schiebenscheeten/kinderkoenige/plaketten" label="Plakette (Vorderseite)" />
+        <field name="plaque_back_url" type="media" directory="schiebenscheeten/kinderkoenige/plaketten" label="Plakette (Rückseite)" />
+    </fieldset>
+</form>

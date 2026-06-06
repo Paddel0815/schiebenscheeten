@@ -55,7 +55,7 @@ HTMLHelper::_('bootstrap.tab');
                                         <td><?php echo $king->plaque_front_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td><?php echo $king->plaque_back_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td>
-                                            <a href="#" class="btn btn-sm btn-primary" onclick="alert('Medien-Upload kommt im nächsten Schritt!');"><span class="fa fa-edit"></span> Medien bearbeiten</a>
+                                            <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=ehrentafel.edit&id=' . (int) ->id); ?>" class="btn btn-sm btn-primary"><span class="fa fa-edit"></span> Medien bearbeiten</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -71,7 +71,7 @@ HTMLHelper::_('bootstrap.tab');
                     </div>
                     
                     <div class="mb-3">
-                        <button type="button" class="btn btn-success" onclick="alert('Neuer Kinderkönig kommt im nächsten Schritt!');"><span class="fa fa-plus"></span> Neuen Kinderkönig anlegen</button>
+                        <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=childking.add'); ?>" class="btn btn-success"><span class="fa fa-plus"></span> Neuen Kinderkönig anlegen</a>
                     </div>
 
                     <table class="table table-striped table-hover">
@@ -97,7 +97,7 @@ HTMLHelper::_('bootstrap.tab');
                                         <td><?php echo $child->plaque_front_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td><?php echo $child->plaque_back_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td>
-                                            <a href="#" class="btn btn-sm btn-primary" onclick="alert('Bearbeiten kommt im nächsten Schritt!');"><span class="fa fa-edit"></span> Bearbeiten</a>
+                                            <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=childking.edit&id=' . (int) ->id); ?>" class="btn btn-sm btn-primary"><span class="fa fa-edit"></span> Bearbeiten</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

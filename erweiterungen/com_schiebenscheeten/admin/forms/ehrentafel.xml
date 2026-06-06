@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="details">
+        <field name="id" type="hidden" />
+        <field name="king_year_override" type="text" label="Angezeigtes Jahr (Override)" description="Z.B. '?' für historische Könige ohne exaktes Jahr. Leer lassen für normales Jahr." />
+        <field name="portrait_url" type="media" directory="schiebenscheeten/portraits" label="Portrait-Foto" description="Bild des Königs auswählen oder hochladen." />
+        <field name="plaque_front_url" type="media" directory="schiebenscheeten/plaketten" label="Plakette (Vorderseite)" />
+        <field name="plaque_back_url" type="media" directory="schiebenscheeten/plaketten" label="Plakette (Rückseite)" />
+    </fieldset>
+</form>
