@@ -173,18 +173,24 @@ document.addEventListener('DOMContentLoaded', function() {
             method: 'POST',
             body: formData
         })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert("Gebiet erfolgreich gespeichert!");
-                // Update select data attribute
-                rottSelect.options[rottSelect.selectedIndex].setAttribute('data-geojson', geojsonStr);
-            } else {
-                alert("Fehler beim Speichern: " + data.message);
+        .then(response => response.text())
+        .then(text => {
+            console.log("RAW RESPONSE:", text);
+            try {
+                var data = JSON.parse(text);
+                if (data.success) {
+                    alert("Gebiet erfolgreich gespeichert!");
+                    rottSelect.options[rottSelect.selectedIndex].setAttribute('data-geojson', geojsonStr);
+                } else {
+                    alert("Fehler beim Speichern: " + data.message);
+                }
+            } catch(e) {
+                console.error("JSON Parse Error:", e, text);
+                alert("Server antwortete mit ungültigem Format. Bitte drücke F12 und schau in die Konsole (Console) für Details!\n\n" + text.substring(0, 100));
             }
         })
         .catch(err => {
-            console.error(err);
+            console.error("Fetch Error:", err);
             alert("Fehler beim Speichern (Netzwerk/Server).");
         });
     });
