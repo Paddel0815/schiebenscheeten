@@ -13,6 +13,7 @@ class SchiebenscheetenComponent extends MVCComponent
         $menu->addSubmenu('Teilnehmer (Melderegister)', 'index.php?option=com_schiebenscheeten&view=participants', $vName === 'participants');
         $menu->addSubmenu('Ehrentafeln', 'index.php?option=com_schiebenscheeten&view=ehrentafeln', $vName === 'ehrentafeln');
         $menu->addSubmenu('Rott-Karte', 'index.php?option=com_schiebenscheeten&view=map', $vName === 'map');
+        $menu->addSubmenu('Adressen (Liste)', 'index.php?option=com_schiebenscheeten&view=addresses', $vName === 'addresses');
         $menu->addSubmenu('Ausmarsch', 'index.php?option=com_schiebenscheeten&view=dashboard', $vName === 'dashboard');
     }
 }

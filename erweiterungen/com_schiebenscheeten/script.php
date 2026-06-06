@@ -21,6 +21,32 @@ class com_schiebenscheetenInstallerScript
         }
     }
 
+    public function postflight($type, $parent)
+    {
+        if ($type === 'update') {
+            // Delete legacy Strassen files
+            $legacyFiles = [
+                JPATH_ADMINISTRATOR . '/components/com_schiebenscheeten/src/Model/StrassenModel.php',
+                JPATH_ADMINISTRATOR . '/components/com_schiebenscheeten/src/Table/StrassenTable.php'
+            ];
+            foreach ($legacyFiles as $file) {
+                if (\is_file($file)) {
+                    @unlink($file);
+                }
+            }
+            
+            $legacyFolders = [
+                JPATH_ADMINISTRATOR . '/components/com_schiebenscheeten/src/View/Strassen',
+                JPATH_ADMINISTRATOR . '/components/com_schiebenscheeten/tmpl/strassen'
+            ];
+            foreach ($legacyFolders as $folder) {
+                if (\is_dir($folder)) {
+                    \Joomla\CMS\Filesystem\Folder::delete($folder);
+                }
+            }
+        }
+    }
+
     private function safeDatabaseUpdates()
     {
         $db = Factory::getDbo();
