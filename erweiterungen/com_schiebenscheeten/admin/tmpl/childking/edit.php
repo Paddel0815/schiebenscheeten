@@ -7,7 +7,7 @@ HTMLHelper::_('behavior.formvalidator');
 HTMLHelper::_('bootstrap.renderModal');
 ?>
 
-<form action="<?php echo Route::_('index.php?option=com_schiebenscheeten&layout=edit&id=' . (int) ->item->id); ?>" method="post" name="adminForm" id="item-form" class="form-validate">
+<form action="<?php echo Route::_('index.php?option=com_schiebenscheeten&layout=edit&id=' . (int) $this->item->id); ?>" method="post" name="adminForm" id="item-form" class="form-validate">
 
     <div class="row">
         <div class="col-md-9">
@@ -15,11 +15,11 @@ HTMLHelper::_('bootstrap.renderModal');
                 <div class="card-body">
                     <h3 class="card-title">Kinderkönig Daten</h3>
                     <hr>
-                    <?php echo ->form->renderField('king_year'); ?>
-                    <?php echo ->form->renderField('name'); ?>
-                    <?php echo ->form->renderField('portrait_url'); ?>
-                    <?php echo ->form->renderField('plaque_front_url'); ?>
-                    <?php echo ->form->renderField('plaque_back_url'); ?>
+                    <?php echo $this->form->renderField('king_year'); ?>
+                    <?php echo $this->form->renderField('name'); ?>
+                    <?php echo $this->form->renderField('portrait_url'); ?>
+                    <?php echo $this->form->renderField('plaque_front_url'); ?>
+                    <?php echo $this->form->renderField('plaque_back_url'); ?>
                 </div>
             </div>
         </div>

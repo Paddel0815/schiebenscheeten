@@ -5,20 +5,20 @@ use Joomla\CMS\MVC\Model\AdminModel;
 
 class ChildkingModel extends AdminModel
 {
-    public function getTable( = 'ChildKing',  = 'Administrator',  = [])
+    public function getTable($type = 'ChildKing', $prefix = 'Administrator', $config = [])
     {
-        return parent::getTable(, , );
+        return parent::getTable($type, $prefix, $config);
     }
 
-    public function getForm( = [],  = true)
+    public function getForm($data = [], $loadData = true)
     {
-         = ->loadForm('com_schiebenscheeten.childking', 'childking', ['control' => 'jform', 'load_data' => ]);
-        return ;
+        $form = $this->loadForm('com_schiebenscheeten.childking', 'childking', ['control' => 'jform', 'load_data' => $loadData]);
+        return $form;
     }
 
     protected function loadFormData()
     {
-         = ->getItem();
-        return ;
+        $data = $this->getItem();
+        return $data;
     }
 }

@@ -6,16 +6,16 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 
 class HtmlView extends BaseHtmlView
 {
-    protected ;
-    protected ;
+    protected $form;
+    protected $item;
 
-    public function display( = null)
+    public function display($tpl = null)
     {
-        ->form = ->get('Form');
-        ->item = ->get('Item');
+        $this->form = $this->get('Form');
+        $this->item = $this->get('Item');
 
-        ->addToolbar();
-        parent::display();
+        $this->addToolbar();
+        parent::display($tpl);
     }
 
     protected function addToolbar()
