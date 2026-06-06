@@ -28,10 +28,7 @@ HTMLHelper::_('bootstrap.tab');
                 
                 <!-- TAB 1: ERWACHSENE -->
                 <div class="tab-pane fade show active" id="adult" role="tabpanel" aria-labelledby="adult-tab">
-                    <div class="alert alert-info">
-                        Hier werden alle Schützenkönige aus dem Melderegister angezeigt. Klicke auf "Medien bearbeiten", um ein Portrait oder Plaketten-Bilder hochzuladen.
-                    </div>
-                    
+
                     <table class="table table-striped table-hover">
                         <thead>
                             <tr>
