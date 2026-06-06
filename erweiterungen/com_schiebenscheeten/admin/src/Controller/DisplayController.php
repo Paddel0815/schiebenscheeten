@@ -12,7 +12,9 @@ class DisplayController extends BaseController
 
 	public function display($cachable = false, $urlparams = [])
 	{
-		$view = $this->input->getCmd('view', $this->default_view);
+		// WICHTIG: getCmd() filtert Umlaute (ö, ä, ü, ß) heraus!
+		// Da wir explizit deutsche View-Namen verwenden, müssen wir getString() nutzen.
+		$view = $this->input->getString('view', $this->default_view);
 		$this->input->set('view', $view);
 
 		return parent::display($cachable, $urlparams);
