@@ -42,7 +42,7 @@ class AddressesModel extends ListModel
 		$db = $this->getDatabase();
 		$query = $db->getQuery(true);
 		
-		$query->select('a.*, r.title as rott_title, r.color as rott_color')
+		$query->select('a.*, r.title as rott_title')
 			->from($db->quoteName('#__schiebenscheeten_addresses', 'a'))
 			->join('LEFT', $db->quoteName('#__schiebenscheeten_rotts', 'r') . ' ON ' . $db->quoteName('a.rott_id') . ' = ' . $db->quoteName('r.id'));
 			
