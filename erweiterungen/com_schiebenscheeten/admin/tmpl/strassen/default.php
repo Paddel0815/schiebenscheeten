@@ -162,9 +162,12 @@ document.addEventListener('DOMContentLoaded', function() {
         var data = drawnItems.toGeoJSON();
         var geojsonStr = JSON.stringify(data);
 
-        // Fetch API request to Controller
-        var url = '<?php echo Route::_("index.php?option=com_schiebenscheeten&task=strassen.savePolygon&format=raw"); ?>';
+        // Fetch API request to Controller via POST body
+        var url = 'index.php';
         var formData = new FormData();
+        formData.append('option', 'com_schiebenscheeten');
+        formData.append('task', 'strassen.savePolygon');
+        formData.append('format', 'raw');
         formData.append('rott_id', rottId);
         formData.append('geojson', geojsonStr);
         formData.append('<?php echo \Joomla\CMS\Session\Session::getFormToken(); ?>', '1');
