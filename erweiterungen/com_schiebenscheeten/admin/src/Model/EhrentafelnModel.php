@@ -24,10 +24,11 @@ class EhrentafelnModel extends ListModel
     {
         $db = $this->getDatabase();
         $query = $db->getQuery(true);
-        $query->select('*')
-              ->from($db->quoteName('#__schiebenscheeten_participants'))
-              ->where($db->quoteName('is_former_king') . ' = 1')
-              ->order($db->quoteName('king_year') . ' DESC');
+        $query->select('a.*, r.title as rott_name')
+              ->from($db->quoteName('#__schiebenscheeten_participants', 'a'))
+              ->join('LEFT', $db->quoteName('#__schiebenscheeten_rotts', 'r') . ' ON ' . $db->quoteName('a.current_rott_id') . ' = ' . $db->quoteName('r.id'))
+              ->where($db->quoteName('a.is_former_king') . ' = 1')
+              ->order($db->quoteName('a.king_year') . ' DESC');
         
         $db->setQuery($query);
         return $db->loadObjectList();

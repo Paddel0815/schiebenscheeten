@@ -37,6 +37,12 @@ class com_schiebenscheetenInstallerScript
         } catch (\Exception $e) {}
         
         // 1. Tabelle für Child Kings anlegen
+        // --- 0.5. Cleanup (altes Textfeld 'rott' wieder entfernen) ---
+        try {
+            $query = "ALTER TABLE `#__schiebenscheeten_participants` DROP COLUMN `rott`";
+            $db->setQuery($query);
+            $db->execute();
+        } catch (\Exception $e) {}
         $query = "CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_child_kings` (
           `id` int unsigned NOT NULL AUTO_INCREMENT,
           `king_year` smallint unsigned NOT NULL,
@@ -60,8 +66,7 @@ class com_schiebenscheetenInstallerScript
             'portrait_url' => "varchar(255) DEFAULT NULL",
             'plaque_front_url' => "varchar(255) DEFAULT NULL",
             'plaque_back_url' => "varchar(255) DEFAULT NULL",
-            'king_year_override' => "varchar(20) DEFAULT NULL",
-            'rott' => "varchar(255) DEFAULT NULL"
+            'king_year_override' => "varchar(20) DEFAULT NULL"
         ];
 
         $tables = $db->getTableList();
