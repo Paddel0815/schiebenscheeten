@@ -6,7 +6,7 @@
 	<author>Schiebenscheeten Harpstedt</author>
 	<copyright>(C) 2026 Schiebenscheeten Harpstedt</copyright>
 	<license>GNU General Public License version 3 or later</license>
-	<version>0.7.23</version>
+	<version>0.7.24</version>
 	<description>COM_SCHIEBENSCHEETEN_XML_DESCRIPTION</description>
 	<namespace path="src">Harpstedt\Component\Schiebenscheeten</namespace>
 	<scriptfile>script.php</scriptfile>
@@ -47,19 +47,17 @@
 	<administration>
 		<menu link="index.php?option=com_schiebenscheeten" img="class:clipboard">COM_SCHIEBENSCHEETEN</menu>
 		<submenu>
-			<menu view="dashboard">COM_SCHIEBENSCHEETEN_SUBMENU_DASHBOARD</menu>
+			<menu view="dashboard">Ausmarsch / Dashboard</menu>
+			<menu view="participants">Teilnehmer (Melderegister)</menu>
+			<menu view="ehrentafeln">Ehrentafeln (Könige)</menu>
+			<menu view="map">Rott-Karte</menu>
+			<menu view="addresses">Adressen (Liste)</menu>
 			<menu view="events">COM_SCHIEBENSCHEETEN_SUBMENU_EVENTS</menu>
 			<menu view="access">COM_SCHIEBENSCHEETEN_SUBMENU_ACCESS</menu>
 			<menu view="officerboard">COM_SCHIEBENSCHEETEN_SUBMENU_OFFICERBOARD</menu>
-			<menu view="participants">COM_SCHIEBENSCHEETEN_SUBMENU_PARTICIPANTS</menu>
 			<menu view="audit">COM_SCHIEBENSCHEETEN_SUBMENU_AUDIT</menu>
 			<menu view="import">COM_SCHIEBENSCHEETEN_SUBMENU_IMPORT</menu>
 			<menu view="countdown">COM_SCHIEBENSCHEETEN_SUBMENU_COUNTDOWN</menu>
-			<menu view="participants">Teilnehmer (Melderegister)</menu>
-			<menu view="ehrentafeln">Ehrentafeln</menu>
-			<menu view="map">Rott-Karte</menu>
-			<menu view="addresses">Adressen (Liste)</menu>
-			<menu view="ehrentafeln">COM_SCHIEBENSCHEETEN_SUBMENU_KOENIGE</menu>
 		</submenu>
 		<files folder="admin">
 			<filename>access.xml</filename>
