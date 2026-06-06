@@ -204,6 +204,7 @@ $editMarchSummary = $edit && $editMarchCount > 0
 	<table class="table table-striped">
 		<thead>
 			<tr>
+				<th><?php echo $sortLink('id', 'ID'); ?></th>
 				<th><?php echo $sortLink('name', 'Name'); ?></th>
 				<th><?php echo $sortLink('city', 'Wohnort'); ?></th>
 				<th><?php echo $sortLink('birth', 'Geburt'); ?></th>
@@ -228,6 +229,7 @@ $editMarchSummary = $edit && $editMarchCount > 0
 					: '-';
 				?>
 				<tr>
+					<td><?php echo (int) $item->id; ?></td>
 					<td><?php echo htmlspecialchars($item->lastname . ', ' . $item->firstname, ENT_QUOTES, 'UTF-8'); ?></td>
 					<td><?php echo htmlspecialchars($item->city, ENT_QUOTES, 'UTF-8'); ?></td>
 					<td><?php echo htmlspecialchars($birth, ENT_QUOTES, 'UTF-8'); ?></td>

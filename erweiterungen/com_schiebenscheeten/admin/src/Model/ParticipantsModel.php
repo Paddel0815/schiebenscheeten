@@ -452,7 +452,7 @@ class ParticipantsModel extends BaseDatabaseModel
 
 	private function normaliseOrder(string $order): string
 	{
-		return in_array($order, ['name', 'city', 'birth', 'rott', 'last_march', 'king', 'anniversaries', 'archive'], true) ? $order : 'name';
+		return in_array($order, ['id', 'name', 'city', 'birth', 'rott', 'last_march', 'king', 'anniversaries', 'archive'], true) ? $order : 'name';
 	}
 
 	private function orderClauses(string $order, string $direction): array
@@ -461,6 +461,7 @@ class ParticipantsModel extends BaseDatabaseModel
 		$name = ['p.lastname ' . $dir, 'p.firstname ' . $dir];
 
 		return match ($order) {
+			'id' => ['p.id ' . $dir],
 			'city' => ['p.city ' . $dir, 'p.lastname ASC', 'p.firstname ASC'],
 			'birth' => ['CASE WHEN p.birth_date IS NULL AND p.birth_year IS NULL THEN 1 ELSE 0 END ASC', 'p.birth_year ' . $dir, 'p.birth_date ' . $dir, 'p.lastname ASC', 'p.firstname ASC'],
 			'rott' => ['r.ordering ' . $dir, 'r.title ' . $dir, 'p.lastname ASC', 'p.firstname ASC'],
