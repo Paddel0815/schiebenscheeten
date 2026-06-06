@@ -25,6 +25,17 @@ class com_schiebenscheetenInstallerScript
     {
         $db = Factory::getDbo();
         
+        // --- 0. Deduplikation (Falls durch vorherige Fehler Einträge mehrfach erzeugt wurden) ---
+        try {
+            // Lösche alle doppelten Könige (behalte nur den mit der kleinsten ID)
+            $query = "DELETE p1 FROM `#__schiebenscheeten_participants` p1 
+                      JOIN `#__schiebenscheeten_participants` p2 
+                      ON p1.king_year = p2.king_year AND p1.lastname = p2.lastname AND p1.id > p2.id 
+                      WHERE p1.is_former_king = 1 AND p2.is_former_king = 1";
+            $db->setQuery($query);
+            $db->execute();
+        } catch (\Exception $e) {}
+        
         // 1. Tabelle für Child Kings anlegen
         $query = "CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_child_kings` (
           `id` int unsigned NOT NULL AUTO_INCREMENT,

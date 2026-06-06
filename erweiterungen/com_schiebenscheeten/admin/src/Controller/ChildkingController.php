@@ -5,5 +5,5 @@ use Joomla\CMS\MVC\Controller\FormController;
 
 class ChildkingController extends FormController
 {
-    protected  = 'ehrentafeln';
+    protected $view_list = 'ehrentafeln';
 }
