@@ -34,10 +34,11 @@ Diese Gruppen ändern sich selten und haben keine direkte logische Verknüpfung 
 *   **Trommler** (Standard Beitrag im *Article Layout*)
 *   **Geschichte / Impressum**
 
-### B) Die Basis: `com_schiebenscheeten_core` (Öffentliche Stammdaten)
-Diese sehr leichte Komponente kümmert sich ausschließlich um stark strukturierte Stammdaten.
+### B) Die Basis: `com_schiebenscheeten_core` (Öffentliche Stammdaten & Zentrale Konfiguration)
+Diese Komponente ist das Herzstück für die öffentliche Seite und fungiert als **zentrale Leitstelle**.
+*   **Globale Konfiguration:** Alle globalen Variablen für die Webseite (wie z.B. das Datum des nächsten Schützenfestes für den Countdown, allgemeine Infotexte) werden zentral in den Optionen ("Options") dieser Komponente gepflegt. Keine dezentrale Suche mehr in einzelnen Modulen! Module wie der Countdown ziehen sich ihre Daten automatisch aus dieser Core-Komponente.
 *   **Offiziere:** Zieht aus der bestehenden Tabelle `event_officers` und gibt sie im *Org-Chart Layout* aus.
-*   **Ehrentafel & Kette (Kombiniert):** Eigene, entkoppelte Datenbanktabelle (`#__schiebenscheeten_koenigskette`) für 500 Jahre Historie samt Plaketten-Bildern. Das entkoppelt historische Könige von aktuellen ERP-Teilnehmern.
+*   **Ehrentafel & Kette (Kombiniert):** Eigene, entkoppelte Datenbanktabelle (`#__schiebenscheeten_koenigskette`) für 500 Jahre Historie samt Plaketten-Bildern.
 *   **Rotts & Straßen:** (Rott-Finder im *Dashboard Layout*).
 
 ### C) Das Fest-ERP: `com_schiebenscheeten_fest` (Die interne Schießkladde)
@@ -49,6 +50,13 @@ Diese Komponente ist die Hochsicherheitszone für Pfingsten. Trennung von öffen
 - Reine Verwaltung für Massen-Uploads und Fotoalben.
 
 ---
+
+## 3. Berechtigungskonzept & Frontend-Editing (ACL)
+Um das Backend sicher und aufgeräumt zu halten, nutzen wir das starke Joomla ACL (Access Control List):
+*   **Rott-Webmaster (Frontend Editing):** Die Webmaster der einzelnen Rotts bekommen *keinen* Zugang zum Joomla Backend. Sie loggen sich direkt auf der Webseite (Frontend) ein.
+*   Sobald sie eingeloggt sind, erscheinen auf ihren berechtigten Seiten "Bearbeiten"-Buttons.
+*   Sie können ihre Rott-Seiten editieren, neue News-Beiträge verfassen und Termine eintragen – alles direkt im Live-Layout der Seite ("What you see is what you get").
+*   **Schießwarte (Backend):** Haben exklusiven Zugriff auf die Fest-ERP Komponente im Backend.
 
 ## 3. Die Joomla-Module (Das Schaufenster)
 Zusätzliche Bausteine für die Startseite, die sich passgenau an die Architektur andocken:
