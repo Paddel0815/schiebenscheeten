@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="countdown" label="Countdown Einstellungen">
+		<field 
+			name="einstellung_ziel_datum" 
+			type="calendar" 
+			label="Wann beginnt das Schützenfest?" 
+			description="Wähle das Datum und die genaue Uhrzeit, auf die der Countdown herunterzählen soll." 
+			format="%Y-%m-%d %H:%M:%S" 
+			filter="user_utc" 
+			showtime="true" 
+			translateformat="true" 
+			required="true" 
+		/>
+		
+		<field 
+			name="einstellung_ablauf_text" 
+			type="text" 
+			label="Ablauf-Text" 
+			description="Dieser Text wird groß auf der Webseite angezeigt, sobald der Countdown bei 0 angekommen ist." 
+			default="Das Schützenfest ist in vollem Gange!" 
+			required="true" 
+		/>
+	</fieldset>
+</form>
