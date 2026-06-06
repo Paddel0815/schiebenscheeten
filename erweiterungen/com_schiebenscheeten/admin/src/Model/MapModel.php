@@ -14,7 +14,7 @@ class MapModel extends BaseDatabaseModel
 		$db = $this->getDatabase();
 		$query = $db->getQuery(true);
 		
-		$query->select('a.*, r.color as rott_color')
+		$query->select('a.*')
 			->from($db->quoteName('#__schiebenscheeten_addresses', 'a'))
 			->join('LEFT', $db->quoteName('#__schiebenscheeten_rotts', 'r') . ' ON ' . $db->quoteName('a.rott_id') . ' = ' . $db->quoteName('r.id'));
 			
@@ -27,7 +27,7 @@ class MapModel extends BaseDatabaseModel
 		$db = $this->getDatabase();
 		$query = $db->getQuery(true);
 		
-		$query->select('p.*, r.color as rott_color, r.title as rott_title')
+		$query->select('p.*, r.title as rott_title')
 			->from($db->quoteName('#__schiebenscheeten_rott_polygons', 'p'))
 			->join('LEFT', $db->quoteName('#__schiebenscheeten_rotts', 'r') . ' ON ' . $db->quoteName('p.rott_id') . ' = ' . $db->quoteName('r.id'));
 			

@@ -20,6 +20,29 @@ class HtmlView extends BaseHtmlView
 		$this->addresses = $this->get('Addresses');
 		$this->polygons = $this->get('Polygons');
 		$this->rotts = $this->get('Rotts');
+		
+		$colors = [
+			1 => '#e74c3c', // Red
+			2 => '#3498db', // Blue
+			3 => '#2ecc71', // Green
+			4 => '#f1c40f', // Yellow
+		];
+		
+		foreach ($this->rotts as $rott) {
+			$rott->color = $colors[$rott->id] ?? '#9b59b6';
+		}
+		
+		// Add colors to addresses and polygons so JS gets it easily
+		foreach ($this->addresses as $a) {
+			if ($a->rott_id) {
+				$a->rott_color = $colors[$a->rott_id] ?? '#9b59b6';
+			}
+		}
+		foreach ($this->polygons as $p) {
+			if ($p->rott_id) {
+				$p->rott_color = $colors[$p->rott_id] ?? '#9b59b6';
+			}
+		}
 
 		$this->addToolbar();
 
