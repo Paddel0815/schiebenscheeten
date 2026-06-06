@@ -36,14 +36,20 @@ with open(sql_12, 'r', encoding='utf-8') as f:
 
 with open(out_path, 'w', encoding='utf-8') as f:
     f.write("-- Update 0.7.14: Autonome Königs-Tabelle (Ehrentafel als Museum)\n\n")
-    f.write("-- 1. Reale Teilnehmer, die fälschlicherweise als König markiert waren (z.B. Uwe Pasiwan), zurücksetzen\n")
+    
+    f.write("-- 1. Alte historische Fake-Könige EXAKT nach Name und Jahr löschen (100% sicher für echte Daten!)\n")
+    for (lastname, year), data in kings.items():
+        firstname = data["firstname"]
+        # We only delete rows that were inserted by 0.7.4 (they have no legacy_import_key)
+        f.write(f"DELETE FROM `#__schiebenscheeten_participants` WHERE `lastname` = '{lastname}' AND `firstname` = '{firstname}' AND `king_year` = {year} AND `legacy_import_key` IS NULL;\n")
+        
+    f.write("\n-- 2. Reale Teilnehmer, die fälschlicherweise als König markiert waren, zurücksetzen\n")
     f.write("UPDATE `#__schiebenscheeten_participants` SET `is_former_king` = 0, `king_year` = NULL, `portrait_url` = NULL, `plaque_front_url` = NULL, `plaque_back_url` = NULL WHERE `is_former_king` = 1;\n\n")
-    f.write("-- 2. Alte historische Fake-Könige löschen (ohne legacy_import_key und ohne Geburtsjahr)\n")
-    f.write("DELETE FROM `#__schiebenscheeten_participants` WHERE `is_former_king` = 1 AND `legacy_import_key` IS NULL AND `birth_year` IS NULL;\n\n")
+    
     f.write("-- 3. Autonome Tabelle leeren (falls schon was drin ist)\n")
     f.write("TRUNCATE TABLE `#__schiebenscheeten_kings`;\n\n")
-    f.write("-- 4. Alle historischen Könige sauber in die NEUE autarke Tabelle einfügen\n")
     
+    f.write("-- 4. Alle historischen Könige sauber in die NEUE autarke Tabelle einfügen\n")
     for (lastname, year), data in kings.items():
         firstname = data["firstname"]
         override = data["override"]
@@ -64,4 +70,4 @@ with open(out_path, 'w', encoding='utf-8') as f:
         
     f.write("\n")
 
-print("Generated 0.7.14.sql correctly!")
+print("Regenerated 0.7.14.sql with SAFE EXACT DELETES!")
