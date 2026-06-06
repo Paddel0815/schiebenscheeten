@@ -14,7 +14,7 @@ class com_schiebenscheetenInstallerScript
      * @param string $parent The class calling this method
      * @return void
      */
-    public function postflight($type, $parent)
+    public function preflight($type, $parent)
     {
         if ($type === 'update' || $type === 'install') {
             $this->safeDatabaseUpdates();
