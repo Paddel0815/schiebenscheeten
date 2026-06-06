@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ehrentafel - Das Akkordeon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #002d56;
+            --gold: #d4af37;
+            --light-gold: #f3e5ab;
+            --white: #ffffff;
+            --bg-color: #f4f6f8;
+            --dark-text: #222;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--light-gold);
+            margin: 0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Accordion Era Block */
+        .era-block {
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+        }
+
+        .era-header {
+            padding: 30px 40px;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .era-header:hover {
+            background: #fdfdfd;
+        }
+
+        .era-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .era-toggle-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            transition: transform 0.4s ease;
+        }
+
+        .era-block.active .era-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .era-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: var(--bg-color);
+        }
+
+        /* Decades inside Eras */
+        .decade-block {
+            border-top: 1px solid #ddd;
+        }
+
+        .decade-header {
+            padding: 20px 40px 20px 60px;
+            background: #f0f3f6;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .decade-header:hover {
+            background: #e6ebf1;
+        }
+
+        .decade-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .decade-toggle-icon {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            transition: transform 0.4s ease;
+        }
+
+        .decade-block.active .decade-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .decade-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: var(--white);
+        }
+
+        /* Kings Grid inside Decades */
+        .kings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px 60px;
+        }
+
+        .king-card {
+            background: var(--bg-color);
+            border-radius: 8px;
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #eee;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .king-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 45, 86, 0.1);
+            border-color: var(--gold);
+        }
+
+        .plaque-img-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+        }
+
+        .plaque-img {
+            max-width: 80%;
+            max-height: 80%;
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        .king-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .king-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .empty-state {
+            padding: 20px 60px;
+            font-style: italic;
+            color: #777;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ehrentafel der Schützenkönige</h1>
+        <p>500 Jahre Historie – Kompakt und Übersichtlich</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Era: 2000er -->
+        <div class="era-block">
+            <div class="era-header" onclick="toggleEra(this)">
+                <h2 class="era-title">Das 21. Jahrhundert (Ab 2000)</h2>
+                <div class="era-toggle-icon">▼</div>
+            </div>
+            <div class="era-content">
+                <div class="kings-grid">
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">2008</div>
+                        <div class="king-name">Michael Kasch</div>
+                    </div>
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">2007</div>
+                        <div class="king-name">Matthias Hoffmann</div>
+                    </div>
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">2000</div>
+                        <div class="king-name">Günter Borchers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Era: 20. Jahrhundert -->
+        <div class="era-block">
+            <div class="era-header" onclick="toggleEra(this)">
+                <h2 class="era-title">Das 20. Jahrhundert (1900 - 1999)</h2>
+                <div class="era-toggle-icon">▼</div>
+            </div>
+            <div class="era-content">
+                
+                <div class="decade-block">
+                    <div class="decade-header" onclick="toggleDecade(this)">
+                        <h3 class="decade-title">Die 1980er Jahre</h3>
+                        <div class="decade-toggle-icon">▾</div>
+                    </div>
+                    <div class="decade-content">
+                        <div class="kings-grid">
+                            <div class="king-card">
+                                <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                                <div class="king-year">1986</div>
+                                <div class="king-name">Bernhard Voigt</div>
+                            </div>
+                            <div class="king-card">
+                                <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                                <div class="king-year">1980</div>
+                                <div class="king-name">Claus Grote</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decade-block">
+                    <div class="decade-header" onclick="toggleDecade(this)">
+                        <h3 class="decade-title">Die 1950er Jahre</h3>
+                        <div class="decade-toggle-icon">▾</div>
+                    </div>
+                    <div class="decade-content">
+                        <div class="kings-grid">
+                            <div class="king-card">
+                                <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                                <div class="king-year">1956</div>
+                                <div class="king-name">Henry Eiskamp</div>
+                            </div>
+                            <div class="king-card">
+                                <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                                <div class="king-year">1950</div>
+                                <div class="king-name">Hans Horstmann</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decade-block">
+                    <div class="decade-header" onclick="toggleDecade(this)">
+                        <h3 class="decade-title">Die 1910er Jahre</h3>
+                        <div class="decade-toggle-icon">▾</div>
+                    </div>
+                    <div class="decade-content">
+                        <div class="kings-grid">
+                            <div class="king-card">
+                                <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                                <div class="king-year">1912</div>
+                                <div class="king-name">Heinrich Knoop</div>
+                            </div>
+                            <div class="king-card">
+                                <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                                <div class="king-year">1911</div>
+                                <div class="king-name">Heinrich Gerke</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Era: 19. Jahrhundert -->
+        <div class="era-block">
+            <div class="era-header" onclick="toggleEra(this)">
+                <h2 class="era-title">Das 19. Jahrhundert (1800 - 1899)</h2>
+                <div class="era-toggle-icon">▼</div>
+            </div>
+            <div class="era-content">
+                <div class="kings-grid">
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">1893</div>
+                        <div class="king-name">Fritz Stolze</div>
+                    </div>
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">1886</div>
+                        <div class="king-name">Friedrich Nonnenkamp</div>
+                    </div>
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">1843</div>
+                        <div class="king-name">Johann Hermann Pestrup</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Era: Vor 1800 -->
+        <div class="era-block">
+            <div class="era-header" onclick="toggleEra(this)">
+                <h2 class="era-title">Die Gründerzeit (Vor 1800)</h2>
+                <div class="era-toggle-icon">▼</div>
+            </div>
+            <div class="era-content">
+                <div class="empty-state">Viele Daten aus dieser Epoche sind in den Wirren der Geschichte verloren gegangen. Dennoch konnten einige Könige aus den Archiven gerettet werden.</div>
+                <div class="kings-grid">
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">1782</div>
+                        <div class="king-name">Christian Sparkuhl</div>
+                    </div>
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">1707</div>
+                        <div class="king-name">Gerd Brinkmann</div>
+                    </div>
+                    <div class="king-card">
+                        <div class="plaque-img-wrapper"><img src="../Fahne1.jpg" alt="Plaque" class="plaque-img"></div>
+                        <div class="king-year">1668</div>
+                        <div class="king-name">Harm Wortmann</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JS to handle the smooth accordion expansion
+        function toggleEra(element) {
+            const block = element.parentElement;
+            const content = block.querySelector('.era-content');
+            
+            // Toggle active state
+            if (block.classList.contains('active')) {
+                block.classList.remove('active');
+                content.style.maxHeight = null;
+            } else {
+                block.classList.add('active');
+                // Calculate total height needed including nested contents
+                content.style.maxHeight = content.scrollHeight + 2000 + "px"; // 2000px buffer for inner decades
+            }
+        }
+
+        function toggleDecade(element) {
+            const block = element.parentElement;
+            const content = block.querySelector('.decade-content');
+            
+            // Find parent era content to adjust its max-height dynamically
+            const parentEraContent = block.closest('.era-content');
+
+            if (block.classList.contains('active')) {
+                block.classList.remove('active');
+                content.style.maxHeight = null;
+            } else {
+                block.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+                // Ensure parent era has enough room
+                if(parentEraContent.style.maxHeight) {
+                     parentEraContent.style.maxHeight = parseInt(parentEraContent.style.maxHeight) + content.scrollHeight + "px";
+                }
+            }
+            
+            // Prevent event from bubbling up to era header
+            event.stopPropagation();
+        }
+    </script>
+</body>
+</html>

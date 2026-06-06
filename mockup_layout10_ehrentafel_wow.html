@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ehrentafel der Schützenkönige – Harpstedter Bürgerschützen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #071e36;
+            --gold: #d4af37;
+            --gold-light: #f5e6b8;
+            --silver: #b8b8b8;
+            --white: #fff;
+            --card-bg: rgba(255,255,255,0.05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ── Header ── */
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 900px;
+            margin: 30px auto 80px;
+            padding: 0 20px;
+        }
+
+        /* ── Era Block ── */
+        .era {
+            margin-bottom: 12px;
+            border: 1px solid rgba(212,175,55,0.25);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .era-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 22px 30px;
+            background: var(--card-bg);
+            border: none;
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .era-btn:hover { background: rgba(212,175,55,0.1); }
+
+        .era-btn .arrow {
+            font-size: 1rem;
+            transition: transform 0.3s;
+            color: var(--gold);
+        }
+        .era.open .era-btn .arrow { transform: rotate(180deg); }
+
+        /* ── Panel – uses CSS grid for buttery smooth open/close ── */
+        .era-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease;
+        }
+        .era.open .era-panel { grid-template-rows: 1fr; }
+
+        .era-panel-inner {
+            overflow: hidden;
+        }
+
+        .era-entries {
+            padding: 25px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        /* ── King Card ── */
+        .king-card {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.03);
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .king-card:hover {
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.08);
+        }
+
+        .plaque-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            border: 2px solid var(--silver);
+            overflow: hidden;
+            background: #111;
+            transition: border-color 0.2s;
+        }
+        .king-card:hover .plaque-circle { border-color: var(--gold); }
+
+        .plaque-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .k-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            line-height: 1.2;
+        }
+        .k-name {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.8);
+            margin-top: 4px;
+        }
+
+        .history-note {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-style: italic;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.9rem;
+            padding: 5px 0;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 500px) {
+            .era-entries { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .plaque-circle { width: 90px; height: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ehrentafel der Schützenkönige</h1>
+    <p>Die Königskette der Harpstedter Bürgerschützen seit 1509</p>
+</header>
+
+<div class="container">
+
+    <!-- ═══ 21. Jahrhundert ═══ -->
+    <div class="era open">
+        <button class="era-btn" onclick="this.parentElement.classList.toggle('open')">
+            Das 21. Jahrhundert <span class="arrow">▼</span>
+        </button>
+        <div class="era-panel"><div class="era-panel-inner"><div class="era-entries">
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2025.jpg" alt="Plakette 2025"></div>
+                <div class="k-year">2025</div>
+                <div class="k-name">Felix Rohde</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2024.jpg" alt="Plakette 2024"></div>
+                <div class="k-year">2024</div>
+                <div class="k-name">Helmut Logemann</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2023.jpg" alt="Plakette 2023"></div>
+                <div class="k-year">2023</div>
+                <div class="k-name">Lukas Bauermeister</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2022.jpg" alt="Plakette 2022"></div>
+                <div class="k-year">2022</div>
+                <div class="k-name">Thomas Stelljes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2019.jpg" alt="Plakette 2019"></div>
+                <div class="k-year">2019</div>
+                <div class="k-name">Heinz Hellbusch</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2018.jpg" alt="Plakette 2018"></div>
+                <div class="k-year">2018</div>
+                <div class="k-name">Jürgen Cordes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2017.jpg" alt="Plakette 2017"></div>
+                <div class="k-year">2017</div>
+                <div class="k-name">Heiko Stelljes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2016.jpg" alt="Plakette 2016"></div>
+                <div class="k-year">2016</div>
+                <div class="k-name">Uwe Schröder</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2015.jpg" alt="Plakette 2015"></div>
+                <div class="k-year">2015</div>
+                <div class="k-name">Carsten Stelljes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2014.jpg" alt="Plakette 2014"></div>
+                <div class="k-year">2014</div>
+                <div class="k-name">Helmut Logemann</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2013.jpg" alt="Plakette 2013"></div>
+                <div class="k-year">2013</div>
+                <div class="k-name">Luca Bauermeister</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2012.jpg" alt="Plakette 2012"></div>
+                <div class="k-year">2012</div>
+                <div class="k-name">Uwe Cordes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2011.jpg" alt="Plakette 2011"></div>
+                <div class="k-year">2011</div>
+                <div class="k-name">Christian Garbs</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2010.jpg" alt="Plakette 2010"></div>
+                <div class="k-year">2010</div>
+                <div class="k-name">Jörg Garbs</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2009.jpg" alt="Plakette 2009"></div>
+                <div class="k-year">2009</div>
+                <div class="k-name">Dirk Holsten</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2008.jpg" alt="Plakette 2008"></div>
+                <div class="k-year">2008</div>
+                <div class="k-name">Michael Kasch</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2007.jpg" alt="Plakette 2007"></div>
+                <div class="k-year">2007</div>
+                <div class="k-name">Matthias Hoffmann</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2006.jpg" alt="Plakette 2006"></div>
+                <div class="k-year">2006</div>
+                <div class="k-name">André Stiller</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2005.jpg" alt="Plakette 2005"></div>
+                <div class="k-year">2005</div>
+                <div class="k-name">Wilfried Klenke</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2004.jpg" alt="Plakette 2004"></div>
+                <div class="k-year">2004</div>
+                <div class="k-name">Klaus Schröder</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2003.jpg" alt="Plakette 2003"></div>
+                <div class="k-year">2003</div>
+                <div class="k-name">Heiner Böhm</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2002.jpg" alt="Plakette 2002"></div>
+                <div class="k-year">2002</div>
+                <div class="k-name">Günter Borchers</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2001.jpg" alt="Plakette 2001"></div>
+                <div class="k-year">2001</div>
+                <div class="k-name">Jens Meyer</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/2000.jpg" alt="Plakette 2000"></div>
+                <div class="k-year">2000</div>
+                <div class="k-name">Günter Borchers</div>
+            </div>
+        </div></div></div>
+    </div>
+
+    <!-- ═══ 20. Jahrhundert (Späte Jahre) ═══ -->
+    <div class="era">
+        <button class="era-btn" onclick="this.parentElement.classList.toggle('open')">
+            Das 20. Jahrhundert <span class="arrow">▼</span>
+        </button>
+        <div class="era-panel"><div class="era-panel-inner"><div class="era-entries">
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1999.jpg" alt="Plakette 1999"></div>
+                <div class="k-year">1999</div>
+                <div class="k-name">Heinz Hellbusch</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1998.jpg" alt="Plakette 1998"></div>
+                <div class="k-year">1998</div>
+                <div class="k-name">Harm Müller</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1997.jpg" alt="Plakette 1997"></div>
+                <div class="k-year">1997</div>
+                <div class="k-name">Gerold Cordes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1996.jpg" alt="Plakette 1996"></div>
+                <div class="k-year">1996</div>
+                <div class="k-name">Wilhelm Bremer</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1995.jpg" alt="Plakette 1995"></div>
+                <div class="k-year">1995</div>
+                <div class="k-name">Alfred Cordes</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1980.jpg" alt="Plakette 1980"></div>
+                <div class="k-year">1980</div>
+                <div class="k-name">Claus Grote</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1956.jpg" alt="Plakette 1956"></div>
+                <div class="k-year">1956</div>
+                <div class="k-name">Henry Eiskamp</div>
+            </div>
+        </div></div></div>
+    </div>
+
+    <!-- ═══ 19. Jahrhundert ═══ -->
+    <div class="era">
+        <button class="era-btn" onclick="this.parentElement.classList.toggle('open')">
+            Das 19. Jahrhundert <span class="arrow">▼</span>
+        </button>
+        <div class="era-panel"><div class="era-panel-inner"><div class="era-entries">
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1893.jpg" alt="Plakette 1893"></div>
+                <div class="k-year">1893</div>
+                <div class="k-name">Fritz Stolze</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1886.jpg" alt="Plakette 1886"></div>
+                <div class="k-year">1886</div>
+                <div class="k-name">Friedrich Nonnenkamp</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1843.jpg" alt="Plakette 1843"></div>
+                <div class="k-year">1843</div>
+                <div class="k-name">Johann H. Pestrup</div>
+            </div>
+        </div></div></div>
+    </div>
+
+    <!-- ═══ Gründerzeit ═══ -->
+    <div class="era">
+        <button class="era-btn" onclick="this.parentElement.classList.toggle('open')">
+            Die Gründerzeit (vor 1800) <span class="arrow">▼</span>
+        </button>
+        <div class="era-panel"><div class="era-panel-inner"><div class="era-entries">
+            <p class="history-note">Viele Aufzeichnungen gingen in den Wirren der Geschichte verloren. Die folgenden Könige konnten aus den Archiven gerettet werden.</p>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1782.jpg" alt="Plakette 1782"></div>
+                <div class="k-year">1782</div>
+                <div class="k-name">Christian Sparkuhl</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1707.jpg" alt="Plakette 1707"></div>
+                <div class="k-year">1707</div>
+                <div class="k-name">Gerd Brinkmann</div>
+            </div>
+            <div class="king-card">
+                <div class="plaque-circle"><img src="https://schiebenscheeten.de/images/Koenigskette/1668.jpg" alt="Plakette 1668"></div>
+                <div class="k-year">1668</div>
+                <div class="k-name">Harm Wortmann</div>
+            </div>
+        </div></div></div>
+    </div>
+
+</div>
+
+<script>
+    // That's literally it. One class toggle. No height calculations, no timers.
+</script>
+</body>
+</html>
