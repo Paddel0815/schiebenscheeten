@@ -11,6 +11,16 @@
 			showtime="true" 
 			translateformat="true" 
 			required="true" 
+			hint="YYYY-MM-DD HH:MM:SS"
+		/>
+		
+		<field 
+			name="einstellung_vorher_text" 
+			type="text" 
+			label="Vorher-Text" 
+			description="Dieser Text steht über dem Countdown, solange er noch läuft." 
+			default="Noch so lange bis zum Schützenfest:" 
+			required="true" 
 		/>
 		
 		<field 

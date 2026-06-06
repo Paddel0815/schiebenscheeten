@@ -10369,6 +10369,8 @@ CREATE TABLE IF NOT EXISTS #__schiebenscheeten_einstellungen (
 -- Standardwerte (Dummy-Daten) für den Countdown einfügen
 INSERT IGNORE INTO #__schiebenscheeten_einstellungen (einstellung_schluessel, einstellung_wert, einstellung_gruppe) VALUES
 ('countdown_ziel_datum', '2026-05-24 15:00:00', 'countdown'),
-('countdown_ablauf_text', 'Das Schützenfest ist in vollem Gange!', 'countdown');
+('countdown_ablauf_text', 'Das Schützenfest ist in vollem Gange!', 'countdown'),
+('countdown_vorher_text', 'Noch so lange bis zum Schützenfest:', 'countdown');
+
 
 
