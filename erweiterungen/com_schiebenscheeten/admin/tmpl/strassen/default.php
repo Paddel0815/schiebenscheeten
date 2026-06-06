@@ -72,8 +72,11 @@ HTMLHelper::_('bootstrap.tab');
                         </select>
                     </div>
                     <div class="col-md-4 d-flex align-items-end">
-                        <button id="savePolygonBtn" class="btn btn-success" disabled>
+                        <button id="savePolygonBtn" class="btn btn-success me-2" disabled>
                             <span class="fa fa-save"></span> Gebiet speichern
+                        </button>
+                        <button id="deletePolygonBtn" class="btn btn-danger" disabled>
+                            <span class="fa fa-trash"></span> Gebiet löschen
                         </button>
                     </div>
                 </div>
@@ -129,16 +132,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var rottSelect = document.getElementById('rottSelect');
     var saveBtn = document.getElementById('savePolygonBtn');
+    var deleteBtn = document.getElementById('deletePolygonBtn');
 
     // Load GeoJSON when selecting a Rott
     rottSelect.addEventListener('change', function() {
         drawnItems.clearLayers();
         if (this.value === '') {
             saveBtn.disabled = true;
+            deleteBtn.disabled = true;
             return;
         }
         
         saveBtn.disabled = false;
+        deleteBtn.disabled = false;
         var geojsonStr = this.options[this.selectedIndex].getAttribute('data-geojson');
         
         if (geojsonStr && geojsonStr.trim() !== '') {
@@ -154,13 +160,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Save GeoJSON to backend
-    saveBtn.addEventListener('click', function() {
+    function savePolygonToBackend(geojsonStr) {
         var rottId = rottSelect.value;
         if (!rottId) return;
-
-        var data = drawnItems.toGeoJSON();
-        var geojsonStr = JSON.stringify(data);
 
         // Fetch API request to Controller via POST body
         var url = 'index.php';
@@ -178,24 +180,35 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .then(response => response.text())
         .then(text => {
-            console.log("RAW RESPONSE:", text);
             try {
                 var data = JSON.parse(text);
                 if (data.success) {
-                    alert("Gebiet erfolgreich gespeichert!");
+                    alert("Gebiet erfolgreich aktualisiert!");
                     rottSelect.options[rottSelect.selectedIndex].setAttribute('data-geojson', geojsonStr);
                 } else {
                     alert("Fehler beim Speichern: " + data.message);
                 }
             } catch(e) {
-                console.error("JSON Parse Error:", e, text);
-                alert("Server antwortete mit ungültigem Format. Bitte drücke F12 und schau in die Konsole (Console) für Details!\n\n" + text.substring(0, 100));
+                alert("Server antwortete mit ungültigem Format. Bitte drücke F12 und schau in die Konsole.");
             }
         })
         .catch(err => {
-            console.error("Fetch Error:", err);
             alert("Fehler beim Speichern (Netzwerk/Server).");
         });
+    }
+
+    // Save GeoJSON to backend
+    saveBtn.addEventListener('click', function() {
+        var data = drawnItems.toGeoJSON();
+        var geojsonStr = JSON.stringify(data);
+        savePolygonToBackend(geojsonStr);
+    });
+
+    // Delete GeoJSON
+    deleteBtn.addEventListener('click', function() {
+        if (!confirm("Willst du das Einzugsgebiet für dieses Rott wirklich komplett löschen?")) return;
+        drawnItems.clearLayers();
+        savePolygonToBackend('');
     });
     
     // Fix map rendering issue when tab is hidden initially
