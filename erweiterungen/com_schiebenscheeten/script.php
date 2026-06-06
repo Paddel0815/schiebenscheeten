@@ -60,7 +60,8 @@ class com_schiebenscheetenInstallerScript
             'portrait_url' => "varchar(255) DEFAULT NULL",
             'plaque_front_url' => "varchar(255) DEFAULT NULL",
             'plaque_back_url' => "varchar(255) DEFAULT NULL",
-            'king_year_override' => "varchar(20) DEFAULT NULL"
+            'king_year_override' => "varchar(20) DEFAULT NULL",
+            'rott' => "varchar(255) DEFAULT NULL"
         ];
 
         $tables = $db->getTableList();

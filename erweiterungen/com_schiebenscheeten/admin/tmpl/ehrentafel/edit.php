@@ -16,6 +16,10 @@ HTMLHelper::_('bootstrap.renderModal');
                     <h3 class="card-title"><?php echo htmlspecialchars($this->item->firstname . ' ' . $this->item->lastname); ?> (König <?php echo $this->item->king_year; ?>)</h3>
                     <p class="text-muted">Lade hier historische Medien hoch oder wähle sie aus. Die Bilder werden automatisch in der interaktiven Ehrentafel auf der Website angezeigt.</p>
                     <hr>
+                    <?php echo $this->form->renderField('king_year'); ?>
+                    <?php echo $this->form->renderField('firstname'); ?>
+                    <?php echo $this->form->renderField('lastname'); ?>
+                    <?php echo $this->form->renderField('rott'); ?>
                     <?php echo $this->form->renderField('king_year_override'); ?>
                     <?php echo $this->form->renderField('portrait_url'); ?>
                     <?php echo $this->form->renderField('plaque_front_url'); ?>
