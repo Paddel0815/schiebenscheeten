@@ -78,9 +78,14 @@ Zusätzliche Bausteine für die Startseite, die sich passgenau an die Architektu
 6. `mod_ss_livebanner`: Der Live-Ticker zum Schießen (Sticky Banner!).
 7. `mod_ss_livetimeline`: "Was passiert gerade" als tagesaktueller Status.
 
+### C) Namenskonvention & Sprache (WICHTIG!)
+Der Benutzer wünscht explizit eine vollständig deutsche Benennung für Ordner, Dateien, Views und Bezeichner (inklusive **Umlauten** und **ß**!):
+- Beispiel Ordner: `Straßen`, `Könige`, `entwürfe` (Achtung: Im Web-Kontext unüblich, wird aber durch das Framework Joomla/PHP/Windows UTF-8 nativ abgedeckt und ist hier explizit gefordert!).
+- Das Motto lautet: "Deutsch mit Umlauten und ß! Immer und überall..."
+
 ---
 
-## 4. Design & Mockups
+## 4. Wie geht es weiter? (Roadmap)
 Alle Frontend-Prototypen liegen als statische HTML-Dateien in diesem Repository bei:
 - `mockup_final_schiebenscheeten_2026.html` (Layout 1)
 - `mockup_subpage_rott_2026.html` (Layout 2)

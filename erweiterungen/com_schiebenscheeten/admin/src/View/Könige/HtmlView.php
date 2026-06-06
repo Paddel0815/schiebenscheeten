@@ -1,5 +1,5 @@
-<?php
-namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\Strassen;
+﻿<?php
+namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\Könige;
 
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 
