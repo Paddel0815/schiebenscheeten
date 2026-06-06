@@ -53,8 +53,12 @@ class CountdownModel extends AdminModel
         // Mappe die Formularfelder zurück auf die DB Keys
         $fields = [
             'einstellung_ziel_datum' => 'countdown_ziel_datum',
+            'einstellung_titel' => 'countdown_titel',
             'einstellung_vorher_text' => 'countdown_vorher_text',
-            'einstellung_ablauf_text' => 'countdown_ablauf_text'
+            'einstellung_ablauf_text' => 'countdown_ablauf_text',
+            'einstellung_farbe' => 'countdown_farbe',
+            'einstellung_button_text' => 'countdown_button_text',
+            'einstellung_button_url' => 'countdown_button_url'
         ];
 
         foreach ($fields as $formKey => $dbKey) {

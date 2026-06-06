@@ -15,6 +15,14 @@
 		/>
 		
 		<field 
+			name="einstellung_titel" 
+			type="text" 
+			label="Titel der Veranstaltung" 
+			description="z.B. Schiebenscheeten 2027 (17.05.-22.05.2027)" 
+			default="Schiebenscheeten" 
+		/>
+		
+		<field 
 			name="einstellung_vorher_text" 
 			type="text" 
 			label="Vorher-Text" 
@@ -30,6 +38,30 @@
 			description="Dieser Text wird groß auf der Webseite angezeigt, sobald der Countdown bei 0 angekommen ist." 
 			default="Das Schützenfest ist in vollem Gange!" 
 			required="true" 
+		/>
+		
+		<field 
+			name="einstellung_farbe" 
+			type="color" 
+			label="Hauptfarbe (Color Scheme)" 
+			description="Die primäre Farbe für den Countdown." 
+			default="#2b7cbe" 
+		/>
+		
+		<field 
+			name="einstellung_button_text" 
+			type="text" 
+			label="Button Text" 
+			description="Text für einen optionalen Button unter dem Countdown (z.B. 'Zum Festprogramm'). Leer lassen, um den Button auszublenden." 
+			default="" 
+		/>
+		
+		<field 
+			name="einstellung_button_url" 
+			type="url" 
+			label="Button Link (URL)" 
+			description="Die Ziel-Adresse (URL) für den Button." 
+			default="" 
 		/>
 	</fieldset>
 </form>
