@@ -1,23 +1,6 @@
 -- Update für 0.7.4: Ehrentafeln & Medien
 
--- Neue Felder für Erwachsene (Medien-URLs)
-ALTER TABLE `#__schiebenscheeten_participants` 
-ADD COLUMN `portrait_url` varchar(255) DEFAULT NULL AFTER `honors`,
-ADD COLUMN `plaque_front_url` varchar(255) DEFAULT NULL AFTER `portrait_url`,
-ADD COLUMN `plaque_back_url` varchar(255) DEFAULT NULL AFTER `plaque_front_url`;
-
--- Neue Tabelle für Kinderkönige
-CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_child_kings` (
-  `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `king_year` smallint unsigned NOT NULL,
-  `name` varchar(255) NOT NULL,
-  `portrait_url` varchar(255) DEFAULT NULL,
-  `plaque_front_url` varchar(255) DEFAULT NULL,
-  `plaque_back_url` varchar(255) DEFAULT NULL,
-  `created` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `idx_year` (`king_year`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- Schema updates are handled securely by script.php in update/postflight
 
 -- Dummy-Kinderkönig für 2025 einfügen
 INSERT IGNORE INTO `#__schiebenscheeten_child_kings` (`king_year`, `name`) VALUES
