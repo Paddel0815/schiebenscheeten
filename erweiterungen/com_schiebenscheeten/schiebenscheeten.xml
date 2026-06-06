@@ -54,8 +54,8 @@
 			<menu view="audit">COM_SCHIEBENSCHEETEN_SUBMENU_AUDIT</menu>
 			<menu view="import">COM_SCHIEBENSCHEETEN_SUBMENU_IMPORT</menu>
 			<menu view="countdown">COM_SCHIEBENSCHEETEN_SUBMENU_COUNTDOWN</menu>
-			<menu view="streets">COM_SCHIEBENSCHEETEN_SUBMENU_STREETS</menu>
-			<menu view="kings">COM_SCHIEBENSCHEETEN_SUBMENU_KINGS</menu>
+			<menu view="strassen">COM_SCHIEBENSCHEETEN_SUBMENU_STRASSEN</menu>
+			<menu view="koenige">COM_SCHIEBENSCHEETEN_SUBMENU_KOENIGE</menu>
 		</submenu>
 		<files folder="admin">
 			<filename>access.xml</filename>

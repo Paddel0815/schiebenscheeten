@@ -13,7 +13,7 @@ def zipdir(path, ziph):
 
 if __name__ == '__main__':
     import xml.etree.ElementTree as ET
-    tree = ET.parse('schiebenscheeten.xml')
+    tree = ET.parse('../erweiterungen/com_schiebenscheeten/schiebenscheeten.xml')
     root = tree.getroot()
     version = root.find('version').text
     dist_dir = os.path.join('..', 'dist')
@@ -23,6 +23,6 @@ if __name__ == '__main__':
     if os.path.exists(zip_path):
         os.remove(zip_path)
     zipf = zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED)
-    zipdir('.', zipf)
+    zipdir('../erweiterungen/com_schiebenscheeten', zipf)
     zipf.close()
     print(f"ZIP {zip_path} created successfully.")

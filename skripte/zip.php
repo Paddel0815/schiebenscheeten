@@ -1,5 +1,5 @@
 <?php
-$xml = simplexml_load_file('schiebenscheeten.xml');
+$xml = simplexml_load_file('..\erweiterungen\com_schiebenscheeten\schiebenscheeten.xml');
 $version = (string)$xml->version;
 
 $distDir = '../dist';
@@ -13,7 +13,7 @@ $zip = new ZipArchive();
 if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
     die("Cannot open zip\n");
 }
-$dir = new RecursiveIteratorIterator(new RecursiveDirectoryIterator('.'));
+$dir = new RecursiveIteratorIterator(new RecursiveDirectoryIterator('..\erweiterungen\com_schiebenscheeten'));
 foreach ($dir as $file) {
     if (!$file->isDir()) {
         $local = str_replace('\\', '/', substr($file->getPathname(), 2));
