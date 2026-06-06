@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ehrentafel - Harpstedter Bürgerschützen</title>
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0b1528;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-light: #e2e8f0;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(212, 175, 55, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, #1a2a47 0%, #0b1528 70%);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section: Aktueller König */
+        .hero {
+            text-align: center;
+            padding: 4rem 0 6rem 0;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .hero-subtitle {
+            color: var(--gold);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            color: #fff;
+            margin: 0 0 2rem 0;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .current-king-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .current-king-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .portrait-placeholder {
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(135deg, #1e2f4f, #0b1528);
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .portrait-placeholder i {
+            font-size: 4rem;
+            color: var(--gold-light);
+            opacity: 0.5;
+        }
+
+        .king-details h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin: 0 0 0.5rem 0;
+        }
+
+        .king-details .year {
+            font-size: 1.5rem;
+            color: #fff;
+            margin: 0 0 1rem 0;
+        }
+
+        .king-details .rott {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--gold-light);
+        }
+
+        /* Historische Liste */
+        .history-section {
+            padding: 4rem 0;
+        }
+
+        .century-block {
+            margin-bottom: 4rem;
+        }
+
+        .century-title {
+            font-size: 2rem;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .century-title span {
+            background: var(--bg-color);
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .century-title::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            z-index: 0;
+        }
+
+        /* Mehrspaltiges Layout für die Namen */
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .name-row {
+            display: flex;
+            align-items: baseline;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.2s ease;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .name-row:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-bottom-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .name-year {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: 700;
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .name-text {
+            font-size: 1.1rem;
+            color: #fff;
+            flex-grow: 1;
+        }
+
+        /* Icon für verfügbare Medien */
+        .media-icon {
+            color: var(--gold);
+            opacity: 0.6;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+        
+        .name-row:hover .media-icon {
+            opacity: 1;
+        }
+
+        /* Search & Filter Bar */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .search-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.8rem 1.5rem;
+            color: #fff;
+            width: 300px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--gold);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: var(--bg-color);
+        }
+        
+        @media (max-width: 768px) {
+            .current-king-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <div class="hero-subtitle">Harpstedter Bürgerschützen von 1509</div>
+            <h1 class="hero-title">Ehrentafel der Schützenkönige</h1>
+            
+            <div class="current-king-card">
+                <div class="portrait-placeholder">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="king-details">
+                    <div class="year">Regierender König 2025</div>
+                    <h2>Felix Rohde</h2>
+                    <div class="rott">III. Rott</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <input type="text" class="search-box" placeholder="König suchen (z.B. Hackfeld)...">
+            <button class="filter-btn active">Alle Epochen</button>
+            <button class="filter-btn">Mit Portrait / Plakette</button>
+        </div>
+
+        <!-- HISTORISCHE LISTE -->
+        <div class="history-section">
+            
+            <!-- 21. Jahrhundert -->
+            <div class="century-block">
+                <h3 class="century-title"><span>Das 21. Jahrhundert</span></h3>
+                <div class="names-grid">
+                    <div class="name-row">
+                        <div class="name-year">2024</div>
+                        <div class="name-text">Horst Hackfeld</div>
+                        <i class="fas fa-camera media-icon" title="Foto & Plakette verfügbar"></i>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">2023</div>
+                        <div class="name-text">Frieder Eiskamp</div>
+                        <i class="fas fa-camera media-icon"></i>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">2022</div>
+                        <div class="name-text">Andreas Nowotnick</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">2019</div>
+                        <div class="name-text">Uwe Pasiwan</div>
+                        <i class="fas fa-image media-icon"></i>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">2018</div>
+                        <div class="name-text">Jan Windhorst</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">2017</div>
+                        <div class="name-text">Malte Böhm</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">2000</div>
+                        <div class="name-text">Günter Borchers</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20. Jahrhundert -->
+            <div class="century-block">
+                <h3 class="century-title"><span>Das 20. Jahrhundert</span></h3>
+                <div class="names-grid">
+                    <div class="name-row">
+                        <div class="name-year">1999</div>
+                        <div class="name-text">Heinz Hellbusch</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">1950</div>
+                        <div class="name-text">Hans Horstmann</div>
+                        <i class="fas fa-medal media-icon" title="Nur Plakette verfügbar"></i>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">1925</div>
+                        <div class="name-text">Friedrich Braun</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">1900</div>
+                        <div class="name-text">Johann Pestrup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Die Anfänge -->
+            <div class="century-block">
+                <h3 class="century-title"><span>Die historischen Anfänge</span></h3>
+                <div class="names-grid">
+                    <div class="name-row">
+                        <div class="name-year">1869</div>
+                        <div class="name-text">J. L. Barlage</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">1799</div>
+                        <div class="name-text">Carsten Niemann</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">1708</div>
+                        <div class="name-text">Dietrich Lehmkuhl</div>
+                    </div>
+                    <div class="name-row">
+                        <div class="name-year">1668</div>
+                        <div class="name-text">Harm Wortmann</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
