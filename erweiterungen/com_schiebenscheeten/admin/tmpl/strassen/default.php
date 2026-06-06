@@ -163,10 +163,11 @@ document.addEventListener('DOMContentLoaded', function() {
         var geojsonStr = JSON.stringify(data);
 
         // Fetch API request to Controller
-        var url = '<?php echo Route::_("index.php?option=com_schiebenscheeten&task=strassen.savePolygon&format=json"); ?>';
+        var url = '<?php echo Route::_("index.php?option=com_schiebenscheeten&task=strassen.savePolygon&format=raw"); ?>';
         var formData = new FormData();
         formData.append('rott_id', rottId);
         formData.append('geojson', geojsonStr);
+        formData.append('<?php echo \Joomla\CMS\Session\Session::getFormToken(); ?>', '1');
 
         fetch(url, {
             method: 'POST',

@@ -8,28 +8,29 @@ class StrassenController extends BaseController
 {
     public function savePolygon()
     {
-        // CSRF check for safety, but maybe skipped if ajax
-        // \Joomla\CMS\Session\Session::checkToken() or die('Invalid Token');
-        
         $app = Factory::getApplication();
-        $rottId = $app->input->getInt('rott_id', 0);
-        $geojson = $app->input->getString('geojson', ''); // Raw GeoJSON
-        
-        // Da GeoJSON JSON ist, muessen wir ggf getRaw() nutzen
+        $rottId = $app->input->post->getInt('rott_id', 0);
         $geojson = $app->input->post->get('geojson', '', 'raw');
 
         if ($rottId > 0) {
-            $table = $this->getTable('Rott', 'Harpstedt\\Component\\Schiebenscheeten\\Administrator\\Table\\');
-            if ($table->load($rottId)) {
-                $table->geojson_polygon = $geojson;
-                if ($table->store()) {
-                    echo json_encode(['success' => true]);
-                    $app->close();
-                }
+            try {
+                $db = Factory::getContainer()->get('DatabaseDriver');
+                $query = $db->getQuery(true)
+                    ->update($db->quoteName('#__schiebenscheeten_rotts'))
+                    ->set($db->quoteName('geojson_polygon') . ' = ' . $db->quote($geojson))
+                    ->where($db->quoteName('id') . ' = ' . (int) $rottId);
+                    
+                $db->setQuery($query);
+                $db->execute();
+                
+                echo json_encode(['success' => true]);
+            } catch (\Exception $e) {
+                echo json_encode(['success' => false, 'message' => $e->getMessage()]);
             }
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Ungültige Rott ID']);
         }
         
-        echo json_encode(['success' => false, 'message' => 'Fehler beim Speichern']);
         $app->close();
     }
 }
