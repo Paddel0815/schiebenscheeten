@@ -55,7 +55,7 @@ HTMLHelper::_('bootstrap.tab');
                                         <td><?php echo $king->plaque_front_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td><?php echo $king->plaque_back_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td>
-                                            <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=ehrentafel.edit&id=' . (int) ->id); ?>" class="btn btn-sm btn-primary"><span class="fa fa-edit"></span> Medien bearbeiten</a>
+                                            <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=ehrentafel.edit&id=' . (int) $king->id); ?>" class="btn btn-sm btn-primary"><span class="fa fa-edit"></span> Medien bearbeiten</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -97,7 +97,7 @@ HTMLHelper::_('bootstrap.tab');
                                         <td><?php echo $child->plaque_front_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td><?php echo $child->plaque_back_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td>
-                                            <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=childking.edit&id=' . (int) ->id); ?>" class="btn btn-sm btn-primary"><span class="fa fa-edit"></span> Bearbeiten</a>
+                                            <a href="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=childking.edit&id=' . (int) $child->id); ?>" class="btn btn-sm btn-primary"><span class="fa fa-edit"></span> Bearbeiten</a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
