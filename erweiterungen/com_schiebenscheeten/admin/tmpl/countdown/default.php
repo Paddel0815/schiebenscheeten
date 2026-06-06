@@ -4,5 +4,5 @@
  */
 ?>
 <h1>Countdown Einstellungen</h1>
-<p>Hier kommen später die Einstellungen für Countdown rein.</p>
+<p>Hier kommen spÃ¤ter die Einstellungen fÃ¼r Countdown rein.</p>
 

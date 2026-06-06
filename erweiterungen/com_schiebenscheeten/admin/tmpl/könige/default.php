@@ -4,5 +4,5 @@
  */
 ?>
 <h1>Kings Einstellungen</h1>
-<p>Hier kommen später die Einstellungen für Kings rein.</p>
+<p>Hier kommen spÃ¤ter die Einstellungen fÃ¼r Kings rein.</p>
 

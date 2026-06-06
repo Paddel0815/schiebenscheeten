@@ -4,5 +4,5 @@
  */
 ?>
 <h1>Streets Einstellungen</h1>
-<p>Hier kommen später die Einstellungen für Streets rein.</p>
+<p>Hier kommen spÃ¤ter die Einstellungen fÃ¼r Streets rein.</p>
 
