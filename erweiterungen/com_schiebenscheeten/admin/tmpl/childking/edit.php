@@ -16,7 +16,9 @@ HTMLHelper::_('bootstrap.renderModal');
                     <h3 class="card-title">Kinderkönig Daten</h3>
                     <hr>
                     <?php echo $this->form->renderField('king_year'); ?>
-                    <?php echo $this->form->renderField('name'); ?>
+                    <?php echo $this->form->renderField('firstname'); ?>
+                    <?php echo $this->form->renderField('lastname'); ?>
+                    <?php echo $this->form->renderField('rott_id'); ?>
                     <?php echo $this->form->renderField('portrait_url'); ?>
                     <?php echo $this->form->renderField('plaque_front_url'); ?>
                     <?php echo $this->form->renderField('plaque_back_url'); ?>

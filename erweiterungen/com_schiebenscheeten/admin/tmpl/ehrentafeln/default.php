@@ -79,6 +79,7 @@ HTMLHelper::_('bootstrap.tab');
                             <tr>
                                 <th>Jahr</th>
                                 <th>Name</th>
+                                <th>Rott</th>
                                 <th>Portrait</th>
                                 <th>Plakette (Vorne)</th>
                                 <th>Plakette (Hinten)</th>
@@ -92,7 +93,8 @@ HTMLHelper::_('bootstrap.tab');
                                 <?php foreach ($this->childKings as $child) : ?>
                                     <tr>
                                         <td><strong><?php echo (int) $child->king_year; ?></strong></td>
-                                        <td><?php echo htmlspecialchars($child->name); ?></td>
+                                        <td><?php echo htmlspecialchars($child->firstname . ' ' . $child->lastname); ?></td>
+                                        <td><?php echo htmlspecialchars($child->rott_name ?: '-'); ?></td>
                                         <td><?php echo $child->portrait_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td><?php echo $child->plaque_front_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>
                                         <td><?php echo $child->plaque_back_url ? '<span class="badge bg-success">Ja</span>' : '<span class="badge bg-secondary">Nein</span>'; ?></td>

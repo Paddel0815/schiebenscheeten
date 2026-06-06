@@ -43,10 +43,32 @@ class com_schiebenscheetenInstallerScript
             $db->setQuery($query);
             $db->execute();
         } catch (\Exception $e) {}
+
+        // --- 0.6. Child Kings: Neue Felder hinzufügen und alten Namen splitten ---
+        try {
+            // Check if name column still exists
+            $query = "SHOW COLUMNS FROM `#__schiebenscheeten_child_kings` LIKE 'name'";
+            $db->setQuery($query);
+            if ($db->loadResult()) {
+                // Add new columns
+                $db->setQuery("ALTER TABLE `#__schiebenscheeten_child_kings` ADD COLUMN `firstname` varchar(255) DEFAULT NULL, ADD COLUMN `lastname` varchar(255) DEFAULT NULL, ADD COLUMN `rott_id` tinyint unsigned DEFAULT NULL");
+                $db->execute();
+                
+                // Split existing names
+                $db->setQuery("UPDATE `#__schiebenscheeten_child_kings` SET `firstname` = SUBSTRING_INDEX(`name`, ' ', 1), `lastname` = SUBSTRING(`name`, LENGTH(SUBSTRING_INDEX(`name`, ' ', 1)) + 2) WHERE `name` IS NOT NULL AND `firstname` IS NULL");
+                $db->execute();
+                
+                // Drop old name column
+                $db->setQuery("ALTER TABLE `#__schiebenscheeten_child_kings` DROP COLUMN `name`");
+                $db->execute();
+            }
+        } catch (\Exception $e) {}
         $query = "CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_child_kings` (
           `id` int unsigned NOT NULL AUTO_INCREMENT,
           `king_year` smallint unsigned NOT NULL,
-          `name` varchar(255) NOT NULL,
+          `firstname` varchar(255) NOT NULL,
+          `lastname` varchar(255) NOT NULL,
+          `rott_id` tinyint unsigned DEFAULT NULL,
           `portrait_url` varchar(255) DEFAULT NULL,
           `plaque_front_url` varchar(255) DEFAULT NULL,
           `plaque_back_url` varchar(255) DEFAULT NULL,
