@@ -12,6 +12,7 @@ $roleLabels = [
 	'registrar_admin' => 'Einschreiber-Admin',
 	'korporal' => 'Korporal',
 	'officer_rott' => 'Offizier dieses Rotts',
+	'webmaster' => 'Rott-Webmaster (Frontend)',
 ];
 ?>
 <div class="row">
@@ -37,6 +38,7 @@ $roleLabels = [
 				<option value="registrar_admin">Einschreiber-Admin</option>
 				<option value="korporal">Korporal</option>
 				<option value="officer_rott">Offizier dieses Rotts</option>
+				<option value="webmaster">Rott-Webmaster (Frontend)</option>
 			</select>
 			<div class="schiebenscheeten-switches">
 				<label><input type="checkbox" name="can_register" value="1" checked> Einschreiben erlaubt</label>
