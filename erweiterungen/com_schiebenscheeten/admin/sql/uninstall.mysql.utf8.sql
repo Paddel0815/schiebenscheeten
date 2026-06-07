@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS `#__schiebenscheeten_import_warnings`;
+﻿DROP TABLE IF EXISTS `#__schiebenscheeten_import_warnings`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_imports`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_audit_log`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_rottpokal_shots`;
@@ -21,4 +21,7 @@ DROP TABLE IF EXISTS `#__schiebenscheeten_rotts`;
 
 DROP TABLE IF EXISTS `#__schiebenscheeten_addresses`;
 DROP TABLE IF EXISTS `#__schiebenscheeten_rott_polygons`;
+
+
+DROP TABLE IF EXISTS ``#__schiebenscheeten_historic_officers``;
 

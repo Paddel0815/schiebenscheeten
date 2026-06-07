@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace Harpstedt\Component\Schiebenscheeten\Administrator\Model;
 
@@ -163,7 +163,7 @@ class OfficerboardModel extends BaseDatabaseModel
 
 		$participantId = (int) ($data['new_officer_id'] ?? 0);
 		if ($participantId <= 0) {
-			throw new \RuntimeException("Bitte eine Person auswählen.");
+			throw new \RuntimeException("Bitte eine Person auswÃ¤hlen.");
 		}
 		
 		$db = $this->getDatabase();
@@ -178,10 +178,14 @@ class OfficerboardModel extends BaseDatabaseModel
 			throw new \RuntimeException("Person ist bereits Offizier in diesem Jahr.");
 		}
 		
+		$query = $db->getQuery(true)->select('*')->from($db->quoteName('#__schiebenscheeten_participants'))->where('id = ' . $participantId);
+		$db->setQuery($query);
+		$participant = $db->loadObject();
+		
 		$query = $db->getQuery(true)
 			->insert($db->quoteName('#__schiebenscheeten_event_officers'))
-			->columns($db->quoteName(['event_year', 'participant_id', 'status_code']))
-			->values($eventYear . ', ' . $participantId . ', ' . $db->quote('O'));
+			->columns($db->quoteName(['event_year', 'participant_id', 'status_code', 'firstname', 'lastname', 'rott_id']))
+			->values($eventYear . ', ' . $participantId . ', ' . $db->quote('O') . ', ' . cloneValueOrNull($db, $participant->firstname) . ', ' . cloneValueOrNull($db, $participant->lastname) . ', ' . ($participant->current_rott_id ? (int)$participant->current_rott_id : 'NULL'));
 		$db->setQuery($query)->execute();
 		
 		$query = $db->getQuery(true)
@@ -201,7 +205,7 @@ class OfficerboardModel extends BaseDatabaseModel
 
 		$participantId = (int) ($data['retire_officer_id'] ?? 0);
 		if ($participantId <= 0) {
-			throw new \RuntimeException("Bitte einen Offizier auswählen.");
+			throw new \RuntimeException("Bitte einen Offizier auswÃ¤hlen.");
 		}
 		
 		$db = $this->getDatabase();
@@ -239,7 +243,7 @@ class OfficerboardModel extends BaseDatabaseModel
 
 		$participantId = (int) ($data['new_corporal_id'] ?? 0);
 		if ($participantId <= 0) {
-			throw new \RuntimeException("Bitte eine Person auswählen.");
+			throw new \RuntimeException("Bitte eine Person auswÃ¤hlen.");
 		}
 		
 		$db = $this->getDatabase();
@@ -254,10 +258,14 @@ class OfficerboardModel extends BaseDatabaseModel
 			throw new \RuntimeException("Person ist bereits Korporal in diesem Jahr.");
 		}
 		
+		$query = $db->getQuery(true)->select('*')->from($db->quoteName('#__schiebenscheeten_participants'))->where('id = ' . $participantId);
+		$db->setQuery($query);
+		$participant = $db->loadObject();
+		
 		$query = $db->getQuery(true)
 			->insert($db->quoteName('#__schiebenscheeten_event_officers'))
-			->columns($db->quoteName(['event_year', 'participant_id', 'status_code']))
-			->values($eventYear . ', ' . $participantId . ', ' . $db->quote('K'));
+			->columns($db->quoteName(['event_year', 'participant_id', 'status_code', 'firstname', 'lastname', 'rott_id']))
+			->values($eventYear . ', ' . $participantId . ', ' . $db->quote('K') . ', ' . cloneValueOrNull($db, $participant->firstname) . ', ' . cloneValueOrNull($db, $participant->lastname) . ', ' . ($participant->current_rott_id ? (int)$participant->current_rott_id : 'NULL'));
 		$db->setQuery($query)->execute();
 	}
 	
@@ -271,7 +279,7 @@ class OfficerboardModel extends BaseDatabaseModel
 
 		$participantId = (int) ($data['retire_corporal_id'] ?? 0);
 		if ($participantId <= 0) {
-			throw new \RuntimeException("Bitte einen Korporal auswählen.");
+			throw new \RuntimeException("Bitte einen Korporal auswÃ¤hlen.");
 		}
 		
 		$db = $this->getDatabase();
@@ -317,7 +325,7 @@ class OfficerboardModel extends BaseDatabaseModel
 		$db->setQuery($query);
 		$status = $db->loadResult();
 		if ($status !== 'O') {
-			throw new \RuntimeException("Nur Offiziere können im Dienstgrad befördert werden.");
+			throw new \RuntimeException("Nur Offiziere kÃ¶nnen im Dienstgrad befÃ¶rdert werden.");
 		}
 		
 		$query = $db->getQuery(true)
@@ -355,3 +363,4 @@ function cloneParticipant($db, $id) {
 	$res = $db->setQuery($q)->loadObject();
 	return $res ? clone $res : null;
 }
+

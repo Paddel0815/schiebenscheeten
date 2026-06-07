@@ -6,7 +6,7 @@
 	<author>Schiebenscheeten Harpstedt</author>
 	<copyright>(C) 2026 Schiebenscheeten Harpstedt</copyright>
 	<license>GNU General Public License version 3 or later</license>
-	<version>0.7.26</version>
+	<version>0.7.27</version>
 	<description>COM_SCHIEBENSCHEETEN_XML_DESCRIPTION</description>
 	<namespace path="src">Harpstedt\Component\Schiebenscheeten</namespace>
 	<scriptfile>script.php</scriptfile>
@@ -50,6 +50,7 @@
 			<menu view="dashboard">Ausmarsch / Dashboard</menu>
 			<menu view="participants">Teilnehmer (Melderegister)</menu>
 			<menu view="ehrentafeln">Ehrentafeln (Könige)</menu>
+			<menu view="historicofficers">Historie (Offiziere)</menu>
 			<menu view="map">Rott-Karte</menu>
 			<menu view="addresses">Adressen (Liste)</menu>
 			<menu view="events">COM_SCHIEBENSCHEETEN_SUBMENU_EVENTS</menu>
