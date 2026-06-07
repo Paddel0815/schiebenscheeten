@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <form>
 	<fieldset name="details">
 		<field
@@ -36,6 +36,14 @@
 			query="SELECT id AS value, title AS text FROM #__schiebenscheeten_rotts WHERE published = 1 ORDER BY ordering ASC"
 			header="- Bitte Rott wÃ¤hlen -"
 			required="true"
+		/>
+		
+		<field
+			name="portrait_url"
+			type="media"
+			directory="schiebenscheeten/portraits"
+			label="Portrait-Foto"
+			description="Optionales Portrait-Foto"
 		/>
 		
 		<field

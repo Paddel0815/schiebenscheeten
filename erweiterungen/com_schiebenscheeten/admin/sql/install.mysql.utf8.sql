@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_rotts` (
+CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_rotts` (
   `id` tinyint unsigned NOT NULL,
   `title` varchar(50) NOT NULL,
   `alias` varchar(50) NOT NULL,

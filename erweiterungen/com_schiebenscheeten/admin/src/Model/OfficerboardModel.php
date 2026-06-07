@@ -44,7 +44,7 @@ class OfficerboardModel extends BaseDatabaseModel
 
 		$query = $db->getQuery(true)
 			->select($db->quoteName(['p.id', 'p.lastname', 'p.firstname', 'p.city', 'p.birth_year', 'p.is_former_officer']))
-			->select($db->quoteName(['eo.status_code', 'eo.officer_order', 'eo.officer_rank_title']))
+			->select($db->quoteName(['eo.status_code', 'eo.officer_order', 'eo.officer_rank_title', 'eo.portrait_url']))
 			->select($db->quoteName('r.title', 'rott_title'))
 			->from($db->quoteName('#__schiebenscheeten_participants', 'p'))
 			->join('LEFT', $db->quoteName('#__schiebenscheeten_rotts', 'r') . ' ON r.id = p.current_rott_id')
