@@ -10390,7 +10390,7 @@ ott_id tinyint unsigned NOT NULL,
 ame),
   KEY idx_rott (
 ott_id),
-  CONSTRAINT k_schiebenscheeten_strassen_rott FOREIGN KEY (
+  CONSTRAINT fk_schiebenscheeten_strassen_rott FOREIGN KEY (
 ott_id) REFERENCES #__schiebenscheeten_rotts (id) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
 

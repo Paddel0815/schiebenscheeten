@@ -1,58 +1,66 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<form>
-	<fieldset name="details">
-		<field
-			name="id"
-			type="hidden"
-		/>
-		
-		<field 
-			name="status_code" 
-			type="list" 
-			label="Amt" 
-			default="O">
-			<option value="O">Offizier</option>
-			<option value="K">Korporal</option>
-		</field>
-
-		<field
-			name="firstname"
-			type="text"
-			label="Vorname"
-			required="true"
-		/>
-		
-		<field
-			name="lastname"
-			type="text"
-			label="Nachname"
-			required="true"
-		/>
-		
-		<field
-			name="rott_id"
-			type="sql"
-			label="Rott"
-			query="SELECT id AS value, title AS text FROM #__schiebenscheeten_rotts WHERE published = 1 ORDER BY ordering ASC"
-			header="- Bitte Rott wÃ¤hlen -"
-			required="true"
-		/>
-		
-		<field
-			name="history"
-			type="subform"
-			label="ZeitrÃ¤ume &amp; Dienstgrade"
-			multiple="true"
-			min="1"
-			layout="joomla.form.field.subform.repeatable-table"
-			buttons="add,remove"
-			description="Bitte hier die Jahre eintragen, in denen das Amt ausgefÃ¼hrt wurde.">
-			<form>
-				<field name="start_year" type="number" label="Von Jahr" required="true" />
-				<field name="end_year" type="number" label="Bis Jahr" />
-				<field name="rank" type="text" label="Dienstgrad (optional fÃ¼r Korporale)" />
-			</form>
-		</field>
-	</fieldset>
-</form>
-
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details">
+		<field
+			name="id"
+			type="hidden"
+		/>
+		
+		<field 
+			name="status_code" 
+			type="list" 
+			label="Amt" 
+			default="O">
+			<option value="O">Offizier</option>
+			<option value="K">Korporal</option>
+		</field>
+
+		<field
+			name="firstname"
+			type="text"
+			label="Vorname"
+			required="true"
+		/>
+		
+		<field
+			name="lastname"
+			type="text"
+			label="Nachname"
+			required="true"
+		/>
+		
+		<field
+			name="rott_id"
+			type="sql"
+			label="Rott"
+			query="SELECT id AS value, title AS text FROM #__schiebenscheeten_rotts WHERE published = 1 ORDER BY ordering ASC"
+			header="- Bitte Rott wählen -"
+			required="true"
+		/>
+		
+		<field
+			name="portrait_url"
+			type="media"
+			directory="schiebenscheeten/portraits"
+			label="Portrait-Foto"
+			description="Optionales Portrait-Foto"
+		/>
+		
+		<field
+			name="history"
+			type="subform"
+			label="Zeiträume &amp; Dienstgrade"
+			multiple="true"
+			min="1"
+			layout="joomla.form.field.subform.repeatable-table"
+			buttons="add,remove"
+			description="Bitte hier die Jahre eintragen, in denen das Amt ausgeführt wurde.">
+			<form>
+				<field name="start_year" type="number" label="Von Jahr" required="true" />
+				<field name="end_year" type="number" label="Bis Jahr" />
+				<field name="rank" type="text" label="Dienstgrad (optional für Korporale)" />
+			</form>
+		</field>
+	</fieldset>
+</form>
+
