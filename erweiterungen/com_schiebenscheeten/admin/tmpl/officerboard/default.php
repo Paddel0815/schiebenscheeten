@@ -43,7 +43,7 @@ $ranks = [
 	</header>
 	
 	<form action="<?php echo Route::_('index.php?option=com_schiebenscheeten&view=officerboard', false); ?>" method="post" id="filter-form" style="margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0; display: flex; align-items: center; gap: 15px;">
-		<label for="filter_event_year" style="margin: 0; font-weight: bold;">Arbeits-Festjahr ÃƒÆ’Ã‚Â¤ndern:</label>
+		<label for="filter_event_year" style="margin: 0; font-weight: bold;">Arbeits-Festjahr ändern:</label>
 		<select name="filter_event_year" id="filter_event_year" class="form-control" style="width: 200px;" onchange="document.getElementById('filter-form').submit();">
 			<?php $selectedYear = $filterYear > 0 ? $filterYear : (int) $event->event_year; ?>
 			<?php foreach ($allEvents as $e) : ?>
@@ -52,7 +52,7 @@ $ranks = [
 				</option>
 			<?php endforeach; ?>
 		</select>
-		<span class="schiebenscheeten-muted" style="font-size: 0.9em;">Wechsle das Jahr, um die Historie fÃƒÆ’Ã‚Â¼r Archivzwecke einzusehen oder zu bearbeiten, ohne das Live-System zu stÃƒÆ’Ã‚Â¶ren.</span>
+		<span class="schiebenscheeten-muted" style="font-size: 0.9em;">Wechsle das Jahr, um die Historie für Archivzwecke einzusehen oder zu bearbeiten, ohne das Live-System zu stören.</span>
 	</form>
 
 	<form action="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=officerboard.saveBoard', false); ?>" method="post">
@@ -68,7 +68,7 @@ $ranks = [
 					</div>
 					<div class="schiebenscheeten-form-section">
 						<div class="schiebenscheeten-required-grid">
-							<label>FÃƒÆ’Ã‚Â¤hnrich
+							<label>Fähnrich
 								<select name="ensign_participant_id">
 									<option value="">- Keiner -</option>
 									<?php foreach ($officers as $p) : ?>
@@ -107,7 +107,7 @@ $ranks = [
 									<?php endforeach; ?>
 								</select>
 							</label>
-							<label>BÃƒÆ’Ã‚Â¼rgermeister
+							<label>Bürgermeister
 								<select name="magistrat_buergermeister_id">
 									<option value="">- Keiner -</option>
 									<?php foreach ($participants as $p) : ?>
@@ -115,7 +115,7 @@ $ranks = [
 									<?php endforeach; ?>
 								</select>
 							</label>
-							<label>Stelv. BÃƒÆ’Ã‚Â¼rgermeister
+							<label>Stelv. Bürgermeister
 								<select name="magistrat_stelv_buergermeister_id">
 									<option value="">- Keiner -</option>
 									<?php foreach ($participants as $p) : ?>
@@ -147,7 +147,6 @@ $ranks = [
 								<th style="cursor: pointer; user-select: none;" class="sortable-col" data-col="name">Name <span class="fa fa-sort"></span></th>
 								<th style="cursor: pointer; user-select: none;" class="sortable-col" data-col="rott">Rott <span class="fa fa-sort"></span></th>
 								<th style="cursor: pointer; user-select: none;" class="sortable-col" data-col="rank">Rang <span class="fa fa-sort"></span></th>
-								<th>Portrait</th>
 								<th>Aktion</th>
 							</tr>
 						</thead>
@@ -166,20 +165,14 @@ $ranks = [
 									</td>
 									<td>
 										<select name="officer_rank_title[]" class="form-control" style="width: 100%;">
-											<option value="">- WÃƒÆ’Ã‚Â¤hlen -</option>
+											<option value="">- Wählen -</option>
 											<?php foreach ($ranks as $val => $label) : ?>
 												<option value="<?php echo htmlspecialchars($val, ENT_QUOTES, 'UTF-8'); ?>" <?php echo $officer->officer_rank_title === $val ? 'selected' : ''; ?>><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></option>
 											<?php endforeach; ?>
 										</select>
 									</td>
-									<td>
-										<?php 
-										$form = new \Joomla\CMS\Form\Form('mediaform_'.$officer->id);
-										$form->load('<form><field name="officer_portrait_url['.$officer->id.']" type="media" directory="schiebenscheeten/portraits" /></form>');
-										echo $form->getInput('officer_portrait_url['.$officer->id.']', null, $officer->portrait_url);
-										?>
-									</td>
-									<td style="vertical-align: middle; white-space: nowrap;">										<button type="button" class="btn btn-sm btn-danger retire-btn" data-id="<?php echo (int) $officer->id; ?>" data-name="<?php echo htmlspecialchars($officer->firstname . ' ' . $officer->lastname, ENT_QUOTES, 'UTF-8'); ?>">
+									<td style="vertical-align: middle; white-space: nowrap;">
+										<button type="button" class="btn btn-sm btn-danger retire-btn" data-id="<?php echo (int) $officer->id; ?>" data-name="<?php echo htmlspecialchars($officer->firstname . ' ' . $officer->lastname, ENT_QUOTES, 'UTF-8'); ?>">
 											Verabschieden
 										</button>
 									</td>
@@ -194,40 +187,34 @@ $ranks = [
 					</table>
 					
 					<div class="schiebenscheeten-form-actions" style="margin: 20px; text-align: right;">
-						<button type="submit" class="btn btn-success"><span class="fa fa-save" aria-hidden="true"></span> ÃƒÆ’Ã¢â‚¬Å¾nderungen speichern</button>
+						<button type="submit" class="btn btn-success"><span class="fa fa-save" aria-hidden="true"></span> Änderungen speichern</button>
 					</div>
 				</section>
 				
 				<section class="schiebenscheeten-registration-table-panel">
 					<div class="schiebenscheeten-panel-head">
 						<h2>Korporalschaft</h2>
-						<span>Die aktiven KorporÃƒÆ’Ã‚Â¤le</span>
+						<span>Die aktiven Korporäle</span>
 					</div>
 					<table class="table table-striped">
 						<thead>
 							<tr>
 								<th style="width: 150px; cursor: pointer; user-select: none;" class="sortable-col" data-col="rott">Rott <span class="fa fa-sort"></span></th>
 								<th style="cursor: pointer; user-select: none;" class="sortable-col" data-col="name">Name <span class="fa fa-sort"></span></th>
-								<th>Portrait</th>
 								<th>Aktion</th>
 							</tr>
 						</thead>
 						<tbody>
 							<?php foreach ($corporals as $corporal) : ?>
 								<tr>
-									<td style="vertical-align: middle;">`n										<input type="hidden" name="corporal_id[]" value="<?php echo (int) $corporal->id; ?>">`n										<span class="schiebenscheeten-muted"><?php echo htmlspecialchars((string) $corporal->rott_title, ENT_QUOTES, 'UTF-8'); ?></span>
+									<td style="vertical-align: middle;">
+										<span class="schiebenscheeten-muted"><?php echo htmlspecialchars((string) $corporal->rott_title, ENT_QUOTES, 'UTF-8'); ?></span>
 									</td>
 									<td style="vertical-align: middle;">
 										<strong><?php echo htmlspecialchars($corporal->lastname . ', ' . $corporal->firstname, ENT_QUOTES, 'UTF-8'); ?></strong>
 									</td>
-									<td>
-										<?php 
-										$form = new \Joomla\CMS\Form\Form('mediaform_corp_'.$corporal->id);
-										$form->load('<form><field name="corporal_portrait_url['.$corporal->id.']" type="media" directory="schiebenscheeten/portraits" /></form>');
-										echo $form->getInput('corporal_portrait_url['.$corporal->id.']', null, $corporal->portrait_url);
-										?>
-									</td>
-									<td style="vertical-align: middle;">										<button type="button" class="btn btn-sm btn-danger retire-corporal-btn" data-id="<?php echo (int) $corporal->id; ?>" data-name="<?php echo htmlspecialchars($corporal->firstname . ' ' . $corporal->lastname, ENT_QUOTES, 'UTF-8'); ?>">
+									<td style="vertical-align: middle;">
+										<button type="button" class="btn btn-sm btn-danger retire-corporal-btn" data-id="<?php echo (int) $corporal->id; ?>" data-name="<?php echo htmlspecialchars($corporal->firstname . ' ' . $corporal->lastname, ENT_QUOTES, 'UTF-8'); ?>">
 											Verabschieden
 										</button>
 									</td>
@@ -235,14 +222,14 @@ $ranks = [
 							<?php endforeach; ?>
 							<?php if (!$corporals) : ?>
 								<tr>
-									<td colspan="3" class="text-center schiebenscheeten-muted">Noch keine KorporÃƒÆ’Ã‚Â¤le vorhanden.</td>
+									<td colspan="3" class="text-center schiebenscheeten-muted">Noch keine Korporäle vorhanden.</td>
 								</tr>
 							<?php endif; ?>
 						</tbody>
 					</table>
 					
 					<div class="schiebenscheeten-form-actions" style="margin: 20px; text-align: right;">
-						<button type="submit" class="btn btn-success"><span class="fa fa-save" aria-hidden="true"></span> ÃƒÆ’Ã¢â‚¬Å¾nderungen speichern</button>
+						<button type="submit" class="btn btn-success"><span class="fa fa-save" aria-hidden="true"></span> Änderungen speichern</button>
 					</div>
 				</section>
 				<?php echo HTMLHelper::_('form.token'); ?>
@@ -252,15 +239,15 @@ $ranks = [
 				<section class="schiebenscheeten-registration-table-panel">
 					<div class="schiebenscheeten-panel-head">
 						<h2>Neuen Offizier ernennen</h2>
-						<span>BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tzen befÃƒÆ’Ã‚Â¶rdern</span>
+						<span>Bürgerschützen befördern</span>
 					</div>
 					<div class="schiebenscheeten-form-section" style="padding: 15px;">
-						<p class="schiebenscheeten-muted">WÃƒÆ’Ã‚Â¤hle einen BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tzen aus, um ihn in den aktiven Offiziers-Stand (O) zu erheben.</p>
+						<p class="schiebenscheeten-muted">Wähle einen Bürgerschützen aus, um ihn in den aktiven Offiziers-Stand (O) zu erheben.</p>
 						<div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
 							<label style="display: block;">
-								<strong style="display: block; margin-bottom: 5px;">BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tze</strong>
+								<strong style="display: block; margin-bottom: 5px;">Bürgerschütze</strong>
 								<select id="new_officer_id" class="form-control" style="width: 100%;">
-									<option value="">- Person auswÃƒÆ’Ã‚Â¤hlen -</option>
+									<option value="">- Person auswählen -</option>
 									<?php foreach ($participants as $p) : ?>
 										<?php if ($p->status_code !== 'O') : ?>
 											<option value="<?php echo (int) $p->id; ?>"><?php echo htmlspecialchars($p->lastname . ', ' . $p->firstname . ' (' . $p->rott_title . ')', ENT_QUOTES, 'UTF-8'); ?></option>
@@ -278,15 +265,15 @@ $ranks = [
 				<section class="schiebenscheeten-registration-table-panel" style="margin-top: 20px;">
 					<div class="schiebenscheeten-panel-head">
 						<h2>Neuen Korporal ernennen</h2>
-						<span>BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tzen befÃƒÆ’Ã‚Â¶rdern</span>
+						<span>Bürgerschützen befördern</span>
 					</div>
 					<div class="schiebenscheeten-form-section" style="padding: 15px;">
-						<p class="schiebenscheeten-muted">WÃƒÆ’Ã‚Â¤hle einen BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tzen aus, um ihn zum Korporal (K) zu erheben.</p>
+						<p class="schiebenscheeten-muted">Wähle einen Bürgerschützen aus, um ihn zum Korporal (K) zu erheben.</p>
 						<div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
 							<label style="display: block;">
-								<strong style="display: block; margin-bottom: 5px;">BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tze</strong>
+								<strong style="display: block; margin-bottom: 5px;">Bürgerschütze</strong>
 								<select id="new_corporal_id" class="form-control" style="width: 100%;">
-									<option value="">- Person auswÃƒÆ’Ã‚Â¤hlen -</option>
+									<option value="">- Person auswählen -</option>
 									<?php foreach ($participants as $p) : ?>
 										<?php if ($p->status_code !== 'K' && $p->status_code !== 'O') : ?>
 											<option value="<?php echo (int) $p->id; ?>"><?php echo htmlspecialchars($p->lastname . ', ' . $p->firstname . ' (' . $p->rott_title . ')', ENT_QUOTES, 'UTF-8'); ?></option>
@@ -340,10 +327,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (promoteBtn && promoteSelect) {
 		promoteBtn.addEventListener('click', () => {
 			if (!promoteSelect.value) {
-				alert('Bitte zuerst eine Person auswÃƒÆ’Ã‚Â¤hlen.');
+				alert('Bitte zuerst eine Person auswählen.');
 				return;
 			}
-			if (confirm('Soll diese Person wirklich zum Offizier befÃƒÆ’Ã‚Â¶rdert werden?')) {
+			if (confirm('Soll diese Person wirklich zum Offizier befördert werden?')) {
 				promoteInput.value = promoteSelect.value;
 				promoteForm.submit();
 			}
@@ -357,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	retireBtns.forEach(btn => {
 		btn.addEventListener('click', () => {
 			const name = btn.getAttribute('data-name');
-			if (confirm(name + ' wirklich als Offizier verabschieden? Er wird damit wieder zum BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tzen und bekommt den "Ehemaligen"-Eintrag fÃƒÆ’Ã‚Â¼r die Chronik.')) {
+			if (confirm(name + ' wirklich als Offizier verabschieden? Er wird damit wieder zum Bürgerschützen und bekommt den "Ehemaligen"-Eintrag für die Chronik.')) {
 				retireInput.value = btn.getAttribute('data-id');
 				retireForm.submit();
 			}
@@ -372,10 +359,10 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (promoteCorpBtn && promoteCorpSelect) {
 		promoteCorpBtn.addEventListener('click', () => {
 			if (!promoteCorpSelect.value) {
-				alert('Bitte zuerst eine Person auswÃƒÆ’Ã‚Â¤hlen.');
+				alert('Bitte zuerst eine Person auswählen.');
 				return;
 			}
-			if (confirm('Soll diese Person wirklich zum Korporal befÃƒÆ’Ã‚Â¶rdert werden?')) {
+			if (confirm('Soll diese Person wirklich zum Korporal befördert werden?')) {
 				promoteCorpInput.value = promoteCorpSelect.value;
 				promoteCorpForm.submit();
 			}
@@ -389,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	retireCorpBtns.forEach(btn => {
 		btn.addEventListener('click', () => {
 			const name = btn.getAttribute('data-name');
-			if (confirm(name + ' wirklich als Korporal verabschieden? Er wird damit wieder zum normalen BÃƒÆ’Ã‚Â¼rgerschÃƒÆ’Ã‚Â¼tzen.')) {
+			if (confirm(name + ' wirklich als Korporal verabschieden? Er wird damit wieder zum normalen Bürgerschützen.')) {
 				retireCorpInput.value = btn.getAttribute('data-id');
 				retireCorpForm.submit();
 			}

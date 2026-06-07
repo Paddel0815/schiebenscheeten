@@ -7,7 +7,7 @@ namespace Harpstedt\Component\Schiebenscheeten\Administrator\Model;
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\CMS\Factory;
 
-class HistoricofficersModel extends ListModel
+class HistoricOfficersModel extends ListModel
 {
 	public function __construct($config = [])
 	{

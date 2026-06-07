@@ -1,6 +1,6 @@
 <?php
 
-namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\Historicofficer;
+namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\HistoricOfficer;
 
 \defined('_JEXEC') or die;
 
@@ -33,8 +33,8 @@ class HtmlView extends BaseHtmlView
 		$title = $isNew ? 'Neuer Historischer Eintrag' : 'Historischen Eintrag bearbeiten';
 		ToolbarHelper::title($title, 'star');
 
-		ToolbarHelper::apply('Historicofficer.apply');
-		ToolbarHelper::save('Historicofficer.save');
-		ToolbarHelper::cancel('Historicofficer.cancel');
+		ToolbarHelper::apply('historicofficer.apply');
+		ToolbarHelper::save('historicofficer.save');
+		ToolbarHelper::cancel('historicofficer.cancel');
 	}
 }

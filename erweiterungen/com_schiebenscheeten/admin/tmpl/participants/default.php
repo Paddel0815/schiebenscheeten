@@ -141,7 +141,7 @@ $editMarchSummary = $edit && $editMarchCount > 0
 								'ernannt_offizier' => 'Offizier ernannt',
 								'ernannt_korporal' => 'Korporal ernannt',
 								'verabschiedet' => 'Verabschiedet',
-								'befoerdert' => 'BefÃƒÆ’Ã‚Â¶rdert',
+								'befoerdert' => 'Befördert',
 								'rolle_zugewiesen' => 'Sonderrolle erhalten',
 								'verabschiedet_rolle' => 'Sonderrolle abgegeben'
 							];
@@ -158,14 +158,14 @@ $editMarchSummary = $edit && $editMarchCount > 0
 					</tbody>
 				</table>
 			<?php else : ?>
-				<p class="schiebenscheeten-muted">Noch keine BefÃƒÆ’Ã‚Â¶rderungen oder Ernennungen im System hinterlegt.</p>
+				<p class="schiebenscheeten-muted">Noch keine Beförderungen oder Ernennungen im System hinterlegt.</p>
 			<?php endif; ?>
 		</div>
-		<p class="schiebenscheeten-muted">AusmÃƒÆ’Ã‚Â¤rsche: <?php echo htmlspecialchars($editMarchSummary, ENT_QUOTES, 'UTF-8'); ?></p>
+		<p class="schiebenscheeten-muted">Ausmärsche: <?php echo htmlspecialchars($editMarchSummary, ENT_QUOTES, 'UTF-8'); ?></p>
 	<?php endif; ?>
 	<label>Ausmarschjahre</label>
 	<textarea class="form-control" name="march_years" rows="3" placeholder="z.B. 1999, 2000, 2005"><?php echo htmlspecialchars((string) ($edit->march_years_edit ?? ''), ENT_QUOTES, 'UTF-8'); ?></textarea>
-	<p class="schiebenscheeten-muted">Jahre mit Komma, Leerzeichen oder Zeilenumbruch trennen. Einschreibungsjahre bleiben geschÃƒÆ’Ã‚Â¼tzt.</p>
+	<p class="schiebenscheeten-muted">Jahre mit Komma, Leerzeichen oder Zeilenumbruch trennen. Einschreibungsjahre bleiben geschützt.</p>
 	<label>Ehrungen</label>
 	<textarea class="form-control" name="honors" rows="2"><?php echo htmlspecialchars((string) ($edit->honors ?? ''), ENT_QUOTES, 'UTF-8'); ?></textarea>
 	<label>Notizen</label>
@@ -198,7 +198,7 @@ $editMarchSummary = $edit && $editMarchCount > 0
 </form>
 
 	<div class="schiebenscheeten-panel-head">
-		<span><?php echo (int) count($this->items); ?> von <?php echo (int) $pagination->total; ?> Personen Ãƒâ€šÃ‚Â· Seite <?php echo (int) $pagination->page; ?> von <?php echo (int) $pagination->pages; ?></span>
+		<span><?php echo (int) count($this->items); ?> von <?php echo (int) $pagination->total; ?> Personen · Seite <?php echo (int) $pagination->page; ?> von <?php echo (int) $pagination->pages; ?></span>
 	</div>
 
 	<table class="table table-striped">
@@ -209,9 +209,9 @@ $editMarchSummary = $edit && $editMarchCount > 0
 				<th><?php echo $sortLink('city', 'Wohnort'); ?></th>
 				<th><?php echo $sortLink('birth', 'Geburt'); ?></th>
 				<th><?php echo $sortLink('rott', 'Aktuelles Rott'); ?></th>
-				<th><?php echo $sortLink('last_march', 'AusmÃƒÆ’Ã‚Â¤rsche'); ?></th>
-				<th><?php echo $sortLink('king', 'KÃƒÆ’Ã‚Â¶nig'); ?></th>
-				<th><?php echo $sortLink('anniversaries', 'JubilÃƒÆ’Ã‚Â¤en'); ?></th>
+				<th><?php echo $sortLink('last_march', 'Ausmärsche'); ?></th>
+				<th><?php echo $sortLink('king', 'König'); ?></th>
+				<th><?php echo $sortLink('anniversaries', 'Jubiläen'); ?></th>
 				<th><?php echo $sortLink('archive', 'Archiv'); ?></th>
 				<th></th>
 			</tr>
@@ -241,9 +241,9 @@ $editMarchSummary = $edit && $editMarchCount > 0
 					<td>
 						<div class="d-flex flex-wrap gap-1">
 							<a class="btn btn-sm btn-secondary" href="<?php echo Route::_('index.php?option=com_schiebenscheeten&view=participants&edit_id=' . (int) $item->id); ?>"><span class="fa fa-pencil" aria-hidden="true"></span> Bearbeiten</a>
-							<form action="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=participants.delete'); ?>" method="post" onsubmit="return confirm('Diese Person wirklich endgÃƒÆ’Ã‚Â¼ltig lÃƒÆ’Ã‚Â¶schen? Einschreibungen, SchieÃƒÆ’Ã…Â¸listen, Rottpokal, Nachfeier, Ausmarschhistorie und Testkopien werden mit gelÃƒÆ’Ã‚Â¶scht.');">
+							<form action="<?php echo Route::_('index.php?option=com_schiebenscheeten&task=participants.delete'); ?>" method="post" onsubmit="return confirm('Diese Person wirklich endgültig löschen? Einschreibungen, Schießlisten, Rottpokal, Nachfeier, Ausmarschhistorie und Testkopien werden mit gelöscht.');">
 								<input type="hidden" name="id" value="<?php echo (int) $item->id; ?>">
-								<button type="submit" class="btn btn-sm btn-danger"><span class="fa fa-trash" aria-hidden="true"></span> LÃƒÆ’Ã‚Â¶schen</button>
+								<button type="submit" class="btn btn-sm btn-danger"><span class="fa fa-trash" aria-hidden="true"></span> Löschen</button>
 								<?php echo HTMLHelper::_('form.token'); ?>
 							</form>
 						</div>
@@ -255,7 +255,7 @@ $editMarchSummary = $edit && $editMarchCount > 0
 
 	<?php if ($pagination->pages > 1) : ?>
 		<nav class="schiebenscheeten-pagination" aria-label="Personen Seiten">
-			<a class="btn btn-sm btn-secondary <?php echo $pagination->start <= 0 ? 'disabled' : ''; ?>" href="<?php echo $pageUrl((int) $pagination->start - (int) $pagination->limit); ?>"><span class="fa fa-chevron-left" aria-hidden="true"></span> ZurÃƒÆ’Ã‚Â¼ck</a>
+			<a class="btn btn-sm btn-secondary <?php echo $pagination->start <= 0 ? 'disabled' : ''; ?>" href="<?php echo $pageUrl((int) $pagination->start - (int) $pagination->limit); ?>"><span class="fa fa-chevron-left" aria-hidden="true"></span> Zurück</a>
 			<?php for ($page = 1; $page <= (int) $pagination->pages; $page++) : ?>
 				<?php $start = ($page - 1) * (int) $pagination->limit; ?>
 				<a class="btn btn-sm <?php echo $page === (int) $pagination->page ? 'btn-primary' : 'btn-secondary'; ?>" href="<?php echo $pageUrl($start); ?>"><?php echo $page; ?></a>

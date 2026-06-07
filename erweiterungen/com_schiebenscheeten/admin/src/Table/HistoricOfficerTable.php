@@ -7,7 +7,7 @@ namespace Harpstedt\Component\Schiebenscheeten\Administrator\Table;
 use Joomla\CMS\Table\Table;
 use Joomla\Database\DatabaseDriver;
 
-class HistoricofficerTable extends Table
+class HistoricOfficerTable extends Table
 {
 	public function __construct(DatabaseDriver $db)
 	{
