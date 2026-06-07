@@ -7,9 +7,9 @@ namespace Harpstedt\Component\Schiebenscheeten\Administrator\Model;
 use Joomla\CMS\Factory;
 use Joomla\CMS\MVC\Model\AdminModel;
 
-class HistoricOfficerModel extends AdminModel
+class HistoricofficerModel extends AdminModel
 {
-	public function getTable($type = 'HistoricOfficer', $prefix = 'Administrator', $config = [])
+	public function getTable($type = 'Historicofficer', $prefix = 'Administrator', $config = [])
 	{
 		return parent::getTable($type, $prefix, $config);
 	}

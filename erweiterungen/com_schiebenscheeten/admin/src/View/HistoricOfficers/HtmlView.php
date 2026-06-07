@@ -1,6 +1,6 @@
 <?php
 
-namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\HistoricOfficers;
+namespace Harpstedt\Component\Schiebenscheeten\Administrator\View\Historicofficers;
 
 \defined('_JEXEC') or die;
 
@@ -33,10 +33,10 @@ class HtmlView extends BaseHtmlView
 		$title = $this->activeTab === 'O' ? 'Historie: Offiziere' : 'Historie: Korporale';
 		ToolbarHelper::title($title, 'star');
 		
-		ToolbarHelper::addNew('historicofficer.add');
+		ToolbarHelper::addNew('Historicofficer.add');
 		if (!empty($this->items)) {
-			ToolbarHelper::editList('historicofficer.edit');
-			ToolbarHelper::deleteList('', 'historicofficers.delete');
+			ToolbarHelper::editList('Historicofficer.edit');
+			ToolbarHelper::deleteList('', 'Historicofficers.delete');
 		}
 	}
 }
