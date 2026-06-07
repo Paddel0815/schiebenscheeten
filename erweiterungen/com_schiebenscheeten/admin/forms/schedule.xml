@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details">
+		<field
+			name="id"
+			type="hidden"
+		/>
+		
+		<field
+			name="event_year"
+			type="sql"
+			label="Fest-Jahr"
+			query="SELECT event_year AS value, event_year AS text FROM #__schiebenscheeten_events ORDER BY event_year DESC"
+			required="true"
+		/>
+
+		<field
+			name="schedule_type"
+			type="list"
+			label="Tag / Kategorie"
+			required="true"
+			default="sunday">
+			<option value="saturday_child">Samstag (Kinderschützenfest)</option>
+			<option value="sunday">Pfingstsonntag</option>
+			<option value="monday">Pfingstmontag</option>
+			<option value="tuesday">Pfingstdienstag</option>
+			<option value="afterparty">Nachfeier</option>
+		</field>
+
+		<field
+			name="day_title"
+			type="text"
+			label="Anzeige-Titel für diesen Tag"
+			description="Z.B. 'Pfingstsonntag' oder 'Kinderschützenfest'. Wird als Überschrift über den Programmpunkten angezeigt."
+			required="true"
+			default="Pfingstsonntag"
+		/>
+
+		<field
+			name="start_time"
+			type="text"
+			label="Start-Uhrzeit"
+			description="Z.B. 14:00"
+			required="true"
+			class="input-small"
+			pattern="[0-2][0-9]:[0-5][0-9]"
+		/>
+
+		<field
+			name="end_time"
+			type="text"
+			label="End-Uhrzeit (Optional)"
+			description="Z.B. 16:30"
+			class="input-small"
+			pattern="[0-2][0-9]:[0-5][0-9]"
+		/>
+
+		<field
+			name="title"
+			type="text"
+			label="Programmpunkt"
+			description="Z.B. 'Antreten auf dem Marktplatz'"
+			required="true"
+			class="input-xxlarge"
+		/>
+
+		<field
+			name="location"
+			type="text"
+			label="Ort (Optional)"
+			description="Z.B. 'Festplatz', 'Rathaus'"
+			class="input-xlarge"
+		/>
+
+		<field
+			name="description"
+			type="editor"
+			label="Zusätzliche Infos (Optional)"
+			description="Details, z.B. 'Uniform: Jacke, Hut, Gewehr'"
+			buttons="false"
+			hide="readmore,pagebreak,article,image"
+		/>
+	</fieldset>
+</form>
