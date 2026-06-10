@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+	<name>COM_WOWGALLERY</name>
+	<element>com_wowgallery</element>
+	<creationDate>June 2026</creationDate>
+	<author>Patrick Manneck, IT-Service-Harpstedt</author>
+	<copyright>Patrick Manneck, IT-Service-Harpstedt, Celler Ring 5, 27243 Harpstedt, Deutschland</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>COM_WOWGALLERY_XML_DESCRIPTION</description>
+	<namespace path="src">ITServiceHarpstedt\Component\WowGallery</namespace>
+	<scriptfile>script.php</scriptfile>
+
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+
+	<modules folder="modules">
+		<module>mod_wowgallery</module>
+		<module>mod_wowgallery_albums</module>
+	</modules>
+	<media folder="media" destination="com_wowgallery">
+		<filename>joomla.asset.json</filename>
+		<folder>cache</folder>
+		<folder>css</folder>
+		<folder>fonts</folder>
+		<folder>js</folder>
+		<folder>photoswipe</folder>
+	</media>
+
+	<files folder="site">
+		<file>index.html</file>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+
+	<administration>
+		<menu link="index.php-option=com_wowgallery" img="class:images">WowGallery</menu>
+		<submenu>
+			<menu link="option=com_wowgallery&amp;view=dashboard">Dashboard</menu>
+			<menu link="option=com_wowgallery&amp;view=albums">Alben</menu>
+			<menu link="option=com_wowgallery&amp;view=images">Bilder</menu>
+			<menu link="option=com_wowgallery&amp;view=tags">Tags</menu>
+		</submenu>
+
+		<files folder="admin">
+			<file>index.html</file>
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+			<folder>forms</folder>
+			<folder>language</folder>
+			<folder>layouts</folder>
+			<folder>services</folder>
+			<folder>sql</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+		</files>
+		<languages folder="admin/language">
+			<language tag="de-DE">de-DE/com_wowgallery.ini</language>
+			<language tag="de-DE">de-DE/com_wowgallery.sys.ini</language>
+			<language tag="en-GB">en-GB/en-GB.com_wowgallery.ini</language>
+			<language tag="en-GB">en-GB/en-GB.com_wowgallery.sys.ini</language>
+			<language tag="es-ES">es-ES/es-ES.com_wowgallery.ini</language>
+			<language tag="es-ES">es-ES/es-ES.com_wowgallery.sys.ini</language>
+			<language tag="fr-FR">fr-FR/fr-FR.com_wowgallery.ini</language>
+			<language tag="fr-FR">fr-FR/fr-FR.com_wowgallery.sys.ini</language>
+			<language tag="it-IT">it-IT/it-IT.com_wowgallery.ini</language>
+			<language tag="it-IT">it-IT/it-IT.com_wowgallery.sys.ini</language>
+			<language tag="nl-NL">nl-NL/nl-NL.com_wowgallery.ini</language>
+			<language tag="nl-NL">nl-NL/nl-NL.com_wowgallery.sys.ini</language>
+			<language tag="pt-BR">pt-BR/pt-BR.com_wowgallery.ini</language>
+			<language tag="pt-BR">pt-BR/pt-BR.com_wowgallery.sys.ini</language>
+		</languages>
+	</administration>
+</extension>

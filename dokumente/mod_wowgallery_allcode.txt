@@ -1,0 +1,727 @@
+
+
+--- FILE: \mod_wowgallery\index.html ---
+<html><body bgcolor="#FFFFFF"></body></html>
+
+
+--- FILE: \mod_wowgallery\language\de-DE\de-DE.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Zeigt eine WowGallery-Galerie in einer Modulposition an."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="Album-ID"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID des Albums aus der WowGallery-Komponente."
+MOD_WOWGALLERY_FIELD_FOLDER="Ordnerpfad"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternativ: Direkter Ordnerpfad (z.B. images/galerie/2026). Wird ignoriert wenn Album-ID gesetzt."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Überschrift"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Optionale Überschrift über der Galerie."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\de-DE\de-DE.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Zeigt eine WowGallery-Galerie in einer Modulposition an."
+
+
+--- FILE: \mod_wowgallery\language\en-GB\en-GB.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Displays a WowGallery gallery in a module position."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="Album ID"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID of the album from the WowGallery component."
+MOD_WOWGALLERY_FIELD_FOLDER="Folder Path"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternative: Direct folder path (e.g. images/gallery/2026). Ignored if Album ID is set."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Heading"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Optional heading above the gallery."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\en-GB\en-GB.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Displays a WowGallery gallery in a module position."
+
+
+--- FILE: \mod_wowgallery\language\es-ES\es-ES.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Muestra una galería WowGallery en una posición de módulo."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="ID del Álbum"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID del álbum de la componente WowGallery."
+MOD_WOWGALLERY_FIELD_FOLDER="Ruta de la carpeta"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternativa: Ruta directa a la carpeta. Ignorado si se establece el ID del álbum."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Encabezado"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Encabezado opcional sobre la galería."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\es-ES\es-ES.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Muestra una galería WowGallery en una posición de módulo."
+
+
+--- FILE: \mod_wowgallery\language\fr-FR\fr-FR.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Affiche une galerie WowGallery dans une position de module."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="ID de l'Album"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID de l'album de la composante WowGallery."
+MOD_WOWGALLERY_FIELD_FOLDER="Chemin du dossier"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternative : Chemin direct du dossier. Ignoré si l'ID de l'album est défini."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Titre"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Titre optionnel au-dessus de la galerie."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\fr-FR\fr-FR.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Affiche une galerie WowGallery dans une position de module."
+
+
+--- FILE: \mod_wowgallery\language\it-IT\it-IT.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Mostra una galleria WowGallery in una posizione del modulo."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="ID Album"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID dell'album del componente WowGallery."
+MOD_WOWGALLERY_FIELD_FOLDER="Percorso cartella"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternativa: Percorso diretto della cartella. Ignorato se è impostato l'ID dell'album."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Titolo"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Titolo opzionale sopra la galleria."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\it-IT\it-IT.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Mostra una galleria WowGallery in una posizione del modulo."
+
+
+--- FILE: \mod_wowgallery\language\nl-NL\nl-NL.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Toont een WowGallery galerij in een module positie."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="Album ID"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID van het album van de WowGallery component."
+MOD_WOWGALLERY_FIELD_FOLDER="Map pad"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternatief: Direct map pad. Genegeerd als Album ID is ingesteld."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Kop"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Optionele kop boven de galerij."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\nl-NL\nl-NL.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Toont een WowGallery galerij in een module positie."
+
+
+--- FILE: \mod_wowgallery\language\pt-BR\pt-BR.mod_wowgallery.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Exibe uma galeria WowGallery em uma posição de módulo."
+MOD_WOWGALLERY_FIELD_ALBUM_ID="ID do Álbum"
+MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC="ID do álbum do componente WowGallery."
+MOD_WOWGALLERY_FIELD_FOLDER="Caminho da pasta"
+MOD_WOWGALLERY_FIELD_FOLDER_DESC="Alternativa: Caminho direto da pasta. Ignorado se o ID do álbum estiver definido."
+MOD_WOWGALLERY_FIELD_TITLE_TEXT="Cabeçalho"
+MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC="Cabeçalho opcional acima da galeria."
+
+MOD_WOWGALLERY_FIELD_LAYOUT="Layout"
+MOD_WOWGALLERY_INHERITED="- Inherited -"
+MOD_WOWGALLERY_LAYOUT_JUSTIFIED="Justified (Google Photos)"
+MOD_WOWGALLERY_LAYOUT_GRID="Grid"
+MOD_WOWGALLERY_LAYOUT_MASONRY="Masonry"
+MOD_WOWGALLERY_LAYOUT_SLIDER="Slider"
+MOD_WOWGALLERY_FIELD_COLUMNS="Columns"
+MOD_WOWGALLERY_FIELD_LIMIT="Max Images"
+MOD_WOWGALLERY_FIELD_LIMIT_DESC="0 or empty = all images"
+MOD_WOWGALLERY_FIELD_SIZE="Thumbnail Size"
+MOD_WOWGALLERY_SIZE_SMALL="Small (200px)"
+MOD_WOWGALLERY_SIZE_MEDIUM="Medium (400px)"
+MOD_WOWGALLERY_SIZE_LARGE="Large (800px)"
+MOD_WOWGALLERY_FIELD_LIGHTBOX="Lightbox"
+MOD_WOWGALLERY_FIELD_CAPTIONS="Captions"
+MOD_WOWGALLERY_CAPTIONS_HOVER="Hover"
+MOD_WOWGALLERY_CAPTIONS_BELOW="Below"
+MOD_WOWGALLERY_CAPTIONS_NONE="None"
+MOD_WOWGALLERY_FIELD_COLOR_BG="Background Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_DESC="Background color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW="Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC="Text color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY="Overlay Color"
+MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC="Overlay color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY="Overlay Text Color"
+MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC="Overlay Text color"
+MOD_WOWGALLERY_FIELD_WATERMARK="Watermark"
+MOD_WOWGALLERY_FIELD_ORDER="Order"
+MOD_WOWGALLERY_ORDER_NAME="File name"
+MOD_WOWGALLERY_ORDER_DATE="EXIF Date"
+MOD_WOWGALLERY_ORDER_RANDOM="Random"
+MOD_WOWGALLERY_ORDER_CUSTOM="Manual"
+
+
+--- FILE: \mod_wowgallery\language\pt-BR\pt-BR.mod_wowgallery.sys.ini ---
+MOD_WOWGALLERY="WowGallery Module"
+MOD_WOWGALLERY_XML_DESCRIPTION="Exibe uma galeria WowGallery em uma posição de módulo."
+
+
+--- FILE: \mod_wowgallery\mod_wowgallery.xml ---
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>mod_wowgallery</name>
+	<creationDate>June 2026</creationDate>
+	<author>Patrick Manneck, IT-Service-Harpstedt</author>
+	<copyright>Patrick Manneck, IT-Service-Harpstedt, Celler Ring 5, 27243 Harpstedt, Deutschland</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>MOD_WOWGALLERY_XML_DESCRIPTION</description>
+	<namespace path="src">ITServiceHarpstedt\Module\WowGallery</namespace>
+	<files>
+		<file>index.html</file>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+		<folder module="mod_wowgallery">services</folder>
+	</files>
+	<languages folder="language">
+		<language tag="de-DE">de-DE/de-DE.mod_wowgallery.ini</language>
+		<language tag="de-DE">de-DE/de-DE.mod_wowgallery.sys.ini</language>
+		<language tag="en-GB">en-GB/en-GB.mod_wowgallery.ini</language>
+		<language tag="en-GB">en-GB/en-GB.mod_wowgallery.sys.ini</language>
+		<language tag="es-ES">es-ES/es-ES.mod_wowgallery.ini</language>
+		<language tag="es-ES">es-ES/es-ES.mod_wowgallery.sys.ini</language>
+		<language tag="fr-FR">fr-FR/fr-FR.mod_wowgallery.ini</language>
+		<language tag="fr-FR">fr-FR/fr-FR.mod_wowgallery.sys.ini</language>
+		<language tag="it-IT">it-IT/it-IT.mod_wowgallery.ini</language>
+		<language tag="it-IT">it-IT/it-IT.mod_wowgallery.sys.ini</language>
+		<language tag="nl-NL">nl-NL/nl-NL.mod_wowgallery.ini</language>
+		<language tag="nl-NL">nl-NL/nl-NL.mod_wowgallery.sys.ini</language>
+		<language tag="pt-BR">pt-BR/pt-BR.mod_wowgallery.ini</language>
+		<language tag="pt-BR">pt-BR/pt-BR.mod_wowgallery.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="album_id" type="text" label="MOD_WOWGALLERY_FIELD_ALBUM_ID" description="MOD_WOWGALLERY_FIELD_ALBUM_ID_DESC" default="" filter="int" />
+				<field name="folder" type="text" label="MOD_WOWGALLERY_FIELD_FOLDER" description="MOD_WOWGALLERY_FIELD_FOLDER_DESC" default="" />
+				<field name="layout" type="list" label="MOD_WOWGALLERY_FIELD_LAYOUT" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="justified">MOD_WOWGALLERY_LAYOUT_JUSTIFIED</option>
+					<option value="grid">MOD_WOWGALLERY_LAYOUT_GRID</option>
+					<option value="masonry">MOD_WOWGALLERY_LAYOUT_MASONRY</option>
+					<option value="slider">MOD_WOWGALLERY_LAYOUT_SLIDER</option>
+				</field>
+				<field name="columns" type="list" label="MOD_WOWGALLERY_FIELD_COLUMNS" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="2">2</option>
+					<option value="3">3</option>
+					<option value="4">4</option>
+					<option value="5">5</option>
+					<option value="6">6</option>
+				</field>
+				<field name="limit" type="text" label="MOD_WOWGALLERY_FIELD_LIMIT" description="MOD_WOWGALLERY_FIELD_LIMIT_DESC" default="" filter="int" />
+				<field name="size" type="list" label="MOD_WOWGALLERY_FIELD_SIZE" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="s">MOD_WOWGALLERY_SIZE_SMALL</option>
+					<option value="m">MOD_WOWGALLERY_SIZE_MEDIUM</option>
+					<option value="l">MOD_WOWGALLERY_SIZE_LARGE</option>
+				</field>
+				<field name="lightbox" type="list" label="MOD_WOWGALLERY_FIELD_LIGHTBOX" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field name="captions" type="list" label="MOD_WOWGALLERY_FIELD_CAPTIONS" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="hover">MOD_WOWGALLERY_CAPTIONS_HOVER</option>
+					<option value="below">MOD_WOWGALLERY_CAPTIONS_BELOW</option>
+					<option value="none">MOD_WOWGALLERY_CAPTIONS_NONE</option>
+				</field>
+				<field name="color_bg" type="color" label="MOD_WOWGALLERY_FIELD_COLOR_BG" description="MOD_WOWGALLERY_FIELD_COLOR_BG_DESC" default="" />
+				<field name="color_text_below" type="color" label="MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW" description="MOD_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC" default="" />
+				<field name="color_bg_overlay" type="color" format="rgba" label="MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY" description="MOD_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC" default="" />
+				<field name="color_text_overlay" type="color" label="MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY" description="MOD_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC" default="" />
+				<field name="watermark" type="list" label="MOD_WOWGALLERY_FIELD_WATERMARK" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="1">JYES</option>
+					<option value="0">JNO</option>
+				</field>
+				<field name="order" type="list" label="MOD_WOWGALLERY_FIELD_ORDER" default="">
+					<option value="">MOD_WOWGALLERY_INHERITED</option>
+					<option value="name">MOD_WOWGALLERY_ORDER_NAME</option>
+					<option value="date">MOD_WOWGALLERY_ORDER_DATE</option>
+					<option value="random">MOD_WOWGALLERY_ORDER_RANDOM</option>
+					<option value="custom">MOD_WOWGALLERY_ORDER_CUSTOM</option>
+				</field>
+				<field name="title_text" type="text" label="MOD_WOWGALLERY_FIELD_TITLE_TEXT" description="MOD_WOWGALLERY_FIELD_TITLE_TEXT_DESC" default="" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>
+
+
+--- FILE: \mod_wowgallery\services\index.html ---
+<html><body bgcolor="#FFFFFF"></body></html>
+
+
+--- FILE: \mod_wowgallery\services\provider.php ---
+<?php
+
+/**
+ * @copyright
+ * Patrick Manneck
+ * IT-Service-Harpstedt
+ * Celler Ring 5
+ * 27243 Harpstedt
+ * Deutschland
+ */
+
+use Joomla\CMS\Extension\ModuleInterface;
+use Joomla\DI\Container;
+use Joomla\DI\ServiceProviderInterface;
+use ITServiceHarpstedt\Module\WowGallery\Dispatcher\Dispatcher;
+
+return new class implements ServiceProviderInterface
+{
+	public function register(Container $container): void
+	{
+		$container->set(
+			ModuleInterface::class,
+			function (Container $container) {
+				return new Dispatcher();
+			}
+		);
+	}
+};
+
+
+--- FILE: \mod_wowgallery\src\Dispatcher\Dispatcher.php ---
+<?php
+
+/**
+ * @copyright
+ * Patrick Manneck
+ * IT-Service-Harpstedt
+ * Celler Ring 5
+ * 27243 Harpstedt
+ * Deutschland
+ */
+
+namespace ITServiceHarpstedt\Module\WowGallery\Dispatcher;
+
+defined('_JEXEC') or die;
+
+use Joomla\CMS\Dispatcher\AbstractModuleDispatcher;
+use Joomla\CMS\Factory;
+use ITServiceHarpstedt\Component\WowGallery\Site\Service\RenderService;
+use ITServiceHarpstedt\Component\WowGallery\Site\Service\SettingsResolver;
+
+/**
+ * WowGallery Module Dispatcher
+ *
+ * Loads album/folder images and renders the gallery using the
+ * shared RenderService from the WowGallery component.
+ *
+ * @since 1.0.0
+ */
+class Dispatcher extends AbstractModuleDispatcher
+{
+	/**
+	 * Returns the layout data for the module template.
+	 *
+	 * @return  array
+	 */
+	protected function getLayoutData(): array
+	{
+		$data = parent::getLayoutData();
+		$params = $data['params'];
+
+		try {
+			$db = Factory::getContainer()->get('DatabaseDriver');
+
+			$albumId = (int) $params->get('album_id', 0);
+			$folder = trim((string) $params->get('folder', ''));
+
+			$album = null;
+			$images = [];
+
+			if ($albumId > 0) {
+				$album = $this->loadAlbum($db, $albumId);
+			}
+
+			// Build shortcode-style params from module params
+			$moduleParams = [];
+			
+			// Use Reflection to get DEFAULTS from SettingsResolver since it's private
+			$reflection = new \ReflectionClass(SettingsResolver::class);
+			$defaults = $reflection->getConstant('DEFAULTS');
+			$paramKeys = array_keys($defaults);
+
+			foreach ($paramKeys as $key) {
+				// Module params usually don't have 'param_' prefix in Joomla modules, 
+				// but check both just in case.
+				$val = $params->get($key, $params->get('param_' . $key, ''));
+
+				if ($val !== '' && $val !== null) {
+					$moduleParams[$key] = $val;
+				}
+			}
+
+			// Resolve cascading settings
+			$settings = SettingsResolver::resolve($album, $moduleParams);
+
+			if ($album) {
+				$images = $this->loadImages($db, $albumId, $settings);
+			} elseif ($folder !== '') {
+				$images = $this->scanFolder($folder);
+			}
+
+			// Render gallery HTML
+			$data['galleryHtml'] = RenderService::render($images, $settings, $album);
+			$data['titleText'] = trim((string) $params->get('title_text', ''));
+		} catch (\Throwable $e) {
+			$data['galleryHtml'] = '<!-- WowGallery Module Error: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . ' -->';
+			$data['titleText'] = '';
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Load album from database.
+	 */
+	private function loadAlbum(object $db, int $albumId): ?object
+	{
+		$query = $db->getQuery(true)
+			->select('*')
+			->from($db->quoteName('#__wowgallery_albums'))
+			->where($db->quoteName('id') . ' = ' . $albumId)
+			->where($db->quoteName('published') . ' = 1');
+		$db->setQuery($query);
+
+		return $db->loadObject() ?: null;
+	}
+
+	/**
+	 * Load images for an album.
+	 *
+	 * @param   object  $db        Database driver.
+	 * @param   int     $albumId   Album ID.
+	 * @param   object  $settings  Resolved settings object.
+	 *
+	 * @return  array  Array of image objects.
+	 */
+	private function loadImages(object $db, int $albumId, object $settings): array
+	{
+		$query = $db->getQuery(true)
+			->select('*')
+			->from($db->quoteName('#__wowgallery_images'))
+			->where($db->quoteName('album_id') . ' = ' . $albumId)
+			->where($db->quoteName('published') . ' = 1');
+
+		$order = $settings->order ?? 'ordering';
+
+		switch ($order) {
+			case 'filename':
+				$query->order($db->quoteName('filename') . ' ASC');
+				break;
+			case 'date_taken':
+				$query->order('COALESCE(' . $db->quoteName('exif_date_taken') . ', ' . $db->quoteName('created') . ') ASC');
+				break;
+			case 'created':
+				$query->order($db->quoteName('created') . ' ASC');
+				break;
+			case 'title':
+				$query->order($db->quoteName('title') . ' ASC');
+				break;
+			case 'random':
+				$query->order('RAND()');
+				break;
+			default:
+				$query->order($db->quoteName('ordering') . ' ASC');
+				break;
+		}
+
+		$limit = (int) ($settings->limit ?? 0);
+
+		if ($limit > 0) {
+			$db->setQuery($query, 0, $limit);
+		} else {
+			$db->setQuery($query);
+		}
+
+		return $db->loadObjectList() ?: [];
+	}
+
+	/**
+	 * Scan folder directly for images.
+	 */
+	private function scanFolder(string $folderPath): array
+	{
+		$fullPath = JPATH_ROOT . '/' . ltrim($folderPath, '/');
+
+		if (!is_dir($fullPath)) {
+			return [];
+		}
+
+		$extensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+		$images = [];
+		$ordering = 0;
+
+		$files = scandir($fullPath);
+
+		if ($files === false) {
+			return [];
+		}
+
+		sort($files, SORT_NATURAL | SORT_FLAG_CASE);
+
+		foreach ($files as $file) {
+			if ($file === '.' || $file === '..') {
+				continue;
+			}
+
+			$ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+
+			if (!in_array($ext, $extensions, true)) {
+				continue;
+			}
+
+			$filePath = $fullPath . '/' . $file;
+			$size = @getimagesize($filePath);
+
+			$images[] = (object) [
+				'id'          => 0,
+				'album_id'    => 0,
+				'filename'    => $file,
+				'title'       => pathinfo($file, PATHINFO_FILENAME),
+				'description' => null,
+				'width'       => $size[0] ?? 0,
+				'height'      => $size[1] ?? 0,
+				'folder_path' => $folderPath,
+				'ordering'    => ++$ordering,
+			];
+		}
+
+		return $images;
+	}
+}
+
+
+--- FILE: \mod_wowgallery\src\Dispatcher\index.html ---
+<html><body bgcolor="#FFFFFF"></body></html>
+
+
+--- FILE: \mod_wowgallery\src\index.html ---
+<html><body bgcolor="#FFFFFF"></body></html>
+
+
+--- FILE: \mod_wowgallery\tmpl\default.php ---
+<?php
+
+/**
+ * @copyright
+ * Patrick Manneck
+ * IT-Service-Harpstedt
+ * Celler Ring 5
+ * 27243 Harpstedt
+ * Deutschland
+ */
+
+defined('_JEXEC') or die;
+
+/**
+ * @var   array   $displayData
+ */
+$galleryHtml = $displayData['galleryHtml'] ?? '';
+$titleText   = $displayData['titleText'] ?? '';
+?>
+<?php if ($titleText !== '') : ?>
+	<h3 class="wowgallery-module-title"><?php echo htmlspecialchars($titleText, ENT_QUOTES, 'UTF-8'); ?></h3>
+<?php endif; ?>
+<?php echo $galleryHtml; ?>
+
+
+--- FILE: \mod_wowgallery\tmpl\index.html ---
+<html><body bgcolor="#FFFFFF"></body></html>

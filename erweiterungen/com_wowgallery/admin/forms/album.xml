@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="album"
+		label="COM_WOWGALLERY_ALBUM_DETAILS"
+		addfieldprefix="ITServiceHarpstedt\Component\WowGallery\Administrator\Field">
+
+		<field name="id"
+			type="hidden"
+			default="0" />
+
+		<field name="title"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_TITLE"
+			description="COM_WOWGALLERY_FIELD_TITLE_DESC"
+			required="true"
+			filter="safehtml"
+			size="60" />
+
+		<field name="sub_title"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_SUB_TITLE"
+			description="COM_WOWGALLERY_FIELD_SUB_TITLE_DESC"
+			filter="safehtml"
+			size="60" />
+
+		<field name="alias"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_ALIAS"
+			size="60" />
+
+		<field name="parent_id"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_PARENT"
+			default="">
+			<option value="">COM_WOWGALLERY_NO_PARENT</option>
+		</field>
+
+		<field name="folder_path"
+			type="wowfolderlist"
+			label="COM_WOWGALLERY_FIELD_FOLDER_PATH"
+			description="COM_WOWGALLERY_FIELD_FOLDER_PATH_DESC">
+			<option value="">COM_WOWGALLERY_NO_FOLDER_SYNC</option>
+		</field>
+
+		<field name="description"
+			type="editor"
+			label="COM_WOWGALLERY_FIELD_DESCRIPTION"
+			filter="safehtml"
+			buttons="true"
+			hide="readmore,pagebreak"
+			width="100%" />
+
+		<field name="cover_image"
+			type="coverpicker"
+			label="COM_WOWGALLERY_FIELD_COVER_IMAGE" />
+
+		<field name="cover_auto"
+			type="radio"
+			label="COM_WOWGALLERY_FIELD_COVER_AUTO"
+			default="1"
+			class="btn-group">
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+
+		<field name="published"
+			type="radio"
+			label="JSTATUS"
+			default="1"
+			class="btn-group">
+			<option value="1">JPUBLISHED</option>
+			<option value="0">JUNPUBLISHED</option>
+		</field>
+
+		<field name="ordering"
+			type="text"
+			label="JFIELD_ORDERING_LABEL"
+			default="0"
+			filter="integer" />
+
+	</fieldset>
+
+	<fieldset name="layout"
+		label="COM_WOWGALLERY_LAYOUT_SETTINGS">
+
+		<field name="param_layout"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_LAYOUT"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="justified">COM_WOWGALLERY_LAYOUT_JUSTIFIED</option>
+			<option value="grid">COM_WOWGALLERY_LAYOUT_GRID</option>
+			<option value="masonry">COM_WOWGALLERY_LAYOUT_MASONRY</option>
+			<option value="slider">COM_WOWGALLERY_LAYOUT_SLIDER</option>
+		</field>
+
+		<field name="param_columns"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_COLUMNS"
+			default=""
+			showon="param_layout:grid,masonry">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="2">2</option>
+			<option value="3">3</option>
+			<option value="4">4</option>
+			<option value="5">5</option>
+			<option value="6">6</option>
+		</field>
+
+		<field name="param_columns_tablet"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_COLUMNS_TABLET"
+			default=""
+			showon="param_layout:grid,masonry">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">1</option>
+			<option value="2">2</option>
+			<option value="3">3</option>
+			<option value="4">4</option>
+		</field>
+
+		<field name="param_columns_mobile"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_COLUMNS_MOBILE"
+			default=""
+			showon="param_layout:grid,masonry">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">1</option>
+			<option value="2">2</option>
+		</field>
+
+		<field name="param_row_height"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_ROW_HEIGHT"
+			description="COM_WOWGALLERY_FIELD_ROW_HEIGHT_DESC"
+			default=""
+			showon="param_layout:justified">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">COM_WOWGALLERY_ROW_HEIGHT_1</option>
+			<option value="2">COM_WOWGALLERY_ROW_HEIGHT_2</option>
+			<option value="3">COM_WOWGALLERY_ROW_HEIGHT_3</option>
+			<option value="4">COM_WOWGALLERY_ROW_HEIGHT_4</option>
+			<option value="5">COM_WOWGALLERY_ROW_HEIGHT_5</option>
+		</field>
+
+		<field name="param_size"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_SIZE"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="s">COM_WOWGALLERY_SIZE_SMALL</option>
+			<option value="m">COM_WOWGALLERY_SIZE_MEDIUM</option>
+			<option value="l">COM_WOWGALLERY_SIZE_LARGE</option>
+			<option value="xl">COM_WOWGALLERY_SIZE_XLARGE</option>
+		</field>
+
+		<field name="param_image_format"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_IMAGE_FORMAT"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="jpg">COM_WOWGALLERY_FORMAT_JPG</option>
+			<option value="webp">COM_WOWGALLERY_FORMAT_WEBP</option>
+			<option value="avif">COM_WOWGALLERY_FORMAT_AVIF</option>
+		</field>
+
+		<field name="param_quality_jpg"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_QUALITY_JPG"
+			description="COM_WOWGALLERY_FIELD_QUALITY_JPG_DESC"
+			default=""
+			hint="COM_WOWGALLERY_INHERITED"
+			filter="integer"
+			showon="param_image_format:jpg" />
+
+		<field name="param_quality_webp"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_QUALITY_WEBP"
+			description="COM_WOWGALLERY_FIELD_QUALITY_WEBP_DESC"
+			default=""
+			hint="COM_WOWGALLERY_INHERITED"
+			filter="integer"
+			showon="param_image_format:webp" />
+
+		<field name="param_quality_avif"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_QUALITY_AVIF"
+			description="COM_WOWGALLERY_FIELD_QUALITY_AVIF_DESC"
+			default=""
+			hint="COM_WOWGALLERY_INHERITED"
+			filter="integer"
+			showon="param_image_format:avif" />
+
+		<field name="param_order"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_ORDER"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="filename">COM_WOWGALLERY_ORDER_NAME</option>
+			<option value="date_taken">COM_WOWGALLERY_ORDER_DATE</option>
+			<option value="random">COM_WOWGALLERY_ORDER_RANDOM</option>
+			<option value="ordering">COM_WOWGALLERY_ORDER_CUSTOM</option>
+		</field>
+
+		<field name="param_pagination"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_PAGINATION"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="none">COM_WOWGALLERY_PAGINATION_NONE</option>
+			<option value="loadmore">COM_WOWGALLERY_PAGINATION_LOADMORE</option>
+			<option value="infinite">COM_WOWGALLERY_PAGINATION_INFINITE</option>
+		</field>
+
+		<field name="random_pagination_notice" type="note"
+			label=""
+			description="COM_WOWGALLERY_RANDOM_PAGINATION_WARNING"
+			showon="param_order:random[AND]param_pagination:loadmore,infinite"
+			class="alert alert-warning" />
+
+		<field name="param_limit"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_LIMIT"
+			description="COM_WOWGALLERY_FIELD_LIMIT_DESC"
+			default=""
+			hint="COM_WOWGALLERY_INHERITED"
+			filter="integer" />
+
+		<field name="param_step"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_STEP"
+			description="COM_WOWGALLERY_FIELD_STEP_DESC"
+			default=""
+			hint="COM_WOWGALLERY_INHERITED"
+			filter="integer"
+			showon="param_pagination!:none" />
+	</fieldset>
+
+	<fieldset name="effects"
+		label="COM_WOWGALLERY_EFFECTS_SETTINGS">
+
+		<field name="param_hover_effect"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_HOVER_EFFECT"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="zoom">COM_WOWGALLERY_HOVER_ZOOM</option>
+			<option value="grayscale">COM_WOWGALLERY_HOVER_GRAYSCALE</option>
+			<option value="blur">COM_WOWGALLERY_HOVER_BLUR</option>
+			<option value="lift">COM_WOWGALLERY_HOVER_LIFT</option>
+			<option value="focus">COM_WOWGALLERY_HOVER_FOCUS</option>
+			<option value="tilt">COM_WOWGALLERY_HOVER_TILT</option>
+			<option value="iris">COM_WOWGALLERY_HOVER_IRIS</option>
+			<option value="flash">COM_WOWGALLERY_HOVER_FLASH</option>
+			<option value="none">COM_WOWGALLERY_HOVER_NONE</option>
+		</field>
+
+		<field name="param_captions"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_CAPTIONS"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="hover">COM_WOWGALLERY_CAPTIONS_HOVER</option>
+			<option value="below">COM_WOWGALLERY_CAPTIONS_BELOW</option>
+			<option value="none">COM_WOWGALLERY_CAPTIONS_NONE</option>
+		</field>
+
+		<field name="param_color_bg" type="color" label="COM_WOWGALLERY_FIELD_COLOR_BG" description="COM_WOWGALLERY_FIELD_COLOR_BG_DESC" default="" />
+		<field name="param_color_text_below" type="color" label="COM_WOWGALLERY_FIELD_COLOR_TEXT_BELOW" description="COM_WOWGALLERY_FIELD_COLOR_TEXT_BELOW_DESC" default="" />
+		<field name="param_color_bg_overlay" type="color" format="rgba" label="COM_WOWGALLERY_FIELD_COLOR_BG_OVERLAY" description="COM_WOWGALLERY_FIELD_COLOR_BG_OVERLAY_DESC" default="" />
+		<field name="param_color_text_overlay" type="color" label="COM_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY" description="COM_WOWGALLERY_FIELD_COLOR_TEXT_OVERLAY_DESC" default="" />
+
+		<field name="param_lightbox"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_LIGHTBOX"
+			description="COM_WOWGALLERY_FIELD_LIGHTBOX_DESC">
+			<option value="">JGLOBAL_USE_GLOBAL</option>
+			<option value="0">JNO</option>
+			<option value="1">JYES</option>
+		</field>
+
+		<field name="param_lightbox_effect"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_LIGHTBOX_EFFECT"
+			description="COM_WOWGALLERY_FIELD_LIGHTBOX_EFFECT_DESC"
+			default=""
+			showon="param_lightbox:1">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="zoom">COM_WOWGALLERY_LIGHTBOX_ZOOM</option>
+			<option value="fade">COM_WOWGALLERY_LIGHTBOX_FADE</option>
+			<option value="slide">COM_WOWGALLERY_LIGHTBOX_SLIDE</option>
+			<option value="blossom">COM_WOWGALLERY_LIGHTBOX_BLOSSOM</option>
+			<option value="none">COM_WOWGALLERY_LIGHTBOX_NONE</option>
+		</field>
+
+		<field name="param_lightbox_duration"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_LIGHTBOX_DURATION"
+			description="COM_WOWGALLERY_FIELD_LIGHTBOX_DURATION_DESC"
+			default=""
+			hint="COM_WOWGALLERY_INHERITED"
+			filter="integer"
+			showon="param_lightbox:1" />
+
+		<field name="param_watermark"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_WATERMARK"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+
+		<field name="watermark_image"
+			type="media"
+			label="COM_WOWGALLERY_FIELD_WATERMARK_IMAGE"
+			description="COM_WOWGALLERY_FIELD_WATERMARK_IMAGE_DESC"
+			hint="COM_WOWGALLERY_HINT_EMPTY_INHERIT" />
+
+		<field name="watermark_text"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_WATERMARK_TEXT"
+			description="COM_WOWGALLERY_FIELD_WATERMARK_TEXT_DESC"
+			default=""
+			hint="COM_WOWGALLERY_HINT_EMPTY_INHERIT" />
+
+		<field name="watermark_opacity"
+			type="text"
+			label="COM_WOWGALLERY_FIELD_WATERMARK_OPACITY"
+			description="COM_WOWGALLERY_FIELD_WATERMARK_OPACITY_DESC"
+			default=""
+			filter="integer"
+			hint="COM_WOWGALLERY_HINT_OPACITY" />
+	</fieldset>
+
+	<fieldset name="advanced"
+		label="COM_WOWGALLERY_ADVANCED_SETTINGS">
+
+		<field name="manage_images"
+			type="manageimages"
+			label="COM_WOWGALLERY_MANAGE_IMAGES" />
+
+		<field name="password"
+			type="password"
+			label="COM_WOWGALLERY_FIELD_PASSWORD"
+			description="COM_WOWGALLERY_FIELD_PASSWORD_DESC"
+			size="40" />
+
+		<field name="smart_filter"
+			type="textarea"
+			label="COM_WOWGALLERY_FIELD_SMART_FILTER"
+			description="COM_WOWGALLERY_FIELD_SMART_FILTER_DESC"
+			rows="5"
+			cols="50"
+			filter="raw" />
+
+		<field name="param_download"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_DOWNLOAD"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+
+		<field name="param_keyboard"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_KEYBOARD"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+
+		<field name="param_social_share"
+			type="list"
+			label="COM_WOWGALLERY_FIELD_SOCIAL_SHARE"
+			default="">
+			<option value="">COM_WOWGALLERY_INHERITED</option>
+			<option value="1">JYES</option>
+			<option value="0">JNO</option>
+		</field>
+
+	</fieldset>
+</form>
