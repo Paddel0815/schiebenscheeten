@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="template" client="site">
+	<name>schiebenscheeten</name>
+	<version>1.0.0</version>
+	<creationDate>June 2026</creationDate>
+	<author>Harpstedter Bürgerschützen</author>
+	<authorEmail>info@schiebenscheeten.de</authorEmail>
+	<copyright>(C) 2026 Harpstedter Bürgerschützen</copyright>
+	<description>TPL_SCHIEBENSCHEETEN_XML_DESCRIPTION</description>
+	<inheritable>1</inheritable>
+
+	<files>
+		<filename>index.php</filename>
+		<filename>joomla.asset.json</filename>
+		<filename>templateDetails.xml</filename>
+		<folder>css</folder>
+		<folder>js</folder>
+	</files>
+
+	<positions>
+		<position>topbar</position>
+		<position>menu</position>
+		<position>hero</position>
+		<position>content-top</position>
+		<position>content-bottom</position>
+		<position>sidebar-right</position>
+		<position>sidebar-left</position>
+		<position>footer-1</position>
+		<position>footer-2</position>
+		<position>footer-3</position>
+		<position>footer-4</position>
+	</positions>
+</extension>

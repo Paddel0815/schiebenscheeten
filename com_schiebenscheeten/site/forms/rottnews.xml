@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="news_details">
+		<field name="id" type="hidden" default="0" />
+		<field name="rott_id" type="hidden" default="0" />
+
+		<field
+			name="type"
+			type="list"
+			label="Eintragstyp"
+			description="Handelt es sich um eine Info (News) oder einen Termin (Event)?"
+			default="news"
+			required="true"
+		>
+			<option value="news">News / Info</option>
+			<option value="event">Termin</option>
+		</field>
+
+		<field
+			name="title"
+			type="text"
+			label="Titel"
+			description="Die Überschrift für diesen Eintrag"
+			size="40"
+			required="true"
+		/>
+
+		<field
+			name="event_date"
+			type="calendar"
+			label="Datum &amp; Uhrzeit"
+			description="Wann findet der Termin statt? (Nur bei Typ 'Termin' relevant)"
+			format="%Y-%m-%d %H:%M:%S"
+			timeformat="24"
+			showtime="true"
+		/>
+
+		<field
+			name="location"
+			type="text"
+			label="Ort"
+			description="Wo findet der Termin statt? (Optional)"
+			size="60"
+		/>
+
+		<field
+			name="description"
+			type="editor"
+			label="Inhalt / Details"
+			description="Der eigentliche Text."
+			filter="JComponentHelper::filterText"
+			buttons="true"
+			hide="pagebreak,readmore"
+			required="true"
+		/>
+	</fieldset>
+</form>

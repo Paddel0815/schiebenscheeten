@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="rott_details">
+		<field
+			name="id"
+			type="hidden"
+			default="0"
+		/>
+
+		<field
+			name="title"
+			type="text"
+			label="Rott Name"
+			description="Der Name des Rotts (Read-Only)"
+			size="40"
+			readonly="true"
+			class="readonly"
+		/>
+
+		<field
+			name="meeting_place"
+			type="text"
+			label="Treffpunkt"
+			description="Treffpunkt / Adresse der Rott-Scheune"
+			size="60"
+		/>
+
+		<field
+			name="image_url"
+			type="media"
+			label="Hero-Bild / Wappen"
+			description="Das Hintergrundbild für die Rott-Seite"
+			directory="rotts"
+		/>
+
+		<field
+			name="description"
+			type="editor"
+			label="Willkommenstext &amp; Historie"
+			description="Der Text, der auf der Startseite des Rotts angezeigt wird."
+			filter="JComponentHelper::filterText"
+			buttons="true"
+			hide="pagebreak,readmore"
+		/>
+	</fieldset>
+</form>

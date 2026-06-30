@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>Schiebenscheeten Rott-Karten</name>
+    <version>1.0.0</version>
+    <creationDate>June 2026</creationDate>
+    <author>Harpstedter Bürgerschützen</author>
+    <authorEmail>info@schiebenscheeten.de</authorEmail>
+    <description>Rendert die 4 Rott-Karten (I. bis IV. Rott) für die Startseite.</description>
+
+    <files>
+        <filename module="mod_schiebenscheeten_rottcards">mod_schiebenscheeten_rottcards.php</filename>
+        <folder>tmpl</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="moduleclass_sfx" type="text" label="Modulkassen-Suffix" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

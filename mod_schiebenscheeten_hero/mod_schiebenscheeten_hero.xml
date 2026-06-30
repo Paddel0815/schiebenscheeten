@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>Schiebenscheeten Hero Countdown</name>
+    <version>1.0.0</version>
+    <creationDate>June 2026</creationDate>
+    <author>Harpstedter Bürgerschützen</author>
+    <authorEmail>info@schiebenscheeten.de</authorEmail>
+    <description>Hero-Modul mit Countdown für die Startseite.</description>
+
+    <files>
+        <filename module="mod_schiebenscheeten_hero">mod_schiebenscheeten_hero.php</filename>
+        <folder>tmpl</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="subtitle" type="text" default="Der Countdown läuft" label="Untertitel (Goldenes Badge)" />
+                <field name="title" type="text" default="Dat ole schall bliewen" label="Haupt-Titel" />
+                <field name="description" type="textarea" default="Seit mehr als einem halben Jahrtausend pflegen die Harpstedter Bürgerschützen das historische Brauchtum des Scheibenschießens." label="Beschreibung" rows="4" />
+                <field name="countdown_date" type="calendar" default="2027-05-15 10:00:00" label="Zieldatum für Countdown" format="%Y-%m-%d %H:%M:%S" />
+                <field name="bg_image" type="media" label="Hintergrundbild" />
+                
+                <field name="btn1_text" type="text" default="Zum Festprogramm" label="Button 1 Text" />
+                <field name="btn1_link" type="url" label="Button 1 Link" />
+                <field name="btn2_text" type="text" default="Historische Galerien" label="Button 2 Text" />
+                <field name="btn2_link" type="url" label="Button 2 Link" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

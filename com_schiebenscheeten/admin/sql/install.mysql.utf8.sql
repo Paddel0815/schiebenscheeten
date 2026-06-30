@@ -2,12 +2,28 @@ CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_rotts` (
   `id` tinyint unsigned NOT NULL,
   `title` varchar(50) NOT NULL,
   `alias` varchar(50) NOT NULL,
+  `description` text,
+  `image_url` varchar(255) DEFAULT NULL,
   `meeting_place` varchar(150) DEFAULT NULL,
   `ordering` int NOT NULL DEFAULT 0,
   `published` tinyint NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   UNIQUE KEY `idx_alias` (`alias`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_feed` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `rott_id` tinyint unsigned DEFAULT NULL,
+  `type` varchar(20) NOT NULL DEFAULT 'news',
+  `title` varchar(255) NOT NULL,
+  `description` text,
+  `event_date` datetime DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_rott` (`rott_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 DEFAULT COLLATE=utf8mb4_unicode_ci;
+
 
 INSERT INTO `#__schiebenscheeten_rotts` (`id`, `title`, `alias`, `meeting_place`, `ordering`, `published`) VALUES
 (1, 'I. Rott', 'rott-1', NULL, 1, 1),
@@ -80,6 +96,7 @@ CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_competitions` (
   `requires_guest` tinyint NOT NULL DEFAULT 0,
   `requires_former_king` tinyint NOT NULL DEFAULT 0,
   `blocks_former_king` tinyint NOT NULL DEFAULT 0,
+  `image_url` varchar(255) DEFAULT NULL,
   `published` tinyint NOT NULL DEFAULT 1,
   `ordering` int NOT NULL DEFAULT 0,
   PRIMARY KEY (`code`)
@@ -176,6 +193,8 @@ CREATE TABLE IF NOT EXISTS `#__schiebenscheeten_participants` (
   `honors` text,
   `is_anniversary` tinyint NOT NULL DEFAULT 0,
   `is_deceased` tinyint NOT NULL DEFAULT 0,
+  `plaque_front_url` varchar(255) DEFAULT NULL,
+  `plaque_back_url` varchar(255) DEFAULT NULL,
   `legacy_import_key` varchar(191) DEFAULT NULL,
   `test_event_year` smallint unsigned DEFAULT NULL,
   `live_participant_id` int unsigned DEFAULT NULL,

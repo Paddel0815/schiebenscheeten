@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>Schiebenscheeten Events Widget</name>
+    <version>1.0.0</version>
+    <creationDate>June 2026</creationDate>
+    <author>Harpstedter Bürgerschützen</author>
+    <authorEmail>info@schiebenscheeten.de</authorEmail>
+    <description>Zeigt die nächsten Termine aus der Schiebenscheeten Datenbank in der Sidebar.</description>
+
+    <files>
+        <filename module="mod_schiebenscheeten_events">mod_schiebenscheeten_events.php</filename>
+        <folder>tmpl</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="limit" type="number" default="3" label="Anzahl Termine" />
+                <field name="moduleclass_sfx" type="text" label="Modulkassen-Suffix" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
